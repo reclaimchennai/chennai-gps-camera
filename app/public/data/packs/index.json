@@ -13,7 +13,12 @@
    ],
    "version": "46656942d65d",
    "bytes": 1001572,
-   "attribution": "Boundary data from public Tamil Nadu government datasets, processed by the Reclaim Chennai project; cantonments and railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); TNGIS / Tamil Nadu Government (local bodies, village panchayats)"
+   "attribution": "Boundary data from public Tamil Nadu government datasets, processed by the Reclaim Chennai project; cantonments and railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); TNGIS / Tamil Nadu Government (local bodies, village panchayats); street names © OpenStreetMap contributors (ODbL)",
+   "roads": {
+    "file": "chennai-roads.json",
+    "version": "7c4a7b01ceb2",
+    "bytes": 1717472
+   }
   },
   {
    "id": "bengaluru",

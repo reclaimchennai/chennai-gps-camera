@@ -43,8 +43,11 @@ interface Entry {
  *
  * v7: the geocoder's first answer is used as given, with no correction
  * on top; v6 and older entries hold corrected answers.
+ *
+ * v8: on a mapped road, the card names that road (geo/streetLine.ts);
+ * v7 entries hold a corner building's cross street.
  */
-const KEY = "geocache-v7";
+const KEY = "geocache-v8";
 /**
  * ~11 m at 4 decimal places.
  *

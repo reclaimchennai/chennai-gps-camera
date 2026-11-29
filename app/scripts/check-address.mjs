@@ -16,6 +16,11 @@
  * Code removed; the title from Android's own area and city fields. Ward,
  * zone and police come from our boundary maps and are not checked here.
  *
+ * One exception (v1.52): where the point is on a road OpenStreetMap maps,
+ * and Google's nearest building is on another street, the card names the
+ * road the photo was taken on (geo/streetLine.ts). Four Perambur photos on
+ * one road printed two different cross streets before it.
+ *
  *   node scripts/check-address.mjs
  */
 import { chromium } from "playwright";
@@ -139,6 +144,106 @@ try {
     `${r.cached?.address} (cache hit: ${r.cacheHit})`
   );
 
+  // On a mapped road, the card names that road (geo/streetLine.ts).
+  // Perambur, 28 Nov: Google's first answers as the cards printed them,
+  // with the street Android files each under. OpenStreetMap puts all four
+  // Chidambaram/SRP points on Sundara Perumal Koil Street, 0-2 m away, and
+  // the 2-143 point 5 m from Madhavaram High Road.
+  const roads = await page.evaluate(async () => {
+    const L = ", Perambur, Chennai, Tamil Nadu 600082, India";
+    const at = (line, thoroughfare, lat, lng) => ({ line, thoroughfare, lat, lng });
+    const spots = {
+      // Google's nearest building is on the cross street
+      chidambaram: [13.11351, 80.231578, [
+        at("81/4, Chidambaram St, Amritha Colony, Chakrapani Garden" + L, "Chidambaram Street", 13.11352, 80.23166),
+      ]],
+      chidambaram2: [13.11397, 80.231537, [
+        at("67/28, Chidambaram St, Amritha Colony, Chakrapani Garden" + L, "Chidambaram Street", 13.11398, 80.23162),
+      ]],
+      // Google's own abbreviation of the road: still one road name for all
+      srp: [13.113673, 80.23157, [
+        at("No.31, 2, SRP Koil St N, Chakrapani Garden" + L, "SRP Koil Street North", 13.11368, 80.23163),
+      ]],
+      // no street at all
+      madhavaram: [13.110432, 80.243609, [
+        at("2-143, Perambur, Chennai, Tamil Nadu 600011, India", undefined, 13.11045, 80.24369),
+      ]],
+      // Adambakkam (recorded from the phone geocoder): a corner plot on
+      // 4th Street first, the main road's buildings behind it, at the
+      // junction of the two
+      brindavan: [12.985842, 80.205096, [
+        at("Plot No-63, 4th St, Okkiayam, Thouraipakkam, New Colony, Adambakkam, Chennai, Tamil Nadu 600088, India", "4th Street", 12.9857723, 80.2052094),
+        at("46, Brindavan Nagar Main Rd, Okkiayam, Brindavan Nagar, Adambakkam, Chennai, Tamil Nadu 600088, India", "Brindavan Nagar Main Road", 12.9858278, 80.2049866),
+      ]],
+      // Google already on the road: untouched
+      velachery: [12.981793, 80.221435, [
+        at("50, Velachery Main Rd, Velachery, Chennai, Tamil Nadu 600042, India", undefined, 12.98181, 80.22145),
+      ]],
+      // Chandigarh has no street pack: Google's answer as given
+      chandigarh: [30.761618, 76.784141, [
+        at("128, Sector 11-A, Sector 11, Chandigarh, 160011, India", undefined, 30.76163, 76.78415),
+      ]],
+    };
+    const byLat = {};
+    for (const [k, [lat, lng, results]] of Object.entries(spots)) byLat[lat.toFixed(4)] = { k, results };
+    window.Capacitor = {
+      Plugins: {
+        NativeBridge: {
+          reverseGeocode: async ({ lat }) => {
+            const s = byLat[lat.toFixed(4)];
+            return s ? { ok: true, addressLine: s.results[0].line, results: s.results } : { ok: false };
+          },
+        },
+      },
+    };
+    const { useSettingsStore } = await import("/src/store.ts");
+    useSettingsStore.getState().setSettings({ geocoder: "auto" });
+    const { clearAddressCache } = await import("/src/lib/geocache.ts");
+    await clearAddressCache();
+    const { reverseGeocode, lastGeocodeDiagnostic } = await import("/src/lib/geocode.ts");
+    const out = {};
+    for (const [k, [lat, lng]] of Object.entries(spots)) {
+      out[k] = (await reverseGeocode(lat, lng))?.address;
+      out[`${k}Why`] = lastGeocodeDiagnostic()?.refinements?.join("; ");
+    }
+    delete window.Capacitor;
+    return out;
+  });
+  const SPKS = "Sundara Perumal Koil Street";
+  check(
+    "Perambur: on Sundara Perumal Koil Street, not the corner building's Chidambaram St",
+    roads.chidambaram === `${SPKS}, Amritha Colony, Chakrapani Garden, Perambur, Chennai, Tamil Nadu - 600082` &&
+      roads.chidambaram2 === roads.chidambaram,
+    `${roads.chidambaram} | ${roads.chidambaram2}`
+  );
+  check(
+    "Perambur: Google's \"SRP Koil St N\" point names the same road as its neighbours",
+    roads.srp === `${SPKS}, Chakrapani Garden, Perambur, Chennai, Tamil Nadu - 600082`,
+    roads.srp
+  );
+  check(
+    "Madhavaram High Road named where Google gave no street (\"2-143, Perambur\")",
+    roads.madhavaram === "Madhavaram High Road, Perambur, Chennai, Tamil Nadu - 600011",
+    `${roads.madhavaram} — ${roads.madhavaramWhy}`
+  );
+  // 7.2 m from the main road and 7.4 m from 4th Street: a junction, where
+  // the road lines cannot say which one the photo is of
+  check(
+    "at a junction Google's answer stands, on either road (Adambakkam)",
+    roads.brindavan === "Plot No-63, 4th St, Okkiayam, Thouraipakkam, New Colony, Adambakkam, Chennai, Tamil Nadu - 600088",
+    `${roads.brindavan}`
+  );
+  check(
+    "an answer already on the road is left exactly as Google gave it",
+    roads.velachery === "50, Velachery Main Rd, Velachery, Chennai, Tamil Nadu - 600042" && !roads.velacheryWhy,
+    `${roads.velachery} ${roads.velacheryWhy ?? ""}`
+  );
+  check(
+    "a city without a street pack keeps Google's answer (Chandigarh)",
+    roads.chandigarh === "128, Sector 11-A, Sector 11, Chandigarh - 160011",
+    roads.chandigarh
+  );
+
   // The browser build: OpenStreetMap's answer, formatted only (its zone
   // and ward tokens, and the country, are not part of an address).
   const web = await page.evaluate(async () => {
@@ -188,4 +293,4 @@ if (failures) {
   console.log(`\n${failures} failure(s)`);
   process.exit(1);
 }
-console.log("\nthe card prints the geocoder's address as given");
+console.log("\nthe card prints the geocoder's address, on the road the photo was taken on");

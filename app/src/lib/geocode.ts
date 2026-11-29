@@ -18,6 +18,8 @@ import { cachedAddress, rememberAddress } from "./geocache";
 import { currentPackId, loadGeodataFor } from "./geo/geodata";
 import { lookup } from "./geo/lookup";
 import { nativeReverseGeocode } from "./native";
+import { roadsNear } from "./geo/roads";
+import { onTheRoad, type GeoAnswer } from "./geo/streetLine";
 
 export interface GeocodeResult {
   address: string;
@@ -29,6 +31,10 @@ export interface GeocodeResult {
   subAdminArea?: string;
   /** other areas the provider offered for the same point (Android) */
   altSubLocalities?: string[];
+  /** what was changed from the provider's answer, for Diagnostics */
+  why?: string;
+  /** the provider's own line, when `address` is not it */
+  said?: string;
 }
 
 /**
@@ -411,7 +417,7 @@ export async function reverseGeocode(
     // Adambakkam stamped on Velachery, a Vidya Path house on 128 Sector
     // 11-A). Ward, zone and police come from our boundary maps, not from
     // here, and are unaffected.
-    const refinements: string[] = [];
+    const refinements: string[] = raw?.why ? [raw.why] : [];
     const r = raw ? { address: raw.address, locality: raw.locality } : null;
     const ok = corroborated(r, truth);
     // With civic-body names off, the geocoder's answer stands as given —
@@ -429,7 +435,7 @@ export async function reverseGeocode(
       address: r?.address,
       locality: r?.locality,
       localitySuppressed: suppress,
-      geocoderSaid: raw ? { address: raw.address, locality: raw.locality } : undefined,
+      geocoderSaid: raw ? { address: raw.said ?? raw.address, locality: raw.locality } : undefined,
       refinements,
     };
     return remember(lat, lng, cacheLang, suppress ? { address: r!.address } : r);
@@ -440,15 +446,28 @@ export async function reverseGeocode(
       // APK build: the OS geocoder answers offline-fast and costs nothing
       // (no-op in the browser)
       const n = await nativeReverseGeocode(lat, lng, lang);
-      return n
-        ? {
-            address: cleanAddress(n.addressLine, n.adminArea ?? stateFallback),
-            locality: joinLocality(n.subLocality, n.locality),
-            subLocality: n.subLocality,
-            subAdminArea: n.subAdminArea,
-            altSubLocalities: n.altSubLocalities,
-          }
-        : null;
+      if (!n) return null;
+      const state = n.adminArea ?? stateFallback;
+      // Google's answer, unless the point is on a mapped road its nearest
+      // building is not on (geo/streetLine.ts)
+      const answers: GeoAnswer[] = n.results ?? [];
+      const chosen = answers.find((a) => a.line === n.addressLine);
+      const ordered = [chosen ?? { line: n.addressLine }, ...answers.filter((a) => a !== chosen)];
+      let road = null;
+      try {
+        road = onTheRoad(ordered, await roadsNear(lat, lng, lang), lat, lng, lang);
+      } catch {
+        // no street pack: Google's answer as given
+      }
+      return {
+        address: cleanAddress(road?.line ?? n.addressLine, state),
+        locality: joinLocality(n.subLocality, n.locality),
+        subLocality: n.subLocality,
+        subAdminArea: n.subAdminArea,
+        altSubLocalities: n.altSubLocalities,
+        why: road?.why,
+        said: road ? cleanAddress(n.addressLine, state) : undefined,
+      };
     };
     /**
      * Android's Geocoder takes a Locale but frequently answers in English

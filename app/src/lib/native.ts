@@ -290,6 +290,8 @@ export interface NativeAddress {
   /** the taluk on Indian addresses — what printed "Sholinganallur" */
   subAdminArea?: string;
   altSubLocalities?: string[];
+  /** every answer, with its street and position */
+  results?: NativePlace[];
 }
 
 /** OS reverse geocode (English). Null in the browser or on failure. */
@@ -337,6 +339,7 @@ export async function nativeReverseGeocode(
       adminArea: r.adminArea,
       subAdminArea: r.subAdminArea,
       altSubLocalities: r.altSubLocalities,
+      results: r.results,
     };
   } catch {
     return null;

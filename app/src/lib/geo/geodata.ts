@@ -47,16 +47,18 @@ export interface GeoPack {
   grids?: Record<string, GridIndex>;
 }
 
-interface PackIndexEntry {
+export interface PackIndexEntry {
   id: string;
   name: string;
   file: string;
   bbox: number[];
   version: string;
   attribution: string;
+  /** the city's street pack (scripts/build-roads.mjs), where there is one */
+  roads?: { file: string; version: string; bytes: number };
 }
 
-interface PackIndex {
+export interface PackIndex {
   version: string;
   packs: PackIndexEntry[];
 }
@@ -71,7 +73,7 @@ export function currentPackId(): string | null {
   return current?.id ?? null;
 }
 
-async function loadIndex(): Promise<PackIndex | null> {
+export async function loadIndex(): Promise<PackIndex | null> {
   if (indexCache) return indexCache;
   indexPromise ??= (async () => {
     try {
