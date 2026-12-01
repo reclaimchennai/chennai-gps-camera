@@ -12,7 +12,14 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const gradle = readFileSync(join(root, "android/app/build.gradle"), "utf8");
+const gradlePath = join(root, "android/app/build.gradle");
+if (!existsSync(gradlePath)) {
+  // the website's image builds without the Android project: the
+  // committed latest.json is the release's
+  console.log("latest.json: kept (no Android project here)");
+  process.exit(0);
+}
+const gradle = readFileSync(gradlePath, "utf8");
 const versionName = gradle.match(/versionName\s+"([^"]+)"/)?.[1];
 const versionCode = Number(gradle.match(/versionCode\s+(\d+)/)?.[1]);
 if (!versionName || !versionCode) throw new Error("no version in build.gradle");
