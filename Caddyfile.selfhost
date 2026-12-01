@@ -24,6 +24,12 @@
 	@nocache path / /index.html /sw.js /registerSW.js /manifest.webmanifest /data/packs/index.json
 	header @nocache Cache-Control "no-cache, no-store, must-revalidate"
 
+	# the app's update check (app/src/lib/update.ts): always current, and
+	# readable from the app's own origin (https://localhost)
+	@latest path /download/latest.json
+	header @latest Cache-Control "no-cache, no-store, must-revalidate"
+	header @latest Access-Control-Allow-Origin "*"
+
 	header {
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"

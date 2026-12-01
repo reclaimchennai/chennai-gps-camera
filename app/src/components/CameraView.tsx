@@ -1,3 +1,4 @@
+import { UpdateBanner } from "./UpdateBanner";
 import {
   useCallback,
   useEffect,
@@ -1065,6 +1066,7 @@ export default function CameraView({ active }: { active: boolean }) {
   // work (watermark, encode, save) runs off-thread in the queue, so the
   // shutter is ready again almost immediately.
   const grabbing = useRef(false);
+  const noFixToldAt = useRef(0);
   const doCapture = useCallback(async () => {
     if (!ready) return;
     // BURST: a tap landing while the previous capture is still grabbing is
@@ -1104,6 +1106,13 @@ export default function CameraView({ active }: { active: boolean }) {
         () => showToast("Couldn't save that photo. Try again"),
         preview || previewLater
       );
+      // Saved without a place: it takes the first good fix after it
+      // (lateFix.ts), which a person who walks off at once never gets.
+      // Once per wait, not on every shot of a burst.
+      if (!job.data.fix && !job.data.noFix && !job.relocated && Date.now() - noFixToldAt.current > 15_000) {
+        noFixToldAt.current = Date.now();
+        showToast("No GPS fix yet — stay here a moment and the photo gets its location");
+      }
     } catch {
       showToast("Capture failed. Try again");
     } finally {
@@ -2297,6 +2306,7 @@ export default function CameraView({ active }: { active: boolean }) {
             </span>
           </div>
         )}
+        <UpdateBanner hidden={gpsStatus === "approximate" || recording} />
         <div className="cam-top">
           <span />
           <div className="cluster">

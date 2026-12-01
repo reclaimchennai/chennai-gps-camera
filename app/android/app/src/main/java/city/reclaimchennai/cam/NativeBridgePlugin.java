@@ -628,10 +628,65 @@ public class NativeBridgePlugin extends Plugin {
                 Build.VERSION.SDK_INT >= 28
                     ? pi.getLongVersionCode()
                     : pi.versionCode);
+            // who installed it: "com.android.vending" is Google Play, and
+            // an update has to come from there; anything else (a browser,
+            // Obtainium, a file manager) takes the APK from the website
+            String installer = null;
+            try {
+                android.content.pm.PackageManager pm = getContext().getPackageManager();
+                installer = Build.VERSION.SDK_INT >= 30
+                    ? pm.getInstallSourceInfo(getContext().getPackageName()).getInstallingPackageName()
+                    : pm.getInstallerPackageName(getContext().getPackageName());
+            } catch (Exception ignored) {
+                // unknown: treated as not from Play
+            }
+            out.put("installer", installer);
         } catch (Exception e) {
             out.put("ok", false);
         }
         call.resolve(out);
+    }
+
+    /**
+     * Open a link outside the app: the Play Store's page for an update,
+     * or the website's APK in the browser, which downloads it and hands it
+     * to Android's installer. The app never installs anything itself.
+     */
+    @PluginMethod
+    public void openExternal(PluginCall call) {
+        String url = call.getString("url");
+        if (url == null || !(url.startsWith("https://") || url.startsWith("market://"))) {
+            call.reject("unsupported url");
+            return;
+        }
+        try {
+            android.content.Intent i = new android.content.Intent(
+                android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url));
+            i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            if (url.startsWith("market://")) i.setPackage("com.android.vending");
+            getContext().startActivity(i);
+            JSObject out = new JSObject();
+            out.put("ok", true);
+            call.resolve(out);
+        } catch (Exception e) {
+            if (url.startsWith("market://")) {
+                // no Play Store app: its web page
+                try {
+                    android.content.Intent w = new android.content.Intent(
+                        android.content.Intent.ACTION_VIEW,
+                        android.net.Uri.parse("https://play.google.com/store/apps/details?id=" + getContext().getPackageName()));
+                    w.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                    getContext().startActivity(w);
+                    JSObject out = new JSObject();
+                    out.put("ok", true);
+                    call.resolve(out);
+                    return;
+                } catch (Exception ignored) {
+                    // fall through
+                }
+            }
+            call.reject("no app to open it");
+        }
     }
 
     // ---- streamed gallery save -------------------------------------------

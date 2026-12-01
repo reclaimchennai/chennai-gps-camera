@@ -60,7 +60,10 @@ interface NativeBridgePlugin {
     ok: boolean;
     versionName?: string;
     versionCode?: number;
+    /** the package that installed the app ("com.android.vending" = Play) */
+    installer?: string | null;
   }>;
+  openExternal(opts: { url: string }): Promise<{ ok: boolean }>;
   ensureMediaPermissions(): Promise<{
     camera: boolean;
     microphone: boolean;
@@ -265,6 +268,35 @@ export async function nativeMockLocation(): Promise<boolean | null> {
     return (await b.checkMockLocation()).mock;
   } catch {
     return null;
+  }
+}
+
+/** The installed app, for the update check; null in the browser or an
+ *  APK too old to say. */
+export async function nativeAppInfo(): Promise<{
+  versionName: string;
+  versionCode: number;
+  installer: string | null;
+} | null> {
+  const b = bridge();
+  if (!b) return null;
+  try {
+    const r = await b.getAppInfo();
+    if (!r.ok || !r.versionName || r.versionCode == null) return null;
+    return { versionName: r.versionName, versionCode: r.versionCode, installer: r.installer ?? null };
+  } catch {
+    return null;
+  }
+}
+
+/** Open a link in the app that handles it (Play Store, the browser). */
+export async function nativeOpenExternal(url: string): Promise<boolean> {
+  const b = bridge();
+  if (!b) return false;
+  try {
+    return (await b.openExternal({ url })).ok;
+  } catch {
+    return false;
   }
 }
 

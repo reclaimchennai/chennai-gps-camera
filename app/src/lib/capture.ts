@@ -65,6 +65,7 @@ import { freshFix, fixIsFromBeforeResume } from "./location";
 import { reverseGeocode } from "./geocode";
 import type { PhotoRecord, WatermarkData } from "../types";
 import { scheduleBackfill } from "./backfill";
+import { awaitsFix, scheduleLateFix } from "./lateFix";
 import { scheduleDownloads } from "./downloadQueue";
 import { latLngToDigipin } from "./geo/digipin";
 import { detectFaces } from "./detect/faces";
@@ -214,6 +215,8 @@ export function collectWatermarkData(): WatermarkData {
     // disclosure only — spoofing is allowed, but a photo made with a mock
     // location must never pass as a genuinely located one
     mockLocation: live.mockLocation || undefined,
+    // location turned down: no fix is coming to wait for
+    noFix: !live.fix && live.gpsStatus === "denied" ? true : undefined,
   };
 }
 
@@ -610,10 +613,14 @@ export async function processCapture(job: CaptureJob): Promise<CaptureResult> {
     config.fields.miniMap &&
     config.onlineMapUpgrade &&
     Boolean(settings.googleApiKey);
+  // Taken before a fix that can name a ward: kept raw, for the first
+  // good fix after it to place (lateFix.ts).
+  const awaiting = awaitsFix(data);
   const needsBackfill =
-    Boolean(data.fix) &&
-    settings.geocoder !== "off" &&
-    (wantsAddress || wantsGoogleMap);
+    awaiting ||
+    (Boolean(data.fix) &&
+      settings.geocoder !== "off" &&
+      (wantsAddress || wantsGoogleMap));
 
   // Raw copy retained only while a backfill re-composite is pending.
   let rawBlob: Blob | null = null;
@@ -654,6 +661,7 @@ export async function processCapture(job: CaptureJob): Promise<CaptureResult> {
     config,
     backfill: needsBackfill ? "pending" : "not-needed",
     hasRaw: Boolean(rawBlob),
+    awaitingFix: awaiting || undefined,
     // The device copy is QUEUED, not written now: it goes out only once
     // the watermark info is complete (backfill resolved), so files on
     // the device always carry the full card. Shooting never waits.
@@ -665,7 +673,8 @@ export async function processCapture(job: CaptureJob): Promise<CaptureResult> {
   if (rawBlob) await putBlob(record.id, "raw", rawBlob);
   await putMedia(record);
 
-  if (needsBackfill) scheduleBackfill();
+  if (awaiting) scheduleLateFix();
+  else if (needsBackfill) scheduleBackfill();
   // photos with complete info download right away (still one by one)
   if (wantsDeviceCopy) scheduleDownloads();
   // NOTE: plate OCR is user-initiated only (the Details ⓘ button) — no
@@ -878,8 +887,10 @@ async function finishNatively(job: CaptureJob): Promise<CaptureResult> {
   const wantsAddress = config.fields.address && !data.address;
   const wantsGoogleMap =
     config.fields.miniMap && config.onlineMapUpgrade && Boolean(settings.googleApiKey);
+  const awaiting = awaitsFix(data);
   const needsBackfill =
-    Boolean(data.fix) && settings.geocoder !== "off" && (wantsAddress || wantsGoogleMap);
+    awaiting ||
+    (Boolean(data.fix) && settings.geocoder !== "off" && (wantsAddress || wantsGoogleMap));
 
   // Into the gallery now, unless the card is still waiting for its
   // address: device files always carry the whole card (downloadQueue).
@@ -912,13 +923,17 @@ async function finishNatively(job: CaptureJob): Promise<CaptureResult> {
     config,
     backfill: needsBackfill ? "pending" : "not-needed",
     hasRaw: Boolean(rawBlob),
+    awaitingFix: awaiting || undefined,
+    // the camera's file, before the plugin mirrored it
+    rawMirror: rawBlob && job.mirror ? true : undefined,
     download: done.saved ? "done" : job.wantsDeviceCopy ? "queued" : undefined,
   };
   await putBlob(record.id, "final", finalBlob);
   await putBlob(record.id, "thumb", thumb);
   if (rawBlob) await putBlob(record.id, "raw", rawBlob);
   await putMedia(record);
-  if (needsBackfill) scheduleBackfill();
+  if (awaiting) scheduleLateFix();
+  else if (needsBackfill) scheduleBackfill();
   if (record.download === "queued") scheduleDownloads();
   const capMs = camera.native.lastCaptureMs;
   lastNativeFinish = {
@@ -956,7 +971,12 @@ export async function recompositePhoto(
   canvas.height = record.height;
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
+  if (record.rawMirror) {
+    ctx.translate(record.width, 0);
+    ctx.scale(-1, 1);
+  }
   ctx.drawImage(img, 0, 0);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
 
   const { profile } = useSettingsStore.getState();
   const assets: WatermarkAssets = { ...extraAssets };

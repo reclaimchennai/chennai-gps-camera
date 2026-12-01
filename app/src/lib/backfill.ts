@@ -61,8 +61,9 @@ async function runBackfill(): Promise<void> {
   if (running || !navigator.onLine) return;
   running = true;
   try {
+    // a photo still waiting for its fix is lateFix.ts's until it has one
     const pending = (await listMedia()).filter(
-      (m) => m.backfill === "pending"
+      (m) => m.backfill === "pending" && !(m.kind === "photo" && m.awaitingFix)
     );
     for (const rec of pending) {
       if (!navigator.onLine) break;
@@ -71,7 +72,7 @@ async function runBackfill(): Promise<void> {
     }
     // whatever the geocoder couldn't answer this round retries later
     const stillPending = (await listMedia()).some(
-      (m) => m.backfill === "pending"
+      (m) => m.backfill === "pending" && !(m.kind === "photo" && m.awaitingFix)
     );
     if (stillPending) scheduleBackfill(RETRY_MS);
   } finally {
@@ -99,7 +100,7 @@ async function backfillVideo(id: string): Promise<void> {
 
 async function backfillOne(id: string): Promise<void> {
   const rec = (await getMedia(id)) as PhotoRecord | undefined;
-  if (!rec || rec.backfill !== "pending") return;
+  if (!rec || rec.backfill !== "pending" || rec.awaitingFix) return;
   const fix = rec.data.fix;
   if (!fix) {
     await putMedia({ ...rec, backfill: "not-needed" });

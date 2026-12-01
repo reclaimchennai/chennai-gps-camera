@@ -308,7 +308,9 @@ function buildLines(
     lines.push({
       text: data.fix
         ? fmtCoordsLine(data.fix.lat, data.fix.lng, config.language)
-        : t.acquiring,
+        : data.noFix
+          ? t.noFix
+          : t.acquiring,
       font: body,
       role: "dim",
     });
@@ -430,6 +432,16 @@ function buildLines(
    * there is nothing in the card itself to give it away. This row is the
    * only thing that can.
    */
+  // Placed by a fix that came after the shutter (lateFix.ts): a
+  // measurement from a few seconds later, not of the moment, and says so.
+  if (data.fix && data.fixAfterS) {
+    lines.push({
+      text: t.fixAfter.replace("{s}", String(data.fixAfterS)),
+      font: `italic ${Math.round(bodyPx * 0.85)}px ${stack}`,
+      role: "dim",
+    });
+  }
+
   if (data.fix?.accuracy != null && data.fix.accuracy > APPROX_FIX_M) {
     lines.push({
       text: `${t.approx} (±${Math.round(data.fix.accuracy)} m)`,
@@ -822,7 +834,7 @@ function renderMinimal(
   const rows: string[] = [];
   if (config.fields.coords) {
     rows.push(
-      data.fix ? fmtCoordsLine(data.fix.lat, data.fix.lng, config.language) : "GPS: acquiring…"
+      data.fix ? fmtCoordsLine(data.fix.lat, data.fix.lng, config.language) : data.noFix ? "GPS: no fix" : "GPS: acquiring…"
     );
   }
   if (config.fields.datetime) {

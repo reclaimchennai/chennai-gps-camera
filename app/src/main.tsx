@@ -18,6 +18,8 @@ import { nativeAudioFocus } from "./lib/native";
 import { startLocation, startCompass } from "./lib/location";
 import { startLiveAddress } from "./lib/liveAddress";
 import { initBackfill } from "./lib/backfill";
+import { initLateFix } from "./lib/lateFix";
+import { initUpdateCheck } from "./lib/update";
 import { initDownloadQueue } from "./lib/downloadQueue";
 import { warmGeodata } from "./lib/geo/geodata";
 import { loadAddressPins } from "./lib/geo/addressPins";
@@ -116,6 +118,8 @@ void hydrateSettings().then(() => {
   startCompass();
   startLiveAddress();
   initBackfill();
+  initLateFix();
+  initUpdateCheck();
   initDownloadQueue();
 });
 warmGeodata();

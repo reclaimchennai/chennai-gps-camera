@@ -520,7 +520,7 @@ export function renderChennaiSign(
   const addressText = f.address ? (data.address ?? "") : "";
   if (f.coords) {
     rows.push(
-      data.fix ? fmtCoordsLine(data.fix.lat, data.fix.lng, lang) : t.acquiring
+      data.fix ? fmtCoordsLine(data.fix.lat, data.fix.lng, lang) : data.noFix ? t.noFix : t.acquiring
     );
   }
   if (f.digipin && data.fix) {
@@ -566,6 +566,7 @@ export function renderChennaiSign(
   // Same reasoning as the standard card: every row on this plate is
   // derived from the fix, so a fix too coarse to place the point inside a
   // ward has to be disclosed or the plate reads as certain when it is not.
+  if (data.fix && data.fixAfterS) rows.push(t.fixAfter.replace("{s}", String(data.fixAfterS)));
   const acc = data.fix?.accuracy;
   if (acc != null && acc > APPROX_FIX_M) {
     rows.push(`${t.approx} (±${Math.round(acc)} m)`);

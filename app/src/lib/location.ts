@@ -69,6 +69,7 @@ async function onFix(pos: GeolocationPosition): Promise<void> {
     accuracy: pos.coords.accuracy ?? undefined,
     altitude: pos.coords.altitude,
     heading: pos.coords.heading,
+    speed: pos.coords.speed,
     timestamp: pos.timestamp,
   };
   const store = useLiveStore.getState();
