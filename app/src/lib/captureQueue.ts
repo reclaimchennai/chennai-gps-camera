@@ -64,6 +64,11 @@ export function onPendingChange(cb: (n: number) => void): () => void {
   return () => listeners.delete(cb);
 }
 
+/** Photos taken and not yet saved. */
+export function pendingCaptures(): number {
+  return pending;
+}
+
 function setPending(n: number): void {
   pending = n;
   for (const cb of listeners) cb(n);

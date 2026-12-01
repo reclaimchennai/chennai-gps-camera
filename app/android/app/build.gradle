@@ -78,6 +78,10 @@ dependencies {
     implementation "androidx.camera:camera-effects:$camerax"
     // GPS and description tags on stills stamped natively
     implementation "androidx.exifinterface:exifinterface:1.4.2"
+    // Play's in-app updates: an update offered and installed without
+    // leaving the app, for copies installed from Google Play (Play Core
+    // SDK, Google's terms; not used for copies from the website)
+    implementation "com.google.android.play:app-update:2.1.0"
 }
 
 apply from: 'capacitor.build.gradle'

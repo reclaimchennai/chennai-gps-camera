@@ -3427,3 +3427,14 @@ a {
   background: transparent;
   color: #e2e8f0;
 }
+.update-banner span {
+  position: relative;
+}
+.update-progress {
+  display: block;
+  height: 3px;
+  margin-top: 5px;
+  border-radius: 2px;
+  background: #22c55e;
+  transition: width 0.4s ease;
+}

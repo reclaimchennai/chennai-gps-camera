@@ -689,6 +689,202 @@ public class NativeBridgePlugin extends Plugin {
         }
     }
 
+    // ---- Play in-app updates ---------------------------------------------
+    //
+    // For copies installed from Google Play: Play says whether a newer
+    // version has reached this phone, downloads it in the background while
+    // the camera stays usable (Play's "flexible" flow, after Play's own
+    // confirmation), and installs it when the app asks (completeUpdate),
+    // which restarts the app. Copies from the website never get here: Play
+    // can't update an app it didn't install.
+
+    private com.google.android.play.core.appupdate.AppUpdateManager appUpdates;
+    private com.google.android.play.core.install.InstallStateUpdatedListener installListener;
+
+    private com.google.android.play.core.appupdate.AppUpdateManager appUpdates() {
+        if (appUpdates == null) {
+            appUpdates = com.google.android.play.core.appupdate.AppUpdateManagerFactory.create(getContext());
+        }
+        return appUpdates;
+    }
+
+    private static String installStatusName(int s) {
+        switch (s) {
+            case com.google.android.play.core.install.model.InstallStatus.PENDING: return "pending";
+            case com.google.android.play.core.install.model.InstallStatus.DOWNLOADING: return "downloading";
+            case com.google.android.play.core.install.model.InstallStatus.DOWNLOADED: return "downloaded";
+            case com.google.android.play.core.install.model.InstallStatus.INSTALLING: return "installing";
+            case com.google.android.play.core.install.model.InstallStatus.INSTALLED: return "installed";
+            case com.google.android.play.core.install.model.InstallStatus.FAILED: return "failed";
+            case com.google.android.play.core.install.model.InstallStatus.CANCELED: return "canceled";
+            default: return "none";
+        }
+    }
+
+    private void listenForInstall() {
+        if (installListener != null) return;
+        installListener = state -> {
+            JSObject ev = new JSObject();
+            ev.put("status", installStatusName(state.installStatus()));
+            ev.put("bytes", state.bytesDownloaded());
+            ev.put("total", state.totalBytesToDownload());
+            notifyListeners("playUpdate", ev);
+        };
+        appUpdates().registerListener(installListener);
+    }
+
+    /** Whether Play has a newer version for this phone, and how far along it is. */
+    @PluginMethod
+    public void playUpdateCheck(PluginCall call) {
+        try {
+            appUpdates().getAppUpdateInfo()
+                .addOnSuccessListener(info -> {
+                    int avail = info.updateAvailability();
+                    JSObject out = new JSObject();
+                    out.put("ok", true);
+                    out.put("available",
+                        avail == com.google.android.play.core.install.model.UpdateAvailability.UPDATE_AVAILABLE);
+                    out.put("inProgress",
+                        avail == com.google.android.play.core.install.model.UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS);
+                    out.put("versionCode", info.availableVersionCode());
+                    out.put("flexible", info.isUpdateTypeAllowed(
+                        com.google.android.play.core.install.model.AppUpdateType.FLEXIBLE));
+                    out.put("immediate", info.isUpdateTypeAllowed(
+                        com.google.android.play.core.install.model.AppUpdateType.IMMEDIATE));
+                    out.put("status", installStatusName(info.installStatus()));
+                    out.put("bytes", info.bytesDownloaded());
+                    out.put("total", info.totalBytesToDownload());
+                    Integer stale = info.clientVersionStalenessDays();
+                    if (stale != null) out.put("staleDays", stale);
+                    // a download already under way (started before the app
+                    // last closed) keeps reporting
+                    if (info.installStatus() == com.google.android.play.core.install.model.InstallStatus.DOWNLOADING
+                            || info.installStatus() == com.google.android.play.core.install.model.InstallStatus.PENDING) {
+                        listenForInstall();
+                    }
+                    call.resolve(out);
+                })
+                .addOnFailureListener(e -> {
+                    // no Play Store, not signed in, or not installed by Play
+                    JSObject out = new JSObject();
+                    out.put("ok", false);
+                    out.put("error", String.valueOf(e.getMessage()));
+                    call.resolve(out);
+                });
+        } catch (Exception e) {
+            JSObject out = new JSObject();
+            out.put("ok", false);
+            out.put("error", String.valueOf(e.getMessage()));
+            call.resolve(out);
+        }
+    }
+
+    /**
+     * Play's update dialog. Flexible where Play allows it (the download
+     * runs in the background and the app says when to install), else
+     * immediate (Play's full screen until the new version opens).
+     * Resolves with what the person chose: "accepted", "canceled" or
+     * "failed".
+     */
+    @PluginMethod
+    public void playUpdateStart(PluginCall call) {
+        if (getActivity() == null) {
+            call.reject("no activity");
+            return;
+        }
+        try {
+            appUpdates().getAppUpdateInfo()
+                .addOnSuccessListener(info -> {
+                    int avail = info.updateAvailability();
+                    boolean flexible = info.isUpdateTypeAllowed(
+                        com.google.android.play.core.install.model.AppUpdateType.FLEXIBLE);
+                    boolean immediate = info.isUpdateTypeAllowed(
+                        com.google.android.play.core.install.model.AppUpdateType.IMMEDIATE);
+                    if (avail == com.google.android.play.core.install.model.UpdateAvailability.UPDATE_NOT_AVAILABLE
+                            || avail == com.google.android.play.core.install.model.UpdateAvailability.UNKNOWN
+                            || !(flexible || immediate)) {
+                        JSObject out = new JSObject();
+                        out.put("ok", false);
+                        out.put("result", "unavailable");
+                        call.resolve(out);
+                        return;
+                    }
+                    int type = flexible
+                        ? com.google.android.play.core.install.model.AppUpdateType.FLEXIBLE
+                        : com.google.android.play.core.install.model.AppUpdateType.IMMEDIATE;
+                    if (type == com.google.android.play.core.install.model.AppUpdateType.FLEXIBLE) listenForInstall();
+                    appUpdates().startUpdateFlow(info, getActivity(),
+                            com.google.android.play.core.appupdate.AppUpdateOptions.defaultOptions(type))
+                        .addOnSuccessListener(code -> {
+                            JSObject out = new JSObject();
+                            out.put("ok", true);
+                            out.put("type", flexible ? "flexible" : "immediate");
+                            out.put("result",
+                                code == android.app.Activity.RESULT_OK ? "accepted"
+                                    : code == android.app.Activity.RESULT_CANCELED ? "canceled"
+                                    : "failed");
+                            call.resolve(out);
+                        })
+                        .addOnFailureListener(e -> {
+                            JSObject out = new JSObject();
+                            out.put("ok", false);
+                            out.put("result", "failed");
+                            out.put("error", String.valueOf(e.getMessage()));
+                            call.resolve(out);
+                        });
+                })
+                .addOnFailureListener(e -> {
+                    JSObject out = new JSObject();
+                    out.put("ok", false);
+                    out.put("result", "failed");
+                    out.put("error", String.valueOf(e.getMessage()));
+                    call.resolve(out);
+                });
+        } catch (Exception e) {
+            JSObject out = new JSObject();
+            out.put("ok", false);
+            out.put("result", "failed");
+            out.put("error", String.valueOf(e.getMessage()));
+            call.resolve(out);
+        }
+    }
+
+    /** Install the downloaded update; Play restarts the app on the new version. */
+    @PluginMethod
+    public void playUpdateComplete(PluginCall call) {
+        try {
+            appUpdates().completeUpdate()
+                .addOnSuccessListener(v -> {
+                    JSObject out = new JSObject();
+                    out.put("ok", true);
+                    call.resolve(out);
+                })
+                .addOnFailureListener(e -> {
+                    JSObject out = new JSObject();
+                    out.put("ok", false);
+                    out.put("error", String.valueOf(e.getMessage()));
+                    call.resolve(out);
+                });
+        } catch (Exception e) {
+            JSObject out = new JSObject();
+            out.put("ok", false);
+            call.resolve(out);
+        }
+    }
+
+    @Override
+    protected void handleOnDestroy() {
+        if (installListener != null && appUpdates != null) {
+            try {
+                appUpdates.unregisterListener(installListener);
+            } catch (Exception ignored) {
+                // going away anyway
+            }
+            installListener = null;
+        }
+        super.handleOnDestroy();
+    }
+
     // ---- streamed gallery save -------------------------------------------
 
     private static class PendingSave {

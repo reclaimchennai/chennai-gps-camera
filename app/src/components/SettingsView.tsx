@@ -1,4 +1,4 @@
-import { useUpdateOffer } from "./UpdateBanner";
+import { updateText, useUpdateOffer } from "./UpdateBanner";
 import { checkForUpdate, startUpdate } from "../lib/update";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
@@ -769,14 +769,23 @@ export default function SettingsView() {
 function UpdateRow() {
   const offer = useUpdateOffer();
   const [state, setState] = useState<"idle" | "checking" | "current">("idle");
+  const text = offer && updateText(offer);
   return (
     <Row
-      label={offer ? `Update to ${offer.versionName}` : "App updates"}
+      label={
+        !offer
+          ? "App updates"
+          : offer.stage === "offer"
+            ? offer.versionName
+              ? `Update to ${offer.versionName}`
+              : "Update the app"
+            : text!.title
+      }
       hint={
         offer
-          ? offer.fromPlay
-            ? `You have ${offer.current}. Opens Google Play`
-            : `You have ${offer.current}. Downloads the new APK`
+          ? offer.stage === "offer"
+            ? `You have ${offer.current}. ${offer.via === "play" ? "Updates here, from Google Play" : offer.via === "store" ? "Opens Google Play" : "Downloads the new APK"}`
+            : text!.detail
           : state === "checking"
             ? "Checking…"
             : state === "current"

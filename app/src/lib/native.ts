@@ -64,6 +64,14 @@ interface NativeBridgePlugin {
     installer?: string | null;
   }>;
   openExternal(opts: { url: string }): Promise<{ ok: boolean }>;
+  /** Play's in-app updates (copies installed from Play) */
+  playUpdateCheck(): Promise<PlayUpdateInfo>;
+  playUpdateStart(): Promise<{ ok: boolean; result: "accepted" | "canceled" | "failed" | "unavailable"; type?: "flexible" | "immediate" }>;
+  playUpdateComplete(): Promise<{ ok: boolean }>;
+  addListener?(
+    event: "playUpdate",
+    cb: (d: PlayInstallState) => void
+  ): Promise<{ remove: () => Promise<void> | void }> | { remove: () => Promise<void> | void };
   ensureMediaPermissions(): Promise<{
     camera: boolean;
     microphone: boolean;
@@ -286,6 +294,70 @@ export async function nativeAppInfo(): Promise<{
     return { versionName: r.versionName, versionCode: r.versionCode, installer: r.installer ?? null };
   } catch {
     return null;
+  }
+}
+
+export type PlayInstallStatus =
+  | "none" | "pending" | "downloading" | "downloaded" | "installing" | "installed" | "failed" | "canceled";
+export interface PlayInstallState {
+  status: PlayInstallStatus;
+  bytes: number;
+  total: number;
+}
+export interface PlayUpdateInfo extends PlayInstallState {
+  ok: boolean;
+  /** Play has a newer version for this phone */
+  available?: boolean;
+  /** an immediate update this app started was left part way */
+  inProgress?: boolean;
+  versionCode?: number;
+  flexible?: boolean;
+  immediate?: boolean;
+  staleDays?: number;
+}
+
+/** What Play says about updates, or null where it can't answer. */
+export async function nativePlayUpdateCheck(): Promise<PlayUpdateInfo | null> {
+  const b = bridge();
+  if (!b?.playUpdateCheck) return null;
+  try {
+    const r = await b.playUpdateCheck();
+    return r.ok ? r : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Play's update dialog; what the person chose. */
+export async function nativePlayUpdateStart(): Promise<{ result: string; type?: string }> {
+  const b = bridge();
+  if (!b?.playUpdateStart) return { result: "failed" };
+  try {
+    return await b.playUpdateStart();
+  } catch {
+    return { result: "failed" };
+  }
+}
+
+/** Install the update Play has downloaded; the app restarts on it. */
+export async function nativePlayUpdateComplete(): Promise<boolean> {
+  const b = bridge();
+  if (!b?.playUpdateComplete) return false;
+  try {
+    return (await b.playUpdateComplete()).ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Play's download progress, as it goes. */
+export function onNativePlayInstall(cb: (s: PlayInstallState) => void): void {
+  const b = bridge();
+  if (!b?.addListener) return;
+  try {
+    void Promise.resolve(b.addListener("playUpdate", cb)).catch(() => {});
+  } catch {
+    // no events: the next check reads the state instead
   }
 }
 
