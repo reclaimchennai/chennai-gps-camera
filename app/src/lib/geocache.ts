@@ -46,8 +46,11 @@ interface Entry {
  *
  * v8: on a mapped road, the card names that road (geo/streetLine.ts);
  * v7 entries hold a corner building's cross street.
+ *
+ * v9: main roads count as under the photo further from their centreline
+ * (roads.ts REACH_M); a v8 entry beside one holds a far-off building.
  */
-const KEY = "geocache-v8";
+const KEY = "geocache-v9";
 /**
  * ~11 m at 4 decimal places.
  *

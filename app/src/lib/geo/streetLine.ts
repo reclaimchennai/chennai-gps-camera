@@ -30,12 +30,14 @@ export interface GeoAnswer {
 }
 
 /**
- * Close enough to a road's centreline to be on it. Tight on purpose: a
- * person in a lane OpenStreetMap does not have can still be near a
- * mapped road, and there Google's answer is the better one. Past this
- * the card keeps Google's answer, as before.
+ * Close enough to a road's centreline to be on it, for a road whose pack
+ * has no class (roads.ts REACH_M widens it for main roads). Tight on
+ * purpose: a person in a lane OpenStreetMap does not have can still be
+ * near a mapped road, and there Google's answer is the better one. Past
+ * this the card keeps Google's answer, as before.
  */
 export const ON_ROAD_M = 10;
+const reach = (r: RoadHere) => r.reach ?? ON_ROAD_M;
 /** Two roads this close in distance are a junction: either may be meant. */
 const JUNCTION_M = 4;
 /** Google's answers further than this are not on the spot at all. */
@@ -131,7 +133,7 @@ export function onTheRoad(
   const first = answers[0];
   if (!first) return null;
   const road = roads[0];
-  if (!road || road.meters > ON_ROAD_M) return null;
+  if (!road || road.meters > reach(road)) return null;
   // the road's name in the card's language, or nothing to offer: an
   // English road name in a Tamil address reads as a mistake
   const name = lang === "en" ? road.name : road.localName;
@@ -146,7 +148,7 @@ export function onTheRoad(
 
   // at a junction either road may be the one meant; Google's answer on
   // either stands
-  const close = roads.filter((r) => r.meters - road.meters <= JUNCTION_M && r.meters <= ON_ROAD_M);
+  const close = roads.filter((r) => r.meters - road.meters <= JUNCTION_M && r.meters <= reach(r));
   if (close.some((r) => matches(first, r))) return null;
 
   // a building Google listed on this road, nearest first as Google ordered them

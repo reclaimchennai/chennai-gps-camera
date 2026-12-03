@@ -2253,6 +2253,13 @@ export class CameraController {
           `(waited ${this.native.slowestCapture.waitMs} ms, camera ${this.native.slowestCapture.ms} ms, ` +
           `${new Date(this.native.slowestCapture.at).toLocaleTimeString()})`
         : "none yet",
+      // what the person feels: press to the sensor taking the picture
+      "Slowest shutter lag": this.native.slowestLag
+        ? `${this.native.slowestLag.waitMs + this.native.slowestLag.startMs} ms ` +
+          `(waited ${this.native.slowestLag.waitMs} ms, sensor ${this.native.slowestLag.startMs} ms` +
+          `${this.native.slowestLag.zsl ? ", zero lag on" : ""}, ` +
+          `${new Date(this.native.slowestLag.at).toLocaleTimeString()})`
+        : "none yet",
       Runtime: "Android app",
       Build: `${__BUILD_TS__.slice(0, 16).replace("T", " ")} UTC`,
     };

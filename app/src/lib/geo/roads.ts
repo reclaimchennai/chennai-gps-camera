@@ -18,12 +18,26 @@ interface RoadPack {
   local?: Record<string, Record<string, string>>;
   /** per road: name index, then delta-encoded x, y at 1e-5 degrees */
   ways: number[][];
+  /** per road, how wide its class is: 0 residential and lanes, 1
+   *  tertiary, 2 secondary, 3 primary and up (packs before v1.54.1 have
+   *  none) */
+  cls?: number[];
 }
+
+/**
+ * How far from a road's centreline a point still stands on that road, by
+ * the road's class. A person on the footpath of a four-lane road is 10 m
+ * or more from its centre, and GPS adds a few more: on BB Road in
+ * Vyasarpadi a photo 12 m from the line printed the address of a house
+ * on a road 1 km away. Lanes keep 10 m, where a person in a lane
+ * OpenStreetMap does not have can still be near a mapped one.
+ */
+export const REACH_M = [10, 15, 18, 22];
 
 /** Decoded, with a grid of ~550 m cells for lookups. */
 interface Loaded {
   pack: RoadPack;
-  lines: { name: number; xy: Float64Array }[];
+  lines: { name: number; reach: number; xy: Float64Array }[];
   cells: Map<string, number[]>;
 }
 
@@ -34,7 +48,7 @@ let loading: Promise<Loaded | null> | null = null;
 function decode(pack: RoadPack): Loaded {
   const lines: Loaded["lines"] = [];
   const cells = new Map<string, number[]>();
-  for (const w of pack.ways) {
+  pack.ways.forEach((w, wi) => {
     const xy = new Float64Array(w.length - 1);
     let x = 0;
     let y = 0;
@@ -45,7 +59,7 @@ function decode(pack: RoadPack): Loaded {
       xy[i] = y / 1e5;
     }
     const li = lines.length;
-    lines.push({ name: w[0], xy });
+    lines.push({ name: w[0], reach: REACH_M[pack.cls?.[wi] ?? 0] ?? REACH_M[0], xy });
     // every cell a segment's box touches (segments are short in a city)
     const seen = new Set<string>();
     for (let k = 0; k + 3 < xy.length; k += 2) {
@@ -64,7 +78,7 @@ function decode(pack: RoadPack): Loaded {
         }
       }
     }
-  }
+  });
   return { pack, lines, cells };
 }
 
@@ -112,6 +126,9 @@ export interface RoadHere {
   localName?: string;
   /** metres from the point to the road's centreline */
   meters: number;
+  /** up to how many metres from the centreline counts as on this road
+   *  (REACH_M, by its class); streetLine's ON_ROAD_M when not given */
+  reach?: number;
 }
 
 /**
@@ -130,11 +147,11 @@ export async function roadsNear(
   const ky = 110_574;
   const c = Math.floor(lng / CELL);
   const r = Math.floor(lat / CELL);
-  const best = new Map<number, number>();
+  const best = new Map<number, { d: number; reach: number }>();
   for (let dc = -1; dc <= 1; dc++) {
     for (let dr = -1; dr <= 1; dr++) {
       for (const li of L.cells.get(`${c + dc}_${r + dr}`) ?? []) {
-        const { name, xy } = L.lines[li];
+        const { name, reach, xy } = L.lines[li];
         for (let k = 0; k + 3 < xy.length; k += 2) {
           const ax = (xy[k] - lng) * kx;
           const ay = (xy[k + 1] - lat) * ky;
@@ -145,16 +162,19 @@ export async function roadsNear(
           const len = dx * dx + dy * dy;
           const t = len ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len)) : 0;
           const d = Math.hypot(ax + t * dx, ay + t * dy);
-          if (d <= radius && d < (best.get(name) ?? Infinity)) best.set(name, d);
+          const had = best.get(name);
+          if (d <= radius && (!had || d < had.d)) best.set(name, { d, reach: Math.max(reach, had?.reach ?? 0) });
+          else if (had && d <= radius) had.reach = Math.max(had.reach, reach);
         }
       }
     }
   }
   return [...best.entries()]
-    .sort((a, b) => a[1] - b[1])
-    .map(([i, meters]) => ({
+    .sort((a, b) => a[1].d - b[1].d)
+    .map(([i, { d, reach }]) => ({
       name: L.pack.names[i],
       localName: lang === "en" ? undefined : L.pack.local?.[lang]?.[String(i)],
-      meters,
+      meters: d,
+      reach,
     }));
 }

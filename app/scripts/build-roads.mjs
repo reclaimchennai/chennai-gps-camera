@@ -62,8 +62,13 @@ const ways = osm.elements.filter(
     (e.geometry?.length ?? 0) >= 2
 );
 
+// how wide a road is, by class: the card counts a point as on a road this
+// far from its centreline (geo/roads.ts). 0: lanes and residential
+// streets; 1: tertiary; 2: secondary; 3: primary, trunk, motorway.
+const CLASS = { tertiary: 1, secondary: 2, primary: 3, trunk: 3, motorway: 3 };
 const names = [];
 const nameIdx = new Map();
+const cls = [];
 const local = { ta: {}, hi: {} };
 const out = [];
 for (const w of ways) {
@@ -89,6 +94,7 @@ for (const w of ways) {
     py = y;
   }
   out.push(arr);
+  cls.push(CLASS[w.tags.highway.replace(/_link$/, "")] ?? 0);
 }
 
 const pack = {
@@ -99,6 +105,8 @@ const pack = {
   names,
   local,
   ways: out,
+  // per way, its class (CLASS above); older apps ignore it
+  cls,
 };
 pack.version = createHash("sha256").update(JSON.stringify(pack)).digest("hex").slice(0, 12);
 const text = JSON.stringify(pack);

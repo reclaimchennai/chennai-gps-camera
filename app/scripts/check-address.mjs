@@ -168,6 +168,17 @@ try {
       madhavaram: [13.110432, 80.243609, [
         at("2-143, Perambur, Chennai, Tamil Nadu 600011, India", undefined, 13.11045, 80.24369),
       ]],
+      // Vyasarpadi, 3 Dec (Nothing Phone 3): 12 m from BB Road's centreline,
+      // a tertiary road, and Google's nearest building on a road 1 km off
+      bbRoad: [13.109189, 80.252425, [
+        at("140, Perambur Paper Mills Rd, Chinnaiyan Colony, Vyasarpadi, Chennai, Tamil Nadu 600011, India", "Perambur Paper Mills Road"),
+      ]],
+      // Perambur, 3 Dec: the photographer was on School Road, which
+      // OpenStreetMap has without a name; the nearest named road is 53 m
+      // off, so Google's answer stands
+      schoolRoad: [13.111441, 80.245277, [
+        at("13/26, Raja Badar St, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu 600011, India", "Raja Badar Street"),
+      ]],
       // Adambakkam (recorded from the phone geocoder): a corner plot on
       // 4th Street first, the main road's buildings behind it, at the
       // junction of the two
@@ -225,6 +236,16 @@ try {
     "Madhavaram High Road named where Google gave no street (\"2-143, Perambur\")",
     roads.madhavaram === "Madhavaram High Road, Perambur, Chennai, Tamil Nadu - 600011",
     `${roads.madhavaram} — ${roads.madhavaramWhy}`
+  );
+  check(
+    "a main road counts as under the photo further from its centreline (BB Road, 12 m, tertiary)",
+    roads.bbRoad === "BB Road, Chinnaiyan Colony, Vyasarpadi, Chennai, Tamil Nadu - 600011",
+    `${roads.bbRoad} — ${roads.bbRoadWhy}`
+  );
+  check(
+    "away from any named road Google's answer stands (School Road, unnamed in OpenStreetMap)",
+    roads.schoolRoad === "13/26, Raja Badar St, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu - 600011" && !roads.schoolRoadWhy,
+    `${roads.schoolRoad} ${roads.schoolRoadWhy ?? ""}`
   );
   // 7.2 m from the main road and 7.4 m from 4th Street: a junction, where
   // the road lines cannot say which one the photo is of

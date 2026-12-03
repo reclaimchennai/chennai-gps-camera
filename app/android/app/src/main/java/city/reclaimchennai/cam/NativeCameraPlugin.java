@@ -1432,7 +1432,16 @@ public class NativeCameraPlugin extends Plugin {
                 new ImageCapture.OutputFileOptions.Builder(out).build();
             final long started = System.nanoTime();
             final boolean zsl = zslActive;
+            // when the sensor began this photo: what the shutter lag is.
+            // The rest of `ms` is encoding and writing the JPEG, after
+            // the picture is already fixed.
+            final long[] exposed = {0L};
             imageCapture.takePicture(opts, io, new ImageCapture.OnImageSavedCallback() {
+                @Override
+                public void onCaptureStarted() {
+                    exposed[0] = System.nanoTime();
+                }
+
                 @Override
                 public void onImageSaved(@NonNull ImageCapture.OutputFileResults results) {
                     JSObject res = new JSObject();
@@ -1441,6 +1450,7 @@ public class NativeCameraPlugin extends Plugin {
                     // how long the request waited before the camera was
                     // asked: the UI thread, or a lens change in progress
                     res.put("waitMs", (started - asked) / 1_000_000L);
+                    if (exposed[0] != 0L) res.put("startMs", (exposed[0] - started) / 1_000_000L);
                     // the upright size, so the card can be drawn for it
                     // before anything decodes the photo
                     try {

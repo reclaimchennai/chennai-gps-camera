@@ -153,6 +153,9 @@ interface NativeCameraPlugin {
     ms: number;
     /** waited before the camera was asked (UI thread, lens change) */
     waitMs?: number;
+    /** from asking the camera to the sensor starting the photo: the
+     *  shutter lag itself (v1.54.1+) */
+    startMs?: number;
     zsl: boolean;
     /** upright size of the JPEG (v1.50+) */
     width?: number;
