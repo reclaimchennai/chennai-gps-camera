@@ -32,7 +32,12 @@
    ],
    "version": "0bd77b115295",
    "bytes": 1797602,
-   "attribution": "Boundary and local-language name data from Vonter/city-officials (CC BY 4.0), built on data.opencity.in and government sources; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL)"
+   "attribution": "Boundary and local-language name data from Vonter/city-officials (CC BY 4.0), built on data.opencity.in and government sources; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); street names © OpenStreetMap contributors (ODbL)",
+   "roads": {
+    "file": "bengaluru-roads.json",
+    "version": "8ef968518631",
+    "bytes": 2060171
+   }
   },
   {
    "id": "hyderabad",
@@ -46,7 +51,12 @@
    ],
    "version": "1c00ee4a2bda",
    "bytes": 1425089,
-   "attribution": "Boundary and local-language name data from Vonter/city-officials (CC BY 4.0), built on data.opencity.in and government sources; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL)"
+   "attribution": "Boundary and local-language name data from Vonter/city-officials (CC BY 4.0), built on data.opencity.in and government sources; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); street names © OpenStreetMap contributors (ODbL)",
+   "roads": {
+    "file": "hyderabad-roads.json",
+    "version": "e6e82f91ecef",
+    "bytes": 907581
+   }
   },
   {
    "id": "delhi",
@@ -60,7 +70,12 @@
    ],
    "version": "5b7972acd0bc",
    "bytes": 581778,
-   "attribution": "Ward boundaries from DataMeet Municipal_Spatial_Data (open government data); railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL)"
+   "attribution": "Ward boundaries from DataMeet Municipal_Spatial_Data (open government data); railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); street names © OpenStreetMap contributors (ODbL)",
+   "roads": {
+    "file": "delhi-roads.json",
+    "version": "99440f128a9d",
+    "bytes": 1223194
+   }
   },
   {
    "id": "kolkata",
@@ -74,7 +89,12 @@
    ],
    "version": "726638892064",
    "bytes": 287375,
-   "attribution": "Boundary and local-language name data from Vonter/city-officials (CC BY 4.0), built on data.opencity.in and government sources; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL)"
+   "attribution": "Boundary and local-language name data from Vonter/city-officials (CC BY 4.0), built on data.opencity.in and government sources; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); street names © OpenStreetMap contributors (ODbL)",
+   "roads": {
+    "file": "kolkata-roads.json",
+    "version": "45f998bd8e5c",
+    "bytes": 483727
+   }
   },
   {
    "id": "mumbai",
@@ -88,7 +108,12 @@
    ],
    "version": "b56bbe488b89",
    "bytes": 259134,
-   "attribution": "Boundary and local-language name data from Vonter/city-officials (CC BY 4.0), built on data.opencity.in and government sources; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL)"
+   "attribution": "Boundary and local-language name data from Vonter/city-officials (CC BY 4.0), built on data.opencity.in and government sources; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); street names © OpenStreetMap contributors (ODbL)",
+   "roads": {
+    "file": "mumbai-roads.json",
+    "version": "d0d7191bf417",
+    "bytes": 846417
+   }
   },
   {
    "id": "pune",
@@ -102,7 +127,12 @@
    ],
    "version": "40d107fe03c3",
    "bytes": 139205,
-   "attribution": "Boundary and local-language name data from Vonter/city-officials (CC BY 4.0), built on data.opencity.in and government sources; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL)"
+   "attribution": "Boundary and local-language name data from Vonter/city-officials (CC BY 4.0), built on data.opencity.in and government sources; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); street names © OpenStreetMap contributors (ODbL)",
+   "roads": {
+    "file": "pune-roads.json",
+    "version": "ee2aaabb3563",
+    "bytes": 573148
+   }
   },
   {
    "id": "visakhapatnam",
@@ -116,7 +146,12 @@
    ],
    "version": "0ddf09f2e08d",
    "bytes": 185759,
-   "attribution": "Boundary and local-language name data from Vonter/city-officials (CC BY 4.0), built on data.opencity.in and government sources; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL)"
+   "attribution": "Boundary and local-language name data from Vonter/city-officials (CC BY 4.0), built on data.opencity.in and government sources; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); street names © OpenStreetMap contributors (ODbL)",
+   "roads": {
+    "file": "visakhapatnam-roads.json",
+    "version": "2c6af7387dba",
+    "bytes": 228855
+   }
   },
   {
    "id": "tamilnadu",
@@ -130,7 +165,1013 @@
    ],
    "version": "ddc391fc3d44",
    "bytes": 19988071,
-   "attribution": "TNGIS / Tamil Nadu Government (local bodies, village panchayats); cantonments and railway stations © OpenStreetMap contributors (ODbL); police boundaries: Reclaim Chennai; place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL)"
+   "attribution": "TNGIS / Tamil Nadu Government (local bodies, village panchayats); cantonments and railway stations © OpenStreetMap contributors (ODbL); police boundaries: Reclaim Chennai; place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); street names © OpenStreetMap contributors (ODbL)",
+   "roads": {
+    "version": "408204181bf4",
+    "tiles": [
+     {
+      "file": "tamilnadu-roads-152_17.json",
+      "version": "e5e91ccde9ff",
+      "bytes": 2336,
+      "bbox": [
+       76,
+       8.5,
+       76.5,
+       9
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-152_18.json",
+      "version": "5b96f3355697",
+      "bytes": 202015,
+      "bbox": [
+       76,
+       9,
+       76.5,
+       9.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-152_19.json",
+      "version": "283efb517b85",
+      "bytes": 753410,
+      "bbox": [
+       76,
+       9.5,
+       76.5,
+       10
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-152_20.json",
+      "version": "6a52e159ab89",
+      "bytes": 824530,
+      "bbox": [
+       76,
+       10,
+       76.5,
+       10.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-152_21.json",
+      "version": "56606e053238",
+      "bytes": 454408,
+      "bbox": [
+       76,
+       10.5,
+       76.5,
+       11
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-152_22.json",
+      "version": "3b4bafee8991",
+      "bytes": 225489,
+      "bbox": [
+       76,
+       11,
+       76.5,
+       11.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-152_23.json",
+      "version": "9b36a67dafb4",
+      "bytes": 75326,
+      "bbox": [
+       76,
+       11.5,
+       76.5,
+       12
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-152_24.json",
+      "version": "3f6a1b7c5b4a",
+      "bytes": 4556,
+      "bbox": [
+       76,
+       12,
+       76.5,
+       12.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-152_25.json",
+      "version": "c35a7fefc3e7",
+      "bytes": 10714,
+      "bbox": [
+       76,
+       12.5,
+       76.5,
+       13
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-152_26.json",
+      "version": "76c4cd34eb8f",
+      "bytes": 43448,
+      "bbox": [
+       76,
+       13,
+       76.5,
+       13.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-152_27.json",
+      "version": "07adf4e2c53e",
+      "bytes": 10259,
+      "bbox": [
+       76,
+       13.5,
+       76.5,
+       14
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-153_16.json",
+      "version": "7587647b104d",
+      "bytes": 214780,
+      "bbox": [
+       76.5,
+       8,
+       77,
+       8.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-153_17.json",
+      "version": "d6163b8f46c8",
+      "bytes": 1023425,
+      "bbox": [
+       76.5,
+       8.5,
+       77,
+       9
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-153_18.json",
+      "version": "c9148b07409f",
+      "bytes": 1044127,
+      "bbox": [
+       76.5,
+       9,
+       77,
+       9.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-153_19.json",
+      "version": "37139d3d9925",
+      "bytes": 1285410,
+      "bbox": [
+       76.5,
+       9.5,
+       77,
+       10
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-153_20.json",
+      "version": "91557685843f",
+      "bytes": 499578,
+      "bbox": [
+       76.5,
+       10,
+       77,
+       10.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-153_21.json",
+      "version": "b3cca907347d",
+      "bytes": 552846,
+      "bbox": [
+       76.5,
+       10.5,
+       77,
+       11
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-153_22.json",
+      "version": "88456cc01f2c",
+      "bytes": 484119,
+      "bbox": [
+       76.5,
+       11,
+       77,
+       11.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-153_23.json",
+      "version": "a34bb169ba03",
+      "bytes": 75851,
+      "bbox": [
+       76.5,
+       11.5,
+       77,
+       12
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-153_24.json",
+      "version": "e00bfe96473f",
+      "bytes": 204109,
+      "bbox": [
+       76.5,
+       12,
+       77,
+       12.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-153_25.json",
+      "version": "636bc15d9ef0",
+      "bytes": 33554,
+      "bbox": [
+       76.5,
+       12.5,
+       77,
+       13
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-153_26.json",
+      "version": "faaf00cdced9",
+      "bytes": 38029,
+      "bbox": [
+       76.5,
+       13,
+       77,
+       13.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-153_27.json",
+      "version": "9ee536e7cc2d",
+      "bytes": 3474,
+      "bbox": [
+       76.5,
+       13.5,
+       77,
+       14
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-154_16.json",
+      "version": "d26b60e3d2af",
+      "bytes": 352926,
+      "bbox": [
+       77,
+       8,
+       77.5,
+       8.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-154_17.json",
+      "version": "dcfe762b4cdf",
+      "bytes": 399737,
+      "bbox": [
+       77,
+       8.5,
+       77.5,
+       9
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-154_18.json",
+      "version": "30b5e52c2e53",
+      "bytes": 135873,
+      "bbox": [
+       77,
+       9,
+       77.5,
+       9.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-154_19.json",
+      "version": "1c252048f156",
+      "bytes": 451415,
+      "bbox": [
+       77,
+       9.5,
+       77.5,
+       10
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-154_20.json",
+      "version": "5cdefe03334e",
+      "bytes": 285627,
+      "bbox": [
+       77,
+       10,
+       77.5,
+       10.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-154_21.json",
+      "version": "90a024008115",
+      "bytes": 265340,
+      "bbox": [
+       77,
+       10.5,
+       77.5,
+       11
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-154_22.json",
+      "version": "a70b7ccd4ae4",
+      "bytes": 328565,
+      "bbox": [
+       77,
+       11,
+       77.5,
+       11.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-154_23.json",
+      "version": "d8e2cd6a6edc",
+      "bytes": 29530,
+      "bbox": [
+       77,
+       11.5,
+       77.5,
+       12
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-154_24.json",
+      "version": "d2ecfe13f6e3",
+      "bytes": 17542,
+      "bbox": [
+       77,
+       12,
+       77.5,
+       12.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-154_25.json",
+      "version": "a2071113369a",
+      "bytes": 240776,
+      "bbox": [
+       77,
+       12.5,
+       77.5,
+       13
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-154_26.json",
+      "version": "f2f6552e8376",
+      "bytes": 174898,
+      "bbox": [
+       77,
+       13,
+       77.5,
+       13.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-154_27.json",
+      "version": "b2d9de50246d",
+      "bytes": 2148,
+      "bbox": [
+       77,
+       13.5,
+       77.5,
+       14
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-155_16.json",
+      "version": "817239f39481",
+      "bytes": 79343,
+      "bbox": [
+       77.5,
+       8,
+       78,
+       8.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-155_17.json",
+      "version": "7710a70db540",
+      "bytes": 145166,
+      "bbox": [
+       77.5,
+       8.5,
+       78,
+       9
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-155_18.json",
+      "version": "b8f3f4a088c0",
+      "bytes": 87256,
+      "bbox": [
+       77.5,
+       9,
+       78,
+       9.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-155_19.json",
+      "version": "fb2a1a7eb0cf",
+      "bytes": 128568,
+      "bbox": [
+       77.5,
+       9.5,
+       78,
+       10
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-155_20.json",
+      "version": "f653f7a6b8a3",
+      "bytes": 268961,
+      "bbox": [
+       77.5,
+       10,
+       78,
+       10.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-155_21.json",
+      "version": "a2c16a4e713e",
+      "bytes": 175441,
+      "bbox": [
+       77.5,
+       10.5,
+       78,
+       11
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-155_22.json",
+      "version": "0acb888ceb56",
+      "bytes": 282748,
+      "bbox": [
+       77.5,
+       11,
+       78,
+       11.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-155_23.json",
+      "version": "b65270d1379d",
+      "bytes": 133395,
+      "bbox": [
+       77.5,
+       11.5,
+       78,
+       12
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-155_24.json",
+      "version": "2b14eca84e89",
+      "bytes": 47422,
+      "bbox": [
+       77.5,
+       12,
+       78,
+       12.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-155_25.json",
+      "version": "91b3d48d853d",
+      "bytes": 1528580,
+      "bbox": [
+       77.5,
+       12.5,
+       78,
+       13
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-155_26.json",
+      "version": "ed075a24b05b",
+      "bytes": 991466,
+      "bbox": [
+       77.5,
+       13,
+       78,
+       13.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-155_27.json",
+      "version": "6b917a25b227",
+      "bytes": 7653,
+      "bbox": [
+       77.5,
+       13.5,
+       78,
+       14
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-156_16.json",
+      "version": "2c05bc2976ec",
+      "bytes": 13471,
+      "bbox": [
+       78,
+       8,
+       78.5,
+       8.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-156_17.json",
+      "version": "1130ace7b063",
+      "bytes": 68209,
+      "bbox": [
+       78,
+       8.5,
+       78.5,
+       9
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-156_18.json",
+      "version": "6a2518c6d5f9",
+      "bytes": 68122,
+      "bbox": [
+       78,
+       9,
+       78.5,
+       9.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-156_19.json",
+      "version": "748a426ffaff",
+      "bytes": 278712,
+      "bbox": [
+       78,
+       9.5,
+       78.5,
+       10
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-156_20.json",
+      "version": "478c57c005b0",
+      "bytes": 183335,
+      "bbox": [
+       78,
+       10,
+       78.5,
+       10.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-156_21.json",
+      "version": "8a25addcfaed",
+      "bytes": 123084,
+      "bbox": [
+       78,
+       10.5,
+       78.5,
+       11
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-156_22.json",
+      "version": "993339079ff6",
+      "bytes": 186439,
+      "bbox": [
+       78,
+       11,
+       78.5,
+       11.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-156_23.json",
+      "version": "3b3d255683f2",
+      "bytes": 215154,
+      "bbox": [
+       78,
+       11.5,
+       78.5,
+       12
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-156_24.json",
+      "version": "30d5a3f41dad",
+      "bytes": 111872,
+      "bbox": [
+       78,
+       12,
+       78.5,
+       12.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-156_25.json",
+      "version": "b31825e64d20",
+      "bytes": 110891,
+      "bbox": [
+       78,
+       12.5,
+       78.5,
+       13
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-156_26.json",
+      "version": "f4b870536d57",
+      "bytes": 70833,
+      "bbox": [
+       78,
+       13,
+       78.5,
+       13.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-156_27.json",
+      "version": "e497d7ba0e26",
+      "bytes": 13597,
+      "bbox": [
+       78,
+       13.5,
+       78.5,
+       14
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-157_18.json",
+      "version": "e96c4dbe2b67",
+      "bytes": 37283,
+      "bbox": [
+       78.5,
+       9,
+       79,
+       9.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-157_19.json",
+      "version": "b3141c5e0829",
+      "bytes": 76351,
+      "bbox": [
+       78.5,
+       9.5,
+       79,
+       10
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-157_20.json",
+      "version": "7751e0b10a5e",
+      "bytes": 176840,
+      "bbox": [
+       78.5,
+       10,
+       79,
+       10.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-157_21.json",
+      "version": "19cfd3e5e05f",
+      "bytes": 247832,
+      "bbox": [
+       78.5,
+       10.5,
+       79,
+       11
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-157_22.json",
+      "version": "f3f148aff897",
+      "bytes": 107507,
+      "bbox": [
+       78.5,
+       11,
+       79,
+       11.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-157_23.json",
+      "version": "de40b4326caa",
+      "bytes": 117289,
+      "bbox": [
+       78.5,
+       11.5,
+       79,
+       12
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-157_24.json",
+      "version": "8a2956ba5ea2",
+      "bytes": 88636,
+      "bbox": [
+       78.5,
+       12,
+       79,
+       12.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-157_25.json",
+      "version": "15104f16c351",
+      "bytes": 113721,
+      "bbox": [
+       78.5,
+       12.5,
+       79,
+       13
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-157_26.json",
+      "version": "4d7504ad91c7",
+      "bytes": 110445,
+      "bbox": [
+       78.5,
+       13,
+       79,
+       13.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-157_27.json",
+      "version": "94d0254fa7dc",
+      "bytes": 39065,
+      "bbox": [
+       78.5,
+       13.5,
+       79,
+       14
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-158_18.json",
+      "version": "48a8b3770b66",
+      "bytes": 4719,
+      "bbox": [
+       79,
+       9,
+       79.5,
+       9.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-158_19.json",
+      "version": "76d5c20bbeba",
+      "bytes": 17971,
+      "bbox": [
+       79,
+       9.5,
+       79.5,
+       10
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-158_20.json",
+      "version": "5203f5f23aac",
+      "bytes": 99210,
+      "bbox": [
+       79,
+       10,
+       79.5,
+       10.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-158_21.json",
+      "version": "183154701f5d",
+      "bytes": 256064,
+      "bbox": [
+       79,
+       10.5,
+       79.5,
+       11
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-158_22.json",
+      "version": "d32906165c50",
+      "bytes": 157461,
+      "bbox": [
+       79,
+       11,
+       79.5,
+       11.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-158_23.json",
+      "version": "ffff1460405f",
+      "bytes": 202947,
+      "bbox": [
+       79,
+       11.5,
+       79.5,
+       12
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-158_24.json",
+      "version": "92280451d2d4",
+      "bytes": 185717,
+      "bbox": [
+       79,
+       12,
+       79.5,
+       12.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-158_25.json",
+      "version": "84bdfc4d41d0",
+      "bytes": 244773,
+      "bbox": [
+       79,
+       12.5,
+       79.5,
+       13
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-158_26.json",
+      "version": "41721d6212d0",
+      "bytes": 212635,
+      "bbox": [
+       79,
+       13,
+       79.5,
+       13.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-158_27.json",
+      "version": "9d1871e2e5d4",
+      "bytes": 19652,
+      "bbox": [
+       79,
+       13.5,
+       79.5,
+       14
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-159_20.json",
+      "version": "18f14397b78d",
+      "bytes": 52596,
+      "bbox": [
+       79.5,
+       10,
+       80,
+       10.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-159_21.json",
+      "version": "0d846398b6ba",
+      "bytes": 181964,
+      "bbox": [
+       79.5,
+       10.5,
+       80,
+       11
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-159_22.json",
+      "version": "129587c0fbb5",
+      "bytes": 198662,
+      "bbox": [
+       79.5,
+       11,
+       80,
+       11.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-159_23.json",
+      "version": "830af277e4f3",
+      "bytes": 384583,
+      "bbox": [
+       79.5,
+       11.5,
+       80,
+       12
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-159_24.json",
+      "version": "2de1b48a69fe",
+      "bytes": 203659,
+      "bbox": [
+       79.5,
+       12,
+       80,
+       12.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-159_25.json",
+      "version": "cd6458ac03ec",
+      "bytes": 345720,
+      "bbox": [
+       79.5,
+       12.5,
+       80,
+       13
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-159_26.json",
+      "version": "15b2995a08f0",
+      "bytes": 258847,
+      "bbox": [
+       79.5,
+       13,
+       80,
+       13.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-159_27.json",
+      "version": "9dfda51378e7",
+      "bytes": 16387,
+      "bbox": [
+       79.5,
+       13.5,
+       80,
+       14
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-160_24.json",
+      "version": "c36a09b61b8d",
+      "bytes": 44708,
+      "bbox": [
+       80,
+       12,
+       80.5,
+       12.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-160_25.json",
+      "version": "38885b87bbc9",
+      "bytes": 814860,
+      "bbox": [
+       80,
+       12.5,
+       80.5,
+       13
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-160_26.json",
+      "version": "83df83d8c1d2",
+      "bytes": 1319693,
+      "bbox": [
+       80,
+       13,
+       80.5,
+       13.5
+      ]
+     },
+     {
+      "file": "tamilnadu-roads-160_27.json",
+      "version": "c36f8aaf860a",
+      "bytes": 10924,
+      "bbox": [
+       80,
+       13.5,
+       80.5,
+       14
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "chandigarh",
@@ -144,7 +1185,12 @@
    ],
    "version": "e359630208d8",
    "bytes": 37948,
-   "attribution": "Ward boundaries from DataMeet Municipal_Spatial_Data (CC-BY / open government data); railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL)"
+   "attribution": "Ward boundaries from DataMeet Municipal_Spatial_Data (CC-BY / open government data); railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); street names © OpenStreetMap contributors (ODbL)",
+   "roads": {
+    "file": "chandigarh-roads.json",
+    "version": "042481c31c53",
+    "bytes": 43627
+   }
   },
   {
    "id": "gurugram",
@@ -158,7 +1204,12 @@
    ],
    "version": "b22fde1b0896",
    "bytes": 157990,
-   "attribution": "Ward boundaries from data.opencity.in (Municipal Corporation of Gurugram); railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL)"
+   "attribution": "Ward boundaries from data.opencity.in (Municipal Corporation of Gurugram); railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); street names © OpenStreetMap contributors (ODbL)",
+   "roads": {
+    "file": "gurugram-roads.json",
+    "version": "4837463e0dbb",
+    "bytes": 156647
+   }
   }
  ]
 }

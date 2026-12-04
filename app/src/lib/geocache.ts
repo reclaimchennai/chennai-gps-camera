@@ -52,8 +52,11 @@ interface Entry {
  *
  * v10: Google names the street, the road map picks which of its answers
  * is on the road the photo was taken on (geo/streetLine.ts).
+ *
+ * v11: the other nine cities and Tamil Nadu have road maps too; a v10
+ * entry there holds Google's nearest building as given.
  */
-const KEY = "geocache-v10";
+const KEY = "geocache-v11";
 /**
  * ~11 m at 4 decimal places.
  *

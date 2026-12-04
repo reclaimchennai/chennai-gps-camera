@@ -103,11 +103,14 @@ async function roadsFor(lat: number, lng: number): Promise<Loaded | null> {
         .filter((p) => p.roads && inBox(p.bbox, lat, lng))
         .sort((a, b) => area(a.bbox) - area(b.bbox))[0];
       if (!entry?.roads) return null;
-      const key = `roads:${entry.id}`;
+      // a state's pack comes in tiles: the one this point is in
+      const part = entry.roads.tiles ? entry.roads.tiles.find((t) => inBox(t.bbox, lat, lng)) : entry.roads;
+      if (!part) return null;
+      const key = entry.roads.tiles ? `roads:${entry.id}:${part.file}` : `roads:${entry.id}`;
       const cached = await kvGet<RoadPack>(key);
-      if (cached?.version === entry.roads.version) return decode(cached);
+      if (cached?.version === part.version) return decode(cached);
       try {
-        const r = await fetch(`/data/packs/${entry.roads.file}?v=${entry.roads.version}`);
+        const r = await fetch(`/data/packs/${part.file}?v=${part.version}`);
         if (!r.ok) throw new Error(`roads ${r.status}`);
         const pack = (await r.json()) as RoadPack;
         void kvSet(key, pack);

@@ -54,8 +54,8 @@ export interface PackIndexEntry {
   bbox: number[];
   version: string;
   attribution: string;
-  /** the city's street pack (scripts/build-roads.mjs), where there is one */
-  roads?: { file: string; version: string; bytes: number };
+  /** the street pack (scripts/build-roads.mjs), where there is one */
+  roads?: RoadsEntry;
 }
 
 export interface PackIndex {
@@ -172,3 +172,11 @@ export function loadedPackFor(lat: number, lng: number): GeoPack | null {
   if (!current) return null;
   return containsPoint(current.bbox, lng, lat) ? current : null;
 }
+
+/**
+ * A street pack: one file for a city, or for a state, square tiles that
+ * each also hold the roads just past their edges (build-roads.mjs --tile).
+ */
+export type RoadsEntry =
+  | { file: string; version: string; bytes: number; tiles?: undefined }
+  | { version: string; tiles: { file: string; version: string; bytes: number; bbox: number[] }[]; file?: undefined };
