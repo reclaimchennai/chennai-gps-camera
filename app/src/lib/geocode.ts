@@ -18,8 +18,8 @@ import { cachedAddress, rememberAddress } from "./geocache";
 import { currentPackId, loadGeodataFor } from "./geo/geodata";
 import { lookup } from "./geo/lookup";
 import { nativeReverseGeocode } from "./native";
-import { roadsNear } from "./geo/roads";
-import { onTheRoad, type GeoAnswer } from "./geo/streetLine";
+import { mappedApart, roadsNear } from "./geo/roads";
+import { NEAR_LOOK_M, onTheRoad, sameStreet, type GeoAnswer } from "./geo/streetLine";
 
 export interface GeocodeResult {
   address: string;
@@ -455,7 +455,9 @@ export async function reverseGeocode(
       const ordered = [chosen ?? { line: n.addressLine }, ...answers.filter((a) => a !== chosen)];
       let road = null;
       try {
-        road = onTheRoad(ordered, await roadsNear(lat, lng, lang), lat, lng, lang);
+        road = onTheRoad(ordered, await roadsNear(lat, lng, lang, NEAR_LOOK_M), lat, lng, lang, (street, road) =>
+          mappedApart(lat, lng, street, road, sameStreet)
+        );
       } catch {
         // no street pack: Google's answer as given
       }

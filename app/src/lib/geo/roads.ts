@@ -22,6 +22,8 @@ interface RoadPack {
    *  tertiary, 2 secondary, 3 primary and up (packs before v1.54.1 have
    *  none) */
   cls?: number[];
+  /** per name index, the other names the road goes by (never printed) */
+  alias?: Record<string, string[]>;
 }
 
 /**
@@ -33,6 +35,14 @@ interface RoadPack {
  * OpenStreetMap does not have can still be near a mapped one.
  */
 export const REACH_M = [10, 15, 18, 22];
+/**
+ * How far off a street of the name Google gave may be and still show that
+ * Google's building is filed under a street that is not here (Paper Mills
+ * Road is 1.1 km from the BB Road photo).
+ */
+export const ELSEWHERE_M = 2_000;
+/** Two roads whose mapped points come this close meet: one road, or a junction. */
+const TOUCH_M = 30;
 
 /** Decoded, with a grid of ~550 m cells for lookups. */
 interface Loaded {
@@ -124,6 +134,8 @@ export interface RoadHere {
   name: string;
   /** the name in the card's language, where OSM has one */
   localName?: string;
+  /** other names it goes by: old, alternative, its highway number */
+  aliases?: string[];
   /** metres from the point to the road's centreline */
   meters: number;
   /** up to how many metres from the centreline counts as on this road
@@ -174,7 +186,66 @@ export async function roadsNear(
     .map(([i, { d, reach }]) => ({
       name: L.pack.names[i],
       localName: lang === "en" ? undefined : L.pack.local?.[lang]?.[String(i)],
+      aliases: L.pack.alias?.[String(i)],
       meters: d,
       reach,
     }));
+}
+
+/**
+ * Is a road called `street` mapped within `radius` metres of this point,
+ * away from the road called `apart` (never within TOUCH_M of it)? Google
+ * gives some roads a name OpenStreetMap uses for the next stretch
+ * ("Velachery Main Rd" for Major Mukund Varadharajan Salai): that one
+ * touches the road the photo is on, so it is the same road, not another.
+ * Only from a street pack already loaded by roadsNear(); false otherwise.
+ * `same` compares names (streetLine's sameStreet, passed in so this file
+ * does not depend on it).
+ */
+export function mappedApart(
+  lat: number,
+  lng: number,
+  street: string,
+  apart: string,
+  same: (a: string, b: string) => boolean,
+  radius = ELSEWHERE_M
+): boolean {
+  const L = loaded;
+  if (!L || !inBox(L.pack.bbox, lat, lng)) return false;
+  const wanted = new Set<number>();
+  L.pack.names.forEach((n, i) => {
+    if (same(street, n) || (L.pack.alias?.[String(i)] ?? []).some((a) => same(street, a))) wanted.add(i);
+  });
+  const own = L.pack.names.indexOf(apart);
+  wanted.delete(own);
+  if (!wanted.size) return false;
+  const kx = 111_320 * Math.cos((lat * Math.PI) / 180);
+  const ky = 110_574;
+  const span = Math.ceil(radius / (CELL * ky));
+  const c = Math.floor(lng / CELL);
+  const r = Math.floor(lat / CELL);
+  const theirs: number[] = [];
+  const ours: number[] = [];
+  const seen = new Set<number>();
+  for (let dc = -span; dc <= span; dc++) {
+    for (let dr = -span; dr <= span; dr++) {
+      for (const li of L.cells.get(`${c + dc}_${r + dr}`) ?? []) {
+        if (seen.has(li)) continue;
+        seen.add(li);
+        const { name, xy } = L.lines[li];
+        const into = wanted.has(name) ? theirs : name === own ? ours : null;
+        if (!into) continue;
+        for (let k = 0; k + 1 < xy.length; k += 2) {
+          if (Math.hypot((xy[k] - lng) * kx, (xy[k + 1] - lat) * ky) <= radius) into.push(xy[k], xy[k + 1]);
+        }
+      }
+    }
+  }
+  if (!theirs.length) return false;
+  for (let i = 0; i < theirs.length; i += 2) {
+    for (let j = 0; j < ours.length; j += 2) {
+      if (Math.hypot((theirs[i] - ours[j]) * kx, (theirs[i + 1] - ours[j + 1]) * ky) <= TOUCH_M) return false;
+    }
+  }
+  return true;
 }

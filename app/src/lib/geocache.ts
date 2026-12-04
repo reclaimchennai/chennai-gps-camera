@@ -49,8 +49,11 @@ interface Entry {
  *
  * v9: main roads count as under the photo further from their centreline
  * (roads.ts REACH_M); a v8 entry beside one holds a far-off building.
+ *
+ * v10: Google names the street, the road map picks which of its answers
+ * is on the road the photo was taken on (geo/streetLine.ts).
  */
-const KEY = "geocache-v9";
+const KEY = "geocache-v10";
 /**
  * ~11 m at 4 decimal places.
  *

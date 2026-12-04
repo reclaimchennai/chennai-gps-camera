@@ -69,6 +69,12 @@ const CLASS = { tertiary: 1, secondary: 2, primary: 3, trunk: 3, motorway: 3 };
 const names = [];
 const nameIdx = new Map();
 const cls = [];
+// other names the same road goes by, for recognising Google's name for
+// it: OSM's alternative, old, local, official and English names, its
+// highway number ("SH55", which Google prints as "SH 55"), and the parts
+// of a name like "Anna Salai (Mount Road)". Never printed.
+const ALIAS_TAGS = ["alt_name", "old_name", "loc_name", "official_name", "short_name", "name:en", "ref"];
+const alias = {};
 const local = { ta: {}, hi: {} };
 const out = [];
 for (const w of ways) {
@@ -79,6 +85,12 @@ for (const w of ways) {
     names.push(n);
     nameIdx.set(n, i);
   }
+  const also = new Set(alias[i] ?? []);
+  for (const t of ALIAS_TAGS) for (const v of (w.tags[t] ?? "").split(";")) if (v.trim()) also.add(v.trim());
+  const paren = /^(.*?)\s*\((.*)\)\s*$/.exec(n);
+  if (paren) [paren[1], paren[2]].forEach((v) => v.trim() && also.add(v.trim()));
+  also.delete(n);
+  if (also.size) alias[i] = [...also];
   for (const lang of Object.keys(local)) {
     const ln = w.tags[`name:${lang}`]?.trim();
     if (ln && !local[lang][i]) local[lang][i] = ln;
@@ -107,6 +119,8 @@ const pack = {
   ways: out,
   // per way, its class (CLASS above); older apps ignore it
   cls,
+  // per name index, the road's other names (ALIAS_TAGS); older apps ignore it
+  alias,
 };
 pack.version = createHash("sha256").update(JSON.stringify(pack)).digest("hex").slice(0, 12);
 const text = JSON.stringify(pack);

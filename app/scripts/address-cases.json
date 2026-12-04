@@ -1,0 +1,510 @@
+[
+ {
+  "why": "the reported BB Road photo, with all five of Google's answers: a building Google lists on B B Rd is printed as Google gives it",
+  "lat": 13.109189,
+  "lng": 80.252425,
+  "addressLine": "158, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu 600011, India",
+  "results": [
+   {
+    "line": "158, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu 600011, India",
+    "feature": "158",
+    "premises": "158",
+    "subLocality": "Perambur",
+    "locality": "Chennai",
+    "lat": 13.109278,
+    "lng": 80.252353
+   },
+   {
+    "line": "140, Perambur Paper Mills Rd, Chinnaiyan Colony, Vyasarpadi, Chennai, Tamil Nadu 600011, India",
+    "feature": "140",
+    "thoroughfare": "Perambur Paper Mills Road",
+    "subThoroughfare": "140",
+    "subLocality": "Vyasarpadi",
+    "locality": "Chennai",
+    "lat": 13.1091076,
+    "lng": 80.2523577
+   },
+   {
+    "line": "81, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu 600011, India",
+    "feature": "81",
+    "premises": "81",
+    "subLocality": "Perambur",
+    "locality": "Chennai",
+    "lat": 13.1090692,
+    "lng": 80.2522534
+   },
+   {
+    "line": "172-81, B B Rd, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu 600011, India",
+    "feature": "172-81",
+    "premises": "172-81",
+    "thoroughfare": "B B Road",
+    "subLocality": "Perambur",
+    "locality": "Chennai",
+    "lat": 13.108987,
+    "lng": 80.252347
+   },
+   {
+    "line": "B.B. Road, Chinnaiyan Colony, Vyasarpadi, Chennai, Tamil Nadu 600039, India",
+    "feature": "B.B. Road",
+    "subLocality": "Vyasarpadi",
+    "locality": "Chennai",
+    "lat": 13.108689,
+    "lng": 80.252474
+   }
+  ],
+  "expect": "172-81, B B Rd, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu - 600011"
+ },
+ {
+  "why": "Kamaraj Salai is Kamarajar Salai, a letter apart",
+  "lat": 13.165049,
+  "lng": 80.254068,
+  "addressLine": "5 lalbagathoor sasthri, MGR Nagar 1st St, Periya Thoppu, Manali, Chennai, Tamil Nadu 600051, India",
+  "results": [
+   {
+    "line": "5 lalbagathoor sasthri, MGR Nagar 1st St, Periya Thoppu, Manali, Chennai, Tamil Nadu 600051, India",
+    "feature": "5 lalbagathoor sasthri",
+    "thoroughfare": "MGR Nagar 1st Street",
+    "subThoroughfare": "5 lalbagathoor sasthri",
+    "subLocality": "Manali",
+    "locality": "Chennai",
+    "lat": 13.1650983,
+    "lng": 80.2541007
+   },
+   {
+    "line": "23, Kamaraj Salai, Periya Thoppu, Manali, Chennai, Tamil Nadu 600051, India",
+    "feature": "23",
+    "thoroughfare": "Kamaraj Salai",
+    "subThoroughfare": "23",
+    "subLocality": "Manali",
+    "locality": "Chennai",
+    "lat": 13.1649966,
+    "lng": 80.2540731
+   },
+   {
+    "line": "26c, Kamaraj Salai, Shastri Nagar, Periya Thoppu, Manali, Chennai, Tamil Nadu 600068, India",
+    "feature": "26c",
+    "thoroughfare": "Kamaraj Salai",
+    "subThoroughfare": "26c",
+    "subLocality": "Manali",
+    "locality": "Chennai",
+    "lat": 13.165163399999999,
+    "lng": 80.2539565
+   },
+   {
+    "line": "41, Market, Periya Thoppu, Chinnamattur, Chennai, Tamil Nadu 600051, India",
+    "feature": "41",
+    "premises": "41",
+    "thoroughfare": "Market",
+    "subLocality": "Chinnamattur",
+    "locality": "Chennai",
+    "lat": 13.164949,
+    "lng": 80.25422999999999
+   },
+   {
+    "line": "Sasthiri Nagar Manali, Periya Thoppu, Manali, Chennai, Tamil Nadu 600068, India",
+    "feature": "Sasthiri Nagar Manali",
+    "subLocality": "Manali",
+    "locality": "Chennai",
+    "lat": 13.165555,
+    "lng": 80.253264
+   }
+  ],
+  "expect": "23, Kamaraj Salai, Periya Thoppu, Manali, Chennai, Tamil Nadu - 600051"
+ },
+ {
+  "why": "13 m from Valmiki Street, a 6 m street: past its reach, but Google lists a building on it and its nearest has no street",
+  "lat": 13.046736,
+  "lng": 80.240165,
+  "addressLine": "18/12A, Thirumurthy Nagar, Satyamurthy Nagar, T. Nagar, Chennai, Tamil Nadu 600017, India",
+  "results": [
+   {
+    "line": "18/12A, Thirumurthy Nagar, Satyamurthy Nagar, T. Nagar, Chennai, Tamil Nadu 600017, India",
+    "feature": "18/12A",
+    "premises": "18/12A",
+    "subLocality": "T. Nagar",
+    "locality": "Chennai",
+    "lat": 13.0468383,
+    "lng": 80.24018339999999
+   },
+   {
+    "line": "20/12, Thirumurthy Nagar, Satyamurthy Nagar, T. Nagar, Chennai, Tamil Nadu 600017, India",
+    "feature": "20/12",
+    "premises": "20/12",
+    "subLocality": "T. Nagar",
+    "locality": "Chennai",
+    "lat": 13.0466883,
+    "lng": 80.2400541
+   },
+   {
+    "line": "18/12A, Valmiki St, Thirumurthy Nagar, Satyamurthy Nagar, T. Nagar, Chennai, Tamil Nadu 600017, India",
+    "feature": "18/12A",
+    "premises": "18/12A",
+    "thoroughfare": "Valmiki Street",
+    "subLocality": "T. Nagar",
+    "locality": "Chennai",
+    "lat": 13.046798299999999,
+    "lng": 80.2403558
+   },
+   {
+    "line": "15 F, Valmiki St, Thirumurthy Nagar, Satyamurthy Nagar, T. Nagar, Chennai, Tamil Nadu 600017, India",
+    "feature": "15 F",
+    "thoroughfare": "Valmiki Street",
+    "subThoroughfare": "15 F",
+    "subLocality": "T. Nagar",
+    "locality": "Chennai",
+    "lat": 13.046576,
+    "lng": 80.240106
+   },
+   {
+    "line": "Thirumalai Pillai Road, Rama Kamath Puram, T. Nagar, Chennai, Tamil Nadu 600017, India",
+    "feature": "Thirumalai Pillai Road",
+    "subLocality": "T. Nagar",
+    "locality": "Chennai",
+    "lat": 13.04651,
+    "lng": 80.239593
+   }
+  ],
+  "expect": "18/12A, Valmiki St, Thirumurthy Nagar, Satyamurthy Nagar, T. Nagar, Chennai, Tamil Nadu - 600017"
+ },
+ {
+  "why": "54th Ln 9 m off, Inner Ring Road 12 m: Google names a street the map has nowhere near, so its answer stands",
+  "lat": 13.032311,
+  "lng": 80.211966,
+  "addressLine": "No. 7, Vigneswar Apartments, 1A, 54th Ln, 11th Avenue, Ashok Nagar, Chennai, Tamil Nadu 600083, India",
+  "results": [
+   {
+    "line": "No. 7, Vigneswar Apartments, 1A, 54th Ln, 11th Avenue, Ashok Nagar, Chennai, Tamil Nadu 600083, India",
+    "feature": "No. 7, Vigneswar Apartments",
+    "thoroughfare": "54th Lane",
+    "subThoroughfare": "1A",
+    "subLocality": "Ashok Nagar",
+    "locality": "Chennai",
+    "lat": 13.0322842,
+    "lng": 80.2120403
+   },
+   {
+    "line": "1A, 54th Ln, 11th Avenue, Ashok Nagar, Chennai, Tamil Nadu 600083, India",
+    "feature": "1A",
+    "thoroughfare": "54th Lane",
+    "subThoroughfare": "1A",
+    "subLocality": "Ashok Nagar",
+    "locality": "Chennai",
+    "lat": 13.0323324,
+    "lng": 80.2120628
+   },
+   {
+    "line": "2, 11th Ave, 11th Avenue, Indira Colony, Ashok Nagar, Chennai, Tamil Nadu 600083, India",
+    "feature": "2",
+    "thoroughfare": "11th Avenue",
+    "subThoroughfare": "2",
+    "subLocality": "Ashok Nagar",
+    "locality": "Chennai",
+    "lat": 13.032003699999999,
+    "lng": 80.2118789
+   },
+   {
+    "line": "Ashok Nagar, 1st Avenue, Indira Colony, Ashok Nagar, Chennai, Tamil Nadu 600083, India",
+    "feature": "Ashok Nagar",
+    "thoroughfare": "1st Avenue",
+    "subLocality": "Ashok Nagar",
+    "locality": "Chennai",
+    "lat": 13.032627999999999,
+    "lng": 80.21200999999999
+   },
+   {
+    "line": "7, 54th Ln, 11th Avenue, Indira Colony, Ashok Nagar, Chennai, Tamil Nadu 600083, India",
+    "feature": "7",
+    "thoroughfare": "54th Lane",
+    "subThoroughfare": "7",
+    "subLocality": "Ashok Nagar",
+    "locality": "Chennai",
+    "lat": 13.0322076,
+    "lng": 80.2121241
+   }
+  ],
+  "expect": "No. 7, Vigneswar Apartments, 1A, 54th Ln, 11th Avenue, Ashok Nagar, Chennai, Tamil Nadu - 600083"
+ },
+ {
+  "why": "14 m from VOC Street; Google nearest is on Perambur Red Hills High Rd, mapped as Paper Mills Road (alias)",
+  "lat": 13.131909,
+  "lng": 80.212123,
+  "addressLine": "No 17, 28, Perambur Red Hills High Rd, Rajan Nagar, Lakshmipuram, Kolathur, Chennai, Tamil Nadu 600099, India",
+  "results": [
+   {
+    "line": "No 17, 28, Perambur Red Hills High Rd, Rajan Nagar, Lakshmipuram, Kolathur, Chennai, Tamil Nadu 600099, India",
+    "feature": "No 17",
+    "thoroughfare": "Perambur Red Hills High Road",
+    "subThoroughfare": "28",
+    "subLocality": "Kolathur",
+    "locality": "Chennai",
+    "lat": 13.132055999999999,
+    "lng": 80.2121365
+   },
+   {
+    "line": "26, VOC St, Rajan Nagar, Lakshmi Puram, Kolathur, Chennai, Tamil Nadu 600099, India",
+    "feature": "26",
+    "thoroughfare": "VOC Street",
+    "subThoroughfare": "26",
+    "subLocality": "Kolathur",
+    "locality": "Chennai",
+    "lat": 13.131962999999999,
+    "lng": 80.212088
+   },
+   {
+    "line": "ANNAI CLINIC Perambur Red Hills High Rd , Retteri, Rajan Nagar , Kolathur, chennai , Tamilnadu 600099, next to K2 gym, Rajan Nagar, Lakshmipuram, Kolathur, Chennai, Tamil Nadu 600099, India",
+    "feature": "ANNAI CLINIC Perambur Red Hills High Rd , Retteri, Rajan Nagar , Kolathur, chennai , Tamilnadu 600099",
+    "subLocality": "Kolathur",
+    "locality": "Chennai",
+    "lat": 13.1319439,
+    "lng": 80.2122454
+   },
+   {
+    "line": "Maaya Speciality Hospitals, 12A, Rajan Nagar, Lakshmi Puram, Kolathur, Chennai, Tamil Nadu 600099, India",
+    "feature": "Maaya Speciality Hospitals",
+    "premises": "12A",
+    "subLocality": "Kolathur",
+    "locality": "Chennai",
+    "lat": 13.131646,
+    "lng": 80.212175
+   },
+   {
+    "line": "Lakshmipuram (Vinayakapuram), Perambur High Rd, Rajan Nagar, Lakshmipuram, Chennai, Tamil Nadu 600099, India",
+    "feature": "Lakshmipuram (Vinayakapuram)",
+    "thoroughfare": "Perambur High Road",
+    "subLocality": "Madhavaram",
+    "locality": "Chennai",
+    "lat": 13.132125,
+    "lng": 80.21241599999999
+   }
+  ],
+  "expect": "26, VOC St, Rajan Nagar, Lakshmi Puram, Kolathur, Chennai, Tamil Nadu - 600099"
+ },
+ {
+  "why": "on Major Mukund Varadharajan Salai, which Google calls Velachery Main Rd (the next stretch on the map): Google wording stands",
+  "lat": 12.924382,
+  "lng": 80.19736,
+  "addressLine": "137, Velachery Main Rd, Pallikaranai, Medavakkam, Tamil Nadu 600100, India",
+  "results": [
+   {
+    "line": "137, Velachery Main Rd, Pallikaranai, Medavakkam, Tamil Nadu 600100, India",
+    "feature": "137",
+    "thoroughfare": "Velachery Main Road",
+    "subThoroughfare": "137",
+    "subLocality": "Pallikaranai",
+    "locality": "Medavakkam",
+    "lat": 12.924430899999999,
+    "lng": 80.1972898
+   },
+   {
+    "line": "94, Pallikaranai, Medavakkam, Tamil Nadu 600100, India",
+    "feature": "94",
+    "premises": "94",
+    "subLocality": "Pallikaranai",
+    "locality": "Medavakkam",
+    "lat": 12.924351999999999,
+    "lng": 80.197295
+   },
+   {
+    "line": "W5FW+PVH, 93, Velachery Main Rd, Pallikaranai, Medavakkam, Tamil Nadu 600100, India",
+    "feature": "W5FW+PVH",
+    "premises": "93",
+    "thoroughfare": "Velachery Main Road",
+    "subLocality": "Pallikaranai",
+    "locality": "Medavakkam",
+    "lat": 12.924313099999999,
+    "lng": 80.1971719
+   },
+   {
+    "line": "132, Velachery Main Rd, Pallikaranai, Medavakkam, Tamil Nadu 600100, India",
+    "feature": "132",
+    "thoroughfare": "Velachery Main Road",
+    "subThoroughfare": "132",
+    "subLocality": "Pallikaranai",
+    "locality": "Medavakkam",
+    "lat": 12.9241891,
+    "lng": 80.1973592
+   },
+   {
+    "line": "Jeyachandran Nagar, Medavakkam, Tamil Nadu 600100, India",
+    "feature": "Jeyachandran Nagar",
+    "subLocality": "Medavakkam",
+    "locality": "Medavakkam",
+    "lat": 12.92342,
+    "lng": 80.197344
+   }
+  ],
+  "expect": "137, Velachery Main Rd, Pallikaranai, Medavakkam, Tamil Nadu - 600100"
+ },
+ {
+  "why": "in a lane OpenStreetMap leaves unnamed, 10 m from Ennore High Road: Google names the lane, and every answer is on it",
+  "lat": 13.157451,
+  "lng": 80.303419,
+  "addressLine": "24/93A, Ellaiamman Koil St, Sathiyamoorthy Nagar, Rajakadai, Tiruvottiyur, Chennai, Tamil Nadu 600019, India",
+  "results": [
+   {
+    "line": "24/93A, Ellaiamman Koil St, Sathiyamoorthy Nagar, Rajakadai, Tiruvottiyur, Chennai, Tamil Nadu 600019, India",
+    "feature": "24/93A",
+    "premises": "24/93A",
+    "thoroughfare": "Ellaiamman Koil Street",
+    "subLocality": "Tiruvottiyur",
+    "locality": "Chennai",
+    "lat": 13.157484,
+    "lng": 80.30340090000001
+   },
+   {
+    "line": "93/5, Ellaiamman Koil St, Sathiyamoorthy Nagar, Rajakadai, Tiruvottiyur, Chennai, Tamil Nadu 600019, India",
+    "feature": "93/5",
+    "thoroughfare": "Ellaiamman Koil Street",
+    "subThoroughfare": "93/5",
+    "subLocality": "Tiruvottiyur",
+    "locality": "Chennai",
+    "lat": 13.1574549,
+    "lng": 80.3034361
+   },
+   {
+    "line": "Shanmugavalli illam, Apparao Quarters, 93c, Ellaiamman Koil St, Sathiyamoorthy Nagar, Rajakadai, Tiruvottiyur, Chennai, Tamil Nadu 600019, India",
+    "feature": "Apparao Quarters",
+    "premises": "Apparao Quarters",
+    "thoroughfare": "Ellaiamman Koil Street",
+    "subThoroughfare": "93c",
+    "subLocality": "Tiruvottiyur",
+    "locality": "Chennai",
+    "lat": 13.1574622,
+    "lng": 80.3035233
+   },
+   {
+    "line": "127/8, Ellaiamman Koil St, Radhakrishnan Nagar, Rajakadai, Tiruvottiyur, Chennai, Tamil Nadu 600019, India",
+    "feature": "127/8",
+    "thoroughfare": "Ellaiamman Koil Street",
+    "subThoroughfare": "127/8",
+    "subLocality": "Tiruvottiyur",
+    "locality": "Chennai",
+    "lat": 13.157595899999999,
+    "lng": 80.3035371
+   },
+   {
+    "line": "14, Ellaiamman Koil St, Sathiyamoorthy Nagar, Rajakadai, Tiruvottiyur, Chennai, Tamil Nadu 600019, India",
+    "feature": "14",
+    "thoroughfare": "Ellaiamman Koil Street",
+    "subThoroughfare": "14",
+    "subLocality": "Tiruvottiyur",
+    "locality": "Chennai",
+    "lat": 13.1575432,
+    "lng": 80.30349170000001
+   }
+  ],
+  "expect": "24/93A, Ellaiamman Koil St, Sathiyamoorthy Nagar, Rajakadai, Tiruvottiyur, Chennai, Tamil Nadu - 600019"
+ },
+ {
+  "why": "on LIC Colony Main Road, Google listing only an apartment block: the road, without the block name and number",
+  "lat": 12.977604,
+  "lng": 80.222642,
+  "addressLine": "Mahalakshmi Apartment Block-A, 4/1-28, LIC Colony, Velachery, Chennai, Tamil Nadu 600042, India",
+  "results": [
+   {
+    "line": "Mahalakshmi Apartment Block-A, 4/1-28, LIC Colony, Velachery, Chennai, Tamil Nadu 600042, India",
+    "feature": "Mahalakshmi Apartment Block-A",
+    "premises": "4/1-28",
+    "subLocality": "Velachery",
+    "locality": "Chennai",
+    "lat": 12.9776849,
+    "lng": 80.22260539999999
+   },
+   {
+    "line": "25/11, Dhandeeswaram, Velachery, Chennai, Tamil Nadu 600042, India",
+    "feature": "25/11",
+    "premises": "25/11",
+    "subLocality": "Velachery",
+    "locality": "Chennai",
+    "lat": 12.977535,
+    "lng": 80.2227596
+   },
+   {
+    "line": "23, Tansi Nagar 1st St, Tansi Nagar, Velachery, Chennai, Tamil Nadu 600042, India",
+    "feature": "23",
+    "thoroughfare": "Tansi Nagar 1st Street",
+    "subThoroughfare": "23",
+    "subLocality": "Velachery",
+    "locality": "Chennai",
+    "lat": 12.9776624,
+    "lng": 80.2227549
+   },
+   {
+    "line": "1, 3rd, & 4th Floor, Tansi Nagar 2nd Street, Link Road, Jawaharlal Nehru Salai, beside Royal Shoppe, Taramani, Velachery, Chennai, Tamil Nadu 600042, India",
+    "feature": "1, 3rd, & 4th Floor, Tansi Nagar 2nd Street",
+    "premises": "Link Road",
+    "thoroughfare": "Jawaharlal Nehru Salai",
+    "subLocality": "Velachery",
+    "locality": "Chennai",
+    "lat": 12.9774962,
+    "lng": 80.223001
+   },
+   {
+    "line": "17, 1st St, LIC Colony, Velachery, Chennai, Tamil Nadu 600042, India",
+    "feature": "17",
+    "thoroughfare": "1st Street",
+    "subThoroughfare": "17",
+    "subLocality": "Velachery",
+    "locality": "Chennai",
+    "lat": 12.9779664,
+    "lng": 80.22268989999999
+   }
+  ],
+  "expect": "LIC Colony Main Road, LIC Colony, Velachery, Chennai, Tamil Nadu - 600042"
+ },
+ {
+  "why": "GNT Rd is Grand Northern Trunk Road (initials)",
+  "lat": 13.184226,
+  "lng": 80.192242,
+  "addressLine": "55MR+PX4, GNT Rd, Red Hills, Thandalkalani, Tamil Nadu 600052, India",
+  "results": [
+   {
+    "line": "55MR+PX4, GNT Rd, Red Hills, Thandalkalani, Tamil Nadu 600052, India",
+    "feature": "55MR+PX4",
+    "thoroughfare": "GNT Road",
+    "subLocality": "Red Hills",
+    "locality": "Thandalkalani",
+    "lat": 13.184292099999999,
+    "lng": 80.1925193
+   },
+   {
+    "line": "55MR+PX4, GNT Rd, Red Hills, Thandalkalani, Tamil Nadu 600052, India",
+    "feature": "55MR+PX4",
+    "thoroughfare": "GNT Road",
+    "subLocality": "Red Hills",
+    "locality": "Thandalkalani",
+    "lat": 13.184254099999999,
+    "lng": 80.1924478
+   },
+   {
+    "line": "Ayurveda Ashramam, Thandalkalani, Tamil Nadu 600052, India",
+    "feature": "Ayurveda Ashramam",
+    "subLocality": "Ponneri",
+    "locality": "Thandalkalani",
+    "lat": 13.184336,
+    "lng": 80.19182300000001
+   },
+   {
+    "line": "256, NH 16, Jeyachandra Nagar, Red Hills, Thandalkalani, Tamil Nadu 600052, India",
+    "feature": "256",
+    "thoroughfare": "National Highway 16",
+    "subThoroughfare": "256",
+    "subLocality": "Red Hills",
+    "locality": "Thandalkalani",
+    "lat": 13.1846483,
+    "lng": 80.1924149
+   },
+   {
+    "line": "6, GNT Rd, near nel arisi mandabam, Red Hills, Thandalkalani, Tamil Nadu 600052, India",
+    "feature": "6",
+    "thoroughfare": "GNT Road",
+    "subThoroughfare": "6",
+    "subLocality": "Red Hills",
+    "locality": "Thandalkalani",
+    "lat": 13.1844001,
+    "lng": 80.1918228
+   }
+  ],
+  "expect": "GNT Rd, Red Hills, Thandalkalani, Tamil Nadu - 600052"
+ }
+]

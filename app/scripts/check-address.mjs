@@ -23,6 +23,7 @@
  *
  *   node scripts/check-address.mjs
  */
+import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 
@@ -264,6 +265,34 @@ try {
     roads.chandigarh === "128, Sector 11-A, Sector 11, Chandigarh - 160011",
     roads.chandigarh
   );
+
+  // Google's own answers, recorded on the emulator (4 Dec) at points
+  // from a survey of 480 across Chennai: which of them the card prints
+  // (geo/streetLine.ts), and the road's name where none is on it.
+  const cases = JSON.parse(readFileSync(new URL("./address-cases.json", import.meta.url), "utf8"));
+  const got = await page.evaluate(async (cases) => {
+    const byLat = new Map(cases.map((c) => [c.lat.toFixed(5), c]));
+    window.Capacitor = {
+      Plugins: {
+        NativeBridge: {
+          reverseGeocode: async ({ lat }) => {
+            const c = byLat.get(lat.toFixed(5));
+            return c ? { ok: true, addressLine: c.addressLine, results: c.results } : { ok: false };
+          },
+        },
+      },
+    };
+    const { useSettingsStore } = await import("/src/store.ts");
+    useSettingsStore.getState().setSettings({ geocoder: "auto" });
+    const { clearAddressCache } = await import("/src/lib/geocache.ts");
+    await clearAddressCache();
+    const { reverseGeocode } = await import("/src/lib/geocode.ts");
+    const out = [];
+    for (const c of cases) out.push((await reverseGeocode(c.lat, c.lng))?.address);
+    delete window.Capacitor;
+    return out;
+  }, cases);
+  cases.forEach((c, k) => check(c.why, got[k] === c.expect, got[k]));
 
   // The browser build: OpenStreetMap's answer, formatted only (its zone
   // and ward tokens, and the country, are not part of an address).
