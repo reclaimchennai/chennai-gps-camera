@@ -271,12 +271,13 @@ try {
   // (geo/streetLine.ts), and the road's name where none is on it.
   const cases = JSON.parse(readFileSync(new URL("./address-cases.json", import.meta.url), "utf8"));
   const got = await page.evaluate(async (cases) => {
-    const byLat = new Map(cases.map((c) => [c.lat.toFixed(5), c]));
+    const at = (lat, lng) => `${lat.toFixed(5)},${lng.toFixed(5)}`;
+    const byAt = new Map(cases.map((c) => [at(c.lat, c.lng), c]));
     window.Capacitor = {
       Plugins: {
         NativeBridge: {
-          reverseGeocode: async ({ lat }) => {
-            const c = byLat.get(lat.toFixed(5));
+          reverseGeocode: async ({ lat, lng }) => {
+            const c = byAt.get(at(lat, lng));
             return c ? { ok: true, addressLine: c.addressLine, results: c.results } : { ok: false };
           },
         },

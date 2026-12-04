@@ -71,21 +71,36 @@ export const NEAR_LOOK_M = 60;
 const WORDS: Record<string, string> = {
   st: "street", str: "street", rd: "road", ln: "lane", ave: "avenue", av: "avenue",
   hwy: "highway", hr: "high road", extn: "extension", ext: "extension",
-  n: "north", s: "south", e: "east", w: "west", main: "main", cross: "cross",
+  expy: "expressway", expwy: "expressway", blvd: "boulevard",
+  // "Road No. 5" / "Road 5", "Street Number 202" / "Street 202"
+  no: "", number: "",
+  // "South Dr" is South Drive, "Dr RG Thadani Marg" is Doctor: one word
+  // for both, as Google uses "Dr" for either
+  dr: "dr", drive: "dr", doctor: "dr",
+  main: "main", cross: "cross",
   kovil: "koil", koyil: "koil", salai: "salai", nagar: "nagar",
   "1st": "first", "2nd": "second", "3rd": "third", "4th": "fourth", "5th": "fifth",
 };
 
+/** A letter for a direction ("SRP Koil St N", "W Coovam River Rd",
+ *  "Sriram Nagar S St"), but not beside another letter: "S N Ghosh
+ *  Avenue" and "N S C Bose Road" are initials. */
+const DIRECTION: Record<string, string> = { n: "north", s: "south", e: "east", w: "west" };
+const direction = (words: string[], i: number) =>
+  words.length > 1 && (words[i - 1]?.length ?? 2) > 1 && (words[i + 1]?.length ?? 2) > 1;
+
 /** "SRP Koil St N." → "srp koil street north"; "State Highway 55" → "sh 55" */
 export function normStreet(s: string): string {
-  return s
+  const words = s
     .toLowerCase()
     .replace(/\bstate highway\b/g, "sh")
     .replace(/\bnational highway\b/g, "nh")
     .replace(/[.,()'’-]/g, " ")
     .split(/\s+/)
+    .filter(Boolean);
+  return words
+    .map((w, i) => (direction(words, i) && DIRECTION[w]) || (WORDS[w] ?? w))
     .filter(Boolean)
-    .map((w) => WORDS[w] ?? w)
     .join(" ")
     .trim();
 }
@@ -93,6 +108,12 @@ export function normStreet(s: string): string {
 const GENERIC = new Set([
   "street", "road", "lane", "avenue", "main", "cross", "high", "salai", "nagar",
   "north", "south", "east", "west", "new", "old", "extension", "colony",
+  // "Sector 12 Road", "4th Block", "Phase 2": the same in every
+  // neighbourhood of Hyderabad, Delhi or Bengaluru
+  "sector", "block", "phase", "stage",
+  // lane, street and road in Hindi, Marathi and Bengali: "Gali No. 11"
+  // is in every colony of Delhi
+  "gali", "galli", "marg", "sarani",
 ]);
 
 /** consonants only, doubled letters once: "abbusali" / "abusali" */
@@ -132,8 +153,10 @@ function forms(s: string): Forms | null {
   } else {
     // "Pothur Main Rd" / "Pothur Road", "Thambiah Road Ext", "Elaya St" /
     // "Elaya Mudali Street", and "Salai" for "Road"
+    // Sarani (Kolkata) and Marg (Delhi, Mumbai) are Road too, and Google
+    // adds "Road" after them: "Kavi Bharati Sarani Rd"
     const rx = x
-      .replace(/ (?:salai|road)$/, " road")
+      .replace(/ (?:(?:salai|sarani|marg)(?: road)?|road)$/, " road")
       .replace(/\b(?:main|extension|mudali|mudaliar|chetty|chettiar|pillai|naicken|naidu) /g, "")
       .replace(/ extension$/, "");
     const rWords = rx.split(" ");
@@ -180,11 +203,18 @@ export function sameStreet(a: string | undefined, b: string | undefined): boolea
   // what is left must still name something: "East Main Road" is not "East Road"
   if (fa.allGeneric || fb.allGeneric) return false;
   if (fa.rx === fb.rx) return true;
-  // initials: "GNT Rd" / "Grand Northern Trunk Road"
+  // initials: "GNT Rd" / "Grand Northern Trunk Road", "DC Dey Rd" /
+  // "Debendra Chandra Dey Road"
   const initials = (s: Forms, l: Forms) => {
     const sw = s.rWords.slice(0, -1);
     const lw = l.rWords.slice(0, -1);
-    return sw.length === 1 && sw[0].length >= 2 && sw[0].length === lw.length && lw.every((w, i) => w[0] === sw[0][i]);
+    const n = sw[0]?.length ?? 0;
+    return (
+      n >= 2 &&
+      lw.length === n + sw.length - 1 &&
+      lw.slice(0, n).every((w, i) => w[0] === sw[0][i]) &&
+      lw.slice(n).join(" ") === sw.slice(1).join(" ")
+    );
   };
   if (initials(fa, fb) || initials(fb, fa)) return true;
   if (fa.kskel === fb.kskel && fa.kskel.length >= 5) return true;
@@ -204,11 +234,11 @@ const NUMBERISH = /^(?:(?:no|plot|door|flat|house|h)\.?\s*(?:no)?\.?\s*[-:]?\s*)
  * Google's line with the building's own number and street taken off the
  * front, leaving the area, city, state and PIN.
  */
-export function afterStreet(a: GeoAnswer): string[] {
+export function afterStreet(a: GeoAnswer, keepStreet = false): string[] {
   const segs = a.line.split(/,\s*/).map((s) => s.trim()).filter(Boolean);
   if (a.thoroughfare) {
     const i = segs.findIndex((s) => sameStreet(s, a.thoroughfare));
-    if (i >= 0) return segs.slice(i + 1);
+    if (i >= 0) return segs.slice(keepStreet ? i : i + 1);
   }
   // no street (or not found): drop the building's own number, name and
   // grid code up to the first area — they belong to the building, not to
@@ -231,6 +261,17 @@ export function distinctive(street: string): boolean {
     .split(" ")
     .some((w) => !GENERIC.has(w) && !ORDINAL.test(w));
 }
+
+/** A name that is only what the road is, not which: "Flyover", "Main Road". */
+const BARE = new Set(["flyover", "service", "bridge", "underpass", "subway", "bypass", "elevated", "corridor"]);
+const bare = (name: string) => {
+  const w = normStreet(name).split(" ");
+  return !/\d/.test(name) && w.every((x) => GENERIC.has(x) || BARE.has(x));
+};
+
+/** "new enclave road", as some mappers type it, reads "New Enclave Road" */
+const titled = (name: string) =>
+  /[A-Z]/.test(name) || !/[a-z]/.test(name) ? name : name.replace(/\b[a-z]/g, (c) => c.toUpperCase());
 
 /** Is `t` a name `r` goes by: its own, the card language's, or another? */
 function isRoad(t: string | undefined, r: RoadHere): boolean {
@@ -329,9 +370,11 @@ export function onTheRoad(
   // English road name in a Tamil address reads as a mistake
   const name = lang === "en" ? road.name : road.localName;
   if (!name) return null;
-  const rest = afterStreet(first);
+  // a road mapped only as "Flyover" or "Service Road": which one is the
+  // street Google gave ("Service Road, NH 16"), so that stays
+  const rest = afterStreet(first, bare(road.name));
   return {
-    line: [name, ...rest].join(", "),
+    line: [titled(name), ...rest].join(", "),
     why: `on ${road.name} (${road.meters.toFixed(0)} m); Google listed no building on it, so its nearest (${s1 ?? first.line.split(",")[0]}) gives only the area`,
   };
 }

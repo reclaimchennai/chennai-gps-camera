@@ -506,5 +506,339 @@
    }
   ],
   "expect": "GNT Rd, Red Hills, Thandalkalani, Tamil Nadu - 600052"
+ },
+ {
+  "why": "Kolkata: 11 m from Karl Marx Sarani, Google nearest on Garden Reach Rd; Google lists a building on Karl Marx Sarani Rd (Sarani is Road)",
+  "lat": 22.540566,
+  "lng": 88.296107,
+  "addressLine": "7, Garden Reach Rd, Netaji Subhas Dock, Garden Reach, Kolkata, West Bengal 700024, India",
+  "results": [
+   {
+    "line": "7, Garden Reach Rd, Netaji Subhas Dock, Garden Reach, Kolkata, West Bengal 700024, India",
+    "feature": "7",
+    "thoroughfare": "Garden Reach Road",
+    "subThoroughfare": "7",
+    "subLocality": "Garden Reach",
+    "locality": "Kolkata",
+    "lat": 22.540592,
+    "lng": 88.2960638
+   },
+   {
+    "line": "7, Garden Reach Rd, Netaji Subhas Dock, Garden Reach, Kolkata, West Bengal 700024, India",
+    "feature": "7",
+    "thoroughfare": "Garden Reach Road",
+    "subThoroughfare": "7",
+    "subLocality": "Garden Reach",
+    "locality": "Kolkata",
+    "lat": 22.5406193,
+    "lng": 88.29601009999999
+   },
+   {
+    "line": "26, Karl Marx Sarani Rd, Babu Bazar, Khidirpur, Kolkata, West Bengal 700024, India",
+    "feature": "26",
+    "thoroughfare": "Karl Marx Sarani Road",
+    "subThoroughfare": "26",
+    "subLocality": "Khidirpur",
+    "locality": "Kolkata",
+    "lat": 22.540647200000002,
+    "lng": 88.2962766
+   },
+   {
+    "line": "26, Karl Marx Sarani Rd, CISF Quarters, Netaji Subhas Dock, Garden Reach, Kolkata, West Bengal 700024, India",
+    "feature": "26",
+    "thoroughfare": "Karl Marx Sarani Road",
+    "subThoroughfare": "26",
+    "subLocality": "Garden Reach",
+    "locality": "Kolkata",
+    "lat": 22.5406346,
+    "lng": 88.2963274
+   },
+   {
+    "line": "Garden Reach Ship Builders, Netaji Subhas Dock, Garden Reach, Kolkata, West Bengal 700024, India",
+    "feature": "Garden Reach Ship Builders",
+    "subLocality": "Garden Reach",
+    "locality": "Kolkata",
+    "lat": 22.539410999999998,
+    "lng": 88.295802
+   }
+  ],
+  "expect": "26, Karl Marx Sarani Rd, Babu Bazar, Khidirpur, Kolkata, West Bengal 700024"
+ },
+ {
+  "why": "Hyderabad: on street number 3, Google nearest has no street; its Street No. 3 answer is printed (No. is Number)",
+  "lat": 17.470581,
+  "lng": 78.544008,
+  "addressLine": "136, Vinayak Nagar, Sri Laxmi Enclave, AS Rao Nagar, Secunderabad, Telangana 500056, India",
+  "results": [
+   {
+    "line": "136, Vinayak Nagar, Sri Laxmi Enclave, AS Rao Nagar, Secunderabad, Telangana 500056, India",
+    "feature": "136",
+    "premises": "136",
+    "subLocality": "AS Rao Nagar",
+    "locality": "Secunderabad",
+    "lat": 17.4705586,
+    "lng": 78.5440942
+   },
+   {
+    "line": "137, Vinayak Nagar, AS Rao Nagar, Secunderabad, Telangana 500056, India",
+    "feature": "137",
+    "premises": "137",
+    "subLocality": "AS Rao Nagar",
+    "locality": "Secunderabad",
+    "lat": 17.4707249,
+    "lng": 78.54397809999999
+   },
+   {
+    "line": "137, Vinayak Nagar, AS Rao Nagar, Secunderabad, Telangana 500056, India",
+    "feature": "137",
+    "premises": "137",
+    "subLocality": "AS Rao Nagar",
+    "locality": "Secunderabad",
+    "lat": 17.4706664,
+    "lng": 78.54391369999999
+   },
+   {
+    "line": "147, Street No. 4, Dinakar Nagar, Sri Laxmi Enclave, AS Rao Nagar, Secunderabad, Telangana 500056, India",
+    "feature": "147",
+    "thoroughfare": "Street Number 4",
+    "subThoroughfare": "147",
+    "subLocality": "AS Rao Nagar",
+    "locality": "Secunderabad",
+    "lat": 17.4707141,
+    "lng": 78.54414659999999
+   },
+   {
+    "line": "102, Street No. 3, Vinayak Nagar, Sri Laxmi Enclave, AS Rao Nagar, Secunderabad, Telangana 500056, India",
+    "feature": "102",
+    "thoroughfare": "Street Number 3",
+    "subThoroughfare": "102",
+    "subLocality": "AS Rao Nagar",
+    "locality": "Secunderabad",
+    "lat": 17.4704245,
+    "lng": 78.54419399999999
+   }
+  ],
+  "expect": "102, Street No. 3, Vinayak Nagar, Sri Laxmi Enclave, AS Rao Nagar, Secunderabad, Telangana 500056"
+ },
+ {
+  "why": "Delhi: 9 m from Gali Number 1, Google nearest on Gali No. 7: a numbered gali is in every colony, so the map never overrules Google on it",
+  "lat": 28.698109,
+  "lng": 77.300867,
+  "addressLine": "515, Gali No. 7, Block D, Harsh Vihar, Mandoli, Delhi, 110093, India",
+  "results": [
+   {
+    "line": "515, Gali No. 7, Block D, Harsh Vihar, Mandoli, Delhi, 110093, India",
+    "feature": "515",
+    "thoroughfare": "Gali Number 7",
+    "subThoroughfare": "515",
+    "subLocality": "Mandoli",
+    "locality": "Delhi",
+    "lat": 28.698113900000003,
+    "lng": 77.3009342
+   },
+   {
+    "line": "585/9, D/585/9, Street No. 2, Block D, Ashok Nagar, Shahdara, New Delhi, Delhi, 110093, India",
+    "feature": "585/9",
+    "premises": "D/585/9",
+    "thoroughfare": "Street Number 2",
+    "subThoroughfare": "585/9",
+    "subLocality": "Shahdara",
+    "locality": "New Delhi",
+    "lat": 28.6981596,
+    "lng": 77.3009057
+   },
+   {
+    "line": "M8X2+69V, Gali No. 7, Block D, Ashok Nagar, Shahdara, Delhi, 110093, India",
+    "feature": "M8X2+69V",
+    "thoroughfare": "Gali Number 7",
+    "subLocality": "Shahdara",
+    "locality": "Delhi",
+    "lat": 28.698113900000003,
+    "lng": 77.3009342
+   },
+   {
+    "line": "D468, Gali No. 11, Block D, Ashok Nagar, Shahdara, New Delhi, Delhi, 110093, India",
+    "feature": "D468",
+    "thoroughfare": "Gali Number 11",
+    "subThoroughfare": "D468",
+    "subLocality": "Shahdara",
+    "locality": "New Delhi",
+    "lat": 28.698011,
+    "lng": 77.300817
+   },
+   {
+    "line": "515, Gali No. 7, West Jyoti Nagar, Block D, Ashok Nagar, Shahdara, Delhi, 110093, India",
+    "feature": "515",
+    "thoroughfare": "Gali Number 7",
+    "subThoroughfare": "515",
+    "subLocality": "Shahdara",
+    "locality": "Delhi",
+    "lat": 28.698106399999997,
+    "lng": 77.3009567
+   }
+  ],
+  "expect": "515, Gali No. 7, Block D, Harsh Vihar, Mandoli, Delhi - 110093"
+ },
+ {
+  "why": "Visakhapatnam: on a road mapped only as Service Road: printed with the highway Google names",
+  "lat": 17.897558,
+  "lng": 83.378514,
+  "addressLine": "NH 16, Vemulavalasa, Andhra Pradesh 530052, India",
+  "results": [
+   {
+    "line": "V9XG+4WQ, KALLALLU ROAD, beside SUBHASRI, Function Hall, Anandapuram, Vemulavalasa, Andhra Pradesh 530052, India",
+    "feature": "V9XG+4WQ",
+    "thoroughfare": "KALLALLU ROAD",
+    "subLocality": "Anandapuram",
+    "locality": "Anandapuram",
+    "lat": 17.897899799999998,
+    "lng": 83.37741559999999
+   },
+   {
+    "line": "NH 16, Vemulavalasa, Andhra Pradesh 530052, India",
+    "feature": "Raipur - Jagdalpur - Vishakhapatnam Road",
+    "thoroughfare": "Raipur - Jagdalpur - Vishakhapatnam Road",
+    "subLocality": "Anandapuram",
+    "locality": "Vemulavalasa",
+    "lat": 17.897575944405755,
+    "lng": 83.37857986931046
+   },
+   {
+    "line": "26-15-5, Vemulavalasa, Andhra Pradesh 530052, India",
+    "feature": "26-15-5",
+    "premises": "26-15-5",
+    "subLocality": "Anandapuram",
+    "locality": "Vemulavalasa",
+    "lat": 17.898318,
+    "lng": 83.380358
+   },
+   {
+    "line": "3-51, opp. Grameena Vikas Bank, Vemulavalasa, Andhra Pradesh 530052, India",
+    "feature": "3-51",
+    "premises": "3-51",
+    "subLocality": "Anandapuram",
+    "locality": "Vemulavalasa",
+    "lat": 17.8961643,
+    "lng": 83.3799353
+   },
+   {
+    "line": "Vemulavalasa, Andhra Pradesh, India",
+    "feature": "Vemulavalasa",
+    "subLocality": "Anandapuram",
+    "locality": "Vemulavalasa",
+    "lat": 17.8949109,
+    "lng": 83.38094219999999
+   }
+  ],
+  "expect": "Service Road, NH 16, Vemulavalasa, Andhra Pradesh 530052"
+ },
+ {
+  "why": "Bengaluru: on 12th Cross Road, Google nearest has no street; its 12th Cross Rd answer is printed",
+  "lat": 12.977598,
+  "lng": 77.505282,
+  "addressLine": "Revathi Nilayam, Annapoorneshwari Nagar, Annapurneshwari Nagar, Bengaluru, Karnataka 560091, India",
+  "results": [
+   {
+    "line": "Revathi Nilayam, Annapoorneshwari Nagar, Annapurneshwari Nagar, Bengaluru, Karnataka 560091, India",
+    "feature": "Revathi Nilayam",
+    "premises": "Revathi Nilayam",
+    "subLocality": "Annapurneshwari Nagar",
+    "locality": "Bengaluru",
+    "lat": 12.977632900000001,
+    "lng": 77.50530189999999
+   },
+   {
+    "line": "513, 12th Cross Rd, RHCS Layout, Annapoorneshwari Nagar, Sunkadakatte, Bengaluru, Karnataka 560091, India",
+    "feature": "513",
+    "thoroughfare": "12th Cross Road",
+    "subThoroughfare": "513",
+    "subLocality": "Sunkadakatte",
+    "locality": "Bengaluru",
+    "lat": 12.9776096,
+    "lng": 77.50519489999999
+   },
+   {
+    "line": "516, 12th Cross Rd, Arunachalam Layout, Annapurneshwari Nagar, Bengaluru, Karnataka 560091, India",
+    "feature": "516",
+    "thoroughfare": "12th Cross Road",
+    "subThoroughfare": "516",
+    "subLocality": "Annapurneshwari Nagar",
+    "locality": "Bengaluru",
+    "lat": 12.9776169,
+    "lng": 77.5053461
+   },
+   {
+    "line": "St Josephine School Annapoorneshwarinagara, Annapoorneshwari Nagar, Sunkadakatte, Bengaluru, Karnataka 560091, India",
+    "feature": "St Josephine School Annapoorneshwarinagara",
+    "subLocality": "Sunkadakatte",
+    "locality": "Bengaluru",
+    "lat": 12.977846099999999,
+    "lng": 77.5059256
+   },
+   {
+    "line": "531, 12th Cross Rd, 6 Block, Annapoorneshwari Nagar, Sunkadakatte, Bengaluru, Karnataka 560091, India",
+    "feature": "531",
+    "thoroughfare": "12th Cross Road",
+    "subThoroughfare": "531",
+    "subLocality": "Sunkadakatte",
+    "locality": "Bengaluru",
+    "lat": 12.9775581,
+    "lng": 77.5051786
+   }
+  ],
+  "expect": "513, 12th Cross Rd, RHCS Layout, Annapoorneshwari Nagar, Sunkadakatte, Bengaluru, Karnataka 560091"
+ },
+ {
+  "why": "Madurai (a Tamil Nadu tile): on Thirupparankundram Salai, Google listing no building on it",
+  "lat": 9.894275,
+  "lng": 78.081989,
+  "addressLine": "B1 CSI coplex Pasuaa, Pasumalai, Madurai, Tamil Nadu 625004, India",
+  "results": [
+   {
+    "line": "V3VJ+QPQ, Teacher's line, Pasumalai, Madurai, Tamil Nadu 625004, India",
+    "feature": "V3VJ+QPQ",
+    "thoroughfare": "Teacher's line",
+    "subLocality": "Pasumalai",
+    "locality": "Madurai",
+    "lat": 9.8944887,
+    "lng": 78.0818293
+   },
+   {
+    "line": "B1 CSI coplex Pasuaa, Pasumalai, Madurai, Tamil Nadu 625004, India",
+    "feature": "B1 CSI coplex Pasuaa",
+    "subLocality": "Pasumalai",
+    "locality": "Madurai",
+    "lat": 9.8942798,
+    "lng": 78.08221499999999
+   },
+   {
+    "line": "22, Madurai -Thirumangalam Rd, Vinayagar Nagar, Pasumalai, Madurai, Tamil Nadu 625004, India",
+    "feature": "22",
+    "thoroughfare": "Madurai -Thirumangalam Road",
+    "subThoroughfare": "22",
+    "subLocality": "Pasumalai",
+    "locality": "Madurai",
+    "lat": 9.8944201,
+    "lng": 78.0816818
+   },
+   {
+    "line": "V3VJ+8P6, Tirupparankunram Rd, Pasumalai, Madurai, Tamil Nadu 625004, India",
+    "feature": "V3VJ+8P6",
+    "thoroughfare": "Tirupparankunram Road",
+    "subLocality": "Pasumalai",
+    "locality": "Madurai",
+    "lat": 9.8932761,
+    "lng": 78.08177359999999
+   },
+   {
+    "line": "Madurai Tirupparankunram Road, Pasumalai, Madurai, Tamil Nadu 625004, India",
+    "feature": "Madurai Tirupparankunram Road",
+    "subLocality": "Pasumalai",
+    "locality": "Madurai",
+    "lat": 9.894065000000001,
+    "lng": 78.081198
+   }
+  ],
+  "expect": "Thirupparankundram Salai, Pasumalai, Madurai, Tamil Nadu - 625004"
  }
 ]
