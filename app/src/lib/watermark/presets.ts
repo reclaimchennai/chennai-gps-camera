@@ -1,7 +1,9 @@
 import type { WatermarkConfig, WatermarkFields, WatermarkLang } from "../../types";
 import { LANGS, langsFor } from "../i18n/languages";
 
-export const APP_NAME = "Chennai GPS Camera"; // working name — final branding TBD by owner
+export const APP_NAME = "GPS Cam"; // the Play listing's name (Dec 2026)
+/** what photos from before the rename say they came from */
+export const OLD_APP_NAMES = ["Chennai GPS Camera"];
 
 export const ALL_FIELDS: WatermarkFields = {
   brand: false, // branding-free cards — kept in the type for stored configs

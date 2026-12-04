@@ -1,12 +1,12 @@
 # Store listing copy
 
-> Working title "Chennai GPS Camera". Final branding is an owner decision —
-> confirm before production. Character limits are Play's hard caps.
+> The app is "GPS Cam" (renamed from "GPS Cam", Dec 2026); the
+> listing as published is the owner's. Character limits are Play's hard caps.
 
 ## App name (≤30 chars)
 
 ```
-Chennai GPS Camera
+GPS Cam
 ```
 
 Alternatives that fit: `GPS Map Camera — Chennai`, `Reclaim GPS Camera`.
@@ -20,7 +20,7 @@ Stamp GPS location, address, DIGIPIN & time on photos — private, offline-first
 ## Full description (≤4000 chars)
 
 ```
-Chennai GPS Camera turns your phone into a location-stamp camera for civic
+GPS Cam turns your phone into a location-stamp camera for civic
 reporting, field work, and proof-of-place photos — without giving up your
 privacy. Every photo and video is stamped with a clean, accurate location
 card, and nothing you shoot ever leaves your phone.
@@ -51,7 +51,7 @@ BUILT FOR REAL USE
 • Add your social handles to the stamp
 • Save straight to your gallery
 
-Chennai GPS Camera is a free, open project from the Reclaim Chennai civic-tech
+GPS Cam is a free, open project from the Reclaim Chennai civic-tech
 family. Built for Chennai first, with offline jurisdiction data for other
 Indian cities too.
 

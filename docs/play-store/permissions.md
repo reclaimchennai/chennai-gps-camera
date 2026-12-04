@@ -29,7 +29,7 @@ Because the app requests `ACCESS_FINE_LOCATION`, Play asks you to justify it.
 
 ## Foreground-location prominent-disclosure text (in-app, if asked)
 
-> "Chennai GPS Camera uses your device location to stamp coordinates, address,
+> "GPS Cam uses your device location to stamp coordinates, address,
 > DIGIPIN, and civic jurisdiction onto the photos and videos you take. Location
 > is used only while the app is open and is never collected by us or used in
 > the background."

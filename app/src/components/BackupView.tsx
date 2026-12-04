@@ -97,7 +97,7 @@ export default function BackupView() {
         version ? { versionName: version } : undefined
       );
       const name = backupFilename();
-      const how = await shareBlob(blob, name, "Chennai GPS Camera backup");
+      const how = await shareBlob(blob, name, "GPS Cam backup");
       setNote({
         kind: "ok",
         text:
@@ -236,7 +236,7 @@ export default function BackupView() {
       const how = await shareBlob(
         blob,
         "gpscam-models.zip",
-        "Chennai GPS Camera — on-device model files"
+        "GPS Cam — on-device model files"
       );
       setNote({
         kind: missing.length ? "warn" : "ok",

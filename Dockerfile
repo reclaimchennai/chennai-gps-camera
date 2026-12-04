@@ -1,4 +1,4 @@
-# Chennai GPS Camera — self-hosting image.
+# GPS Cam — self-hosting image.
 # Stage 1 builds the PWA; stage 2 serves the static bundle with Caddy.
 # Everything runs client-side in the browser: this container only serves
 # files — it receives no photos, no locations, no telemetry.

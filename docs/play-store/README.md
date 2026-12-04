@@ -1,4 +1,4 @@
-# Google Play submission pack — Chennai GPS Camera
+# Google Play submission pack — GPS Cam
 
 Everything needed to publish `city.reclaimchennai.cam` to Google Play, and to
 answer the Play Console's compliance forms truthfully. Files here are the
@@ -70,8 +70,7 @@ Verify it's signed by the right key before uploading:
 
 ## Open decisions for the owner
 
-- **Final app title / branding** is still a pending owner decision (the
-  in-app working name is "Chennai GPS Camera"; the Android launcher label is
-  currently "GPS Cam"). Pick the Play title before production rollout.
+- **App name**: "GPS Cam" in the app, on the launcher and on the Play
+  listing (renamed from the working name "Chennai GPS Camera", Dec 2026).
 - **Developer account**: a one-time $25 Google Play developer registration is
   required, plus (for orgs) D-U-N-S verification.

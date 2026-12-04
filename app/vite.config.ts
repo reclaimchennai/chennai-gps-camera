@@ -13,10 +13,10 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icons/*.png"],
       manifest: {
-        name: "Chennai GPS Camera",
+        name: "GPS Cam",
         short_name: "GPS Cam",
         description:
-          "Location-stamped camera for Chennai — ward, zone and police jurisdiction on every photo, resolved offline.",
+          "GPS camera that stamps the address, DIGIPIN, ward and police station on every photo. Private, works offline.",
         start_url: "/",
         display: "standalone",
         // layout is portrait-designed; landscape is handled by rotating

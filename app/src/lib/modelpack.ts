@@ -203,7 +203,7 @@ export async function buildModelPack(
     name: "gpscam-models/README.txt",
     bytes: new TextEncoder().encode(
       [
-        "Chennai GPS Camera — on-device model files",
+        "GPS Cam — on-device model files",
         "",
         "These are the models the app uses for face detection (blur),",
         "pose landmarks and licence-plate OCR. Everything runs on the",

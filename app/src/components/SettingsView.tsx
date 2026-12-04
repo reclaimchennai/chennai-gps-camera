@@ -753,7 +753,7 @@ export default function SettingsView() {
           hint="What stays on your device, and the few things that don't"
           onClick={() => {
             window.open(
-              "https://cam.reclaimchennai.city/privacy.html",
+              "https://cam.reclaim.city/privacy.html",
               "_blank",
               "noopener,noreferrer"
             );

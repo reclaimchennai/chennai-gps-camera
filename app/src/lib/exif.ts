@@ -5,7 +5,7 @@
  */
 import piexif from "piexifjs";
 import type { WatermarkData } from "../types";
-import { APP_NAME } from "./watermark/presets";
+import { APP_NAME, OLD_APP_NAMES } from "./watermark/presets";
 
 function toDms(value: number): [number, number][] {
   const abs = Math.abs(value);
@@ -248,7 +248,9 @@ export async function readExif(jpeg: Blob): Promise<ReadExif> {
       }
     }
     const soft = zeroth[piexif.ImageIFD.Software];
-    out.ours = typeof soft === "string" && soft.includes(APP_NAME);
+    // exactly ours: "GPS Cam" is a substring of other apps' names
+    // ("…GPS Camera"); photos from before the rename carry the old name
+    out.ours = typeof soft === "string" && [APP_NAME, ...OLD_APP_NAMES].includes(soft.trim());
     return out;
   } catch {
     // unreadable or EXIF-less — the importer falls back to the file's date

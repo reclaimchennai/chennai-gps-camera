@@ -1,4 +1,4 @@
-# Chennai GPS Camera
+# GPS Cam
 
 A fast, privacy-first, location-stamped camera you can install as a web app.
 Open it, tap the shutter, and the photo is saved instantly with a clean
