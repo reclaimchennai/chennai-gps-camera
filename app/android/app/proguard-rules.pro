@@ -1,21 +1,20 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
+# Rules for R8 in release builds (app/build.gradle minifyEnabled).
 #
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Capacitor's own rules (node_modules/@capacitor/android) keep every
+# Plugin subclass whole, so NativeBridgePlugin and NativeCameraPlugin keep
+# their method names, which the WebView calls by name.
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Readable stack traces in Play's crash reports (the AAB carries the
+# mapping file); the source file name itself is hidden.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
-
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Capacitor reads its annotations at runtime: @CapacitorPlugin's
+# permissions, @PluginMethod, @Permission. R8's full mode strips an
+# annotation unless its type is kept, and then Plugin.getPermissionState
+# hits a null annotation and the app crashes on start (seen on 1.56.1's
+# first build). Capacitor itself is ~70 of ~3000 classes, so it is kept
+# whole rather than rule by rule.
+-keepattributes RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations,AnnotationDefault
+-keep class com.getcapacitor.** { *; }
+-keep interface com.getcapacitor.** { *; }
