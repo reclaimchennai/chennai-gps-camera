@@ -1,5 +1,6 @@
 /** Share / download helpers for gallery items. */
 import { nativeSaveToGallery, nativeShareFile, isNativeApp } from "./native";
+import { useSettingsStore } from "../store";
 
 function extFor(type: string): string {
   if (type.includes("jpeg")) return "jpg";
@@ -9,13 +10,25 @@ function extFor(type: string): string {
   return "bin";
 }
 
+/**
+ * `IMG_20260807_183241_gpscam.jpg`. With "Show the time" off the time is
+ * left out of the name too — `IMG_20260807_kqzmt_gpscam.jpg` — with five
+ * random letters to keep the day's files apart. Letters, not digits, so
+ * nothing reads them back as a time (importPhotos.timestampFromName).
+ */
 export function suggestedName(kind: "photo" | "video", createdAt: number, type: string): string {
   const d = new Date(createdAt);
   const pad = (n: number) => String(n).padStart(2, "0");
-  const stamp =
-    `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_` +
-    `${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+  const day = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+  const stamp = useSettingsStore.getState().settings.hideTime === true
+    ? `${day}_${randomLetters(5)}`
+    : `${day}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
   return `${kind === "photo" ? "IMG" : "VID"}_${stamp}_gpscam.${extFor(type)}`;
+}
+
+function randomLetters(n: number): string {
+  const b = crypto.getRandomValues(new Uint8Array(n));
+  return Array.from(b, (x) => String.fromCharCode(97 + (x % 26))).join("");
 }
 
 export async function shareBlob(

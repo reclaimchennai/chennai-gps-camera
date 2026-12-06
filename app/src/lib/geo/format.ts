@@ -77,11 +77,16 @@ export function fmtDateOnly(
 
 /** "Wednesday, 08/07/2026 06:47:32 PM UTC+05:30" (§5.3 reference layout).
  *  The date portion follows the user's date-format setting. Seconds are
- *  included so video watermarks can tick in real time. */
+ *  included so video watermarks can tick in real time.
+ *
+ *  With "Show the time" off it is the day and date alone ("Wednesday,
+ *  08/07/2026"): no time and no UTC offset. `withTime` overrides the
+ *  setting for the app's own screens. */
 export function fmtDateLine(
   ts: number,
   tzOffsetMinutes: number,
-  langIn?: unknown
+  langIn?: unknown,
+  withTime?: boolean
 ): string {
   const d = new Date(ts);
   const pad = (n: number) => String(n).padStart(2, "0");
@@ -92,7 +97,8 @@ export function fmtDateLine(
   const sign = off >= 0 ? "+" : "-";
   const abs = Math.abs(off);
 
-  const format = useSettingsStore.getState().settings.dateFormat;
+  const { dateFormat: format, hideTime } = useSettingsStore.getState().settings;
+  const timeOn = withTime ?? hideTime !== true;
   const lang = cardLang(langIn);
   if (lang !== "en") {
     const loc = LANGS[lang].locale;
@@ -112,12 +118,14 @@ export function fmtDateLine(
       dm = fmtDateOnly(ts, format);
       mer = ampm;
     }
+    if (!timeOn) return `${wd}, ${dm}`;
     return (
       `${wd}, ${dm} ` +
       `${pad(h)}:${pad(d.getMinutes())}:${pad(d.getSeconds())} ${mer} ` +
       `UTC${sign}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`
     );
   }
+  if (!timeOn) return `${WEEKDAYS[d.getDay()]}, ${fmtDateOnly(ts, format)}`;
   return (
     `${WEEKDAYS[d.getDay()]}, ${fmtDateOnly(ts, format)} ` +
     `${pad(h)}:${pad(d.getMinutes())}:${pad(d.getSeconds())} ${ampm} ` +

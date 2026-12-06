@@ -6,6 +6,7 @@
 import piexif from "piexifjs";
 import type { WatermarkData } from "../types";
 import { APP_NAME, OLD_APP_NAMES } from "./watermark/presets";
+import { useSettingsStore } from "../store";
 
 function toDms(value: number): [number, number][] {
   const abs = Math.abs(value);
@@ -113,10 +114,16 @@ function exifDump(data: WatermarkData): string {
     const zeroth: Record<number, unknown> = {
       [piexif.ImageIFD.Software]: APP_NAME,
     };
-    const exif: Record<number, unknown> = {
-      [piexif.ExifIFD.DateTimeOriginal]: exifDate(data.timestamp),
-      [piexif.ExifIFD.DateTimeDigitized]: exifDate(data.timestamp),
-    };
+    // "Show the time" off: no capture time at all. EXIF has no date-only
+    // tag, and GPSDateStamp is the UTC date, which before 05:30 in India
+    // is the day before and so gives away an early-morning time.
+    const timeOn = useSettingsStore.getState().settings.hideTime !== true;
+    const exif: Record<number, unknown> = timeOn
+      ? {
+          [piexif.ExifIFD.DateTimeOriginal]: exifDate(data.timestamp),
+          [piexif.ExifIFD.DateTimeDigitized]: exifDate(data.timestamp),
+        }
+      : {};
     const gps: Record<number, unknown> = {};
 
     const j = data.jurisdiction;
@@ -152,6 +159,8 @@ function exifDump(data: WatermarkData): string {
           100,
         ];
       }
+    }
+    if (data.fix && timeOn) {
       const utc = new Date(data.timestamp);
       gps[piexif.GPSIFD.GPSTimeStamp] = [
         [utc.getUTCHours(), 1],

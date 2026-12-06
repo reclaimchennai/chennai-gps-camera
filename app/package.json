@@ -28,7 +28,8 @@
     "check:native-camera": "node scripts/check-native-camera.mjs",
     "check:address-chooser": "node scripts/check-address-chooser.mjs",
     "check:map": "node scripts/check-map.mjs",
-    "check:fresh-place": "node scripts/check-fresh-place.mjs"
+    "check:fresh-place": "node scripts/check-fresh-place.mjs",
+    "check:date-only": "node scripts/check-date-only.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.4.2",

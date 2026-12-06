@@ -189,7 +189,7 @@ export default function WatermarkEditorView() {
     return () => {
       cancelled = true;
     };
-  }, [config, profile, settings.dateFormat]);
+  }, [config, profile, settings.dateFormat, settings.hideTime]);
 
   const set = (patch: Partial<typeof config>) =>
     setWatermark({ ...config, ...patch });
@@ -358,6 +358,15 @@ export default function WatermarkEditorView() {
                     {fmtDateOnly(Date.now(), df)}
                   </button>
                 ))}
+                <Row
+                  label="Show the time"
+                  hint="Off: the date only — on the card, in the file name and in the photo's or video's details — where the time of a visit could identify someone."
+                >
+                  <Toggle
+                    on={settings.hideTime !== true}
+                    onChange={(v) => setSettings({ hideTime: !v })}
+                  />
+                </Row>
               </div>
             );
           } else if (f.key === "miniMap" && config.fields.miniMap) {

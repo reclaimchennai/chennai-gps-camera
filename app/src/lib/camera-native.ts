@@ -99,10 +99,19 @@ export class NativeEngine {
     await nativeCamera()?.setOverlay?.({ bands, width, height });
   }
 
-  async startRecording(rotation: number, at?: { lat: number; lng: number } | null) {
+  async startRecording(
+    rotation: number,
+    at?: { lat: number; lng: number } | null,
+    hideTime = false
+  ) {
     const p = nativeCamera();
     if (!p?.startRecording) throw new Error("native recording unavailable");
-    return p.startRecording({ rotation, lat: at?.lat, lng: at?.lng });
+    return p.startRecording({
+      rotation,
+      lat: at?.lat,
+      lng: at?.lng,
+      hideTime,
+    });
   }
 
   async stopRecording(galleryName?: string): Promise<NativeRecorded> {

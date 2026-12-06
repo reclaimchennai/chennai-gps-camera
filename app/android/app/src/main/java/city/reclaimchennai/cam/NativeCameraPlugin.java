@@ -161,6 +161,8 @@ public class NativeCameraPlugin extends Plugin {
     private Recording recording;
     private File recordFile;
     private long recordStartedAt;
+    /** Settings → "Show the time" off, as it was when this recording started */
+    private boolean recordHideTime;
     private PluginCall stopCall;
     /** draws the card into recorded frames */
     private OverlayEffect overlay;
@@ -1601,6 +1603,7 @@ public class NativeCameraPlugin extends Plugin {
         final int rot = call.getInt("rotation", 0);
         final Double lat = call.getDouble("lat");
         final Double lng = call.getDouble("lng");
+        final boolean hideTime = Boolean.TRUE.equals(call.getBoolean("hideTime", false));
         getActivity().runOnUiThread(() -> {
             if (videoCapture == null || camera == null) {
                 call.reject("not in video mode");
@@ -1628,6 +1631,7 @@ public class NativeCameraPlugin extends Plugin {
                 if (mic) pr = pr.withAudioEnabled();
                 final boolean[] started = {false};
                 recordStartedAt = System.currentTimeMillis();
+                recordHideTime = hideTime;
                 recording = pr.start(ContextCompat.getMainExecutor(getContext()), ev -> {
                     if (ev instanceof VideoRecordEvent.Start && !started[0]) {
                         started[0] = true;
@@ -1676,6 +1680,7 @@ public class NativeCameraPlugin extends Plugin {
         recording = null;
         final File f = recordFile;
         final long startedAt = recordStartedAt;
+        final boolean hideTime = recordHideTime;
         final PluginCall pending = stopCall;
         stopCall = null;
         final int err = fin.getError();
@@ -1685,8 +1690,9 @@ public class NativeCameraPlugin extends Plugin {
         // going to the background) — the clip still reaches the gallery
         String asked = pending != null ? pending.getString("galleryName", null) : null;
         final String galleryName = asked != null && !asked.isEmpty() ? asked
-            : "VID_" + new java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.US)
-                .format(new java.util.Date(startedAt)) + "_gpscam.mp4";
+            : "VID_" + new java.text.SimpleDateFormat(hideTime ? "yyyyMMdd" : "yyyyMMdd_HHmmss", java.util.Locale.US)
+                .format(new java.util.Date(startedAt))
+                + (hideTime ? "_" + randomLetters(5) : "") + "_gpscam.mp4";
         compositeIo.execute(() -> {
             JSObject out = new JSObject();
             boolean usable = f != null && f.exists() && f.length() > 0
@@ -1700,6 +1706,15 @@ public class NativeCameraPlugin extends Plugin {
             out.put("durationMs", durNs / 1_000_000L);
             out.put("startedAt", startedAt);
             if (usable) {
+                // "Show the time" off: the header's times out before the
+                // file goes anywhere (gallery, the app, a share)
+                if (hideTime) {
+                    try {
+                        Mp4Times.clear(f);
+                    } catch (Exception e) {
+                        Log.w("NativeCamera", "video times not cleared", e);
+                    }
+                }
                 out.put("path", f.getAbsolutePath());
                 out.put("bytes", f.length());
                 try {
@@ -1752,6 +1767,14 @@ public class NativeCameraPlugin extends Plugin {
             // page is listening again, so the clip is filed in the app too.
             else notifyListeners("recorded", out, true);
         });
+    }
+
+    /** Letters only, as the page's names use, so nothing reads them as a time. */
+    private static String randomLetters(int n) {
+        java.security.SecureRandom r = new java.security.SecureRandom();
+        StringBuilder sb = new StringBuilder(n);
+        for (int i = 0; i < n; i++) sb.append((char) ('a' + r.nextInt(26)));
+        return sb.toString();
     }
 
     private boolean saveVideoToGallery(File f, String name, long takenAt) throws java.io.IOException {
@@ -1818,6 +1841,7 @@ public class NativeCameraPlugin extends Plugin {
         final String galleryName = call.getString("galleryName", null);
         final long takenAt = call.getLong("takenAt", System.currentTimeMillis());
         final String originalName = call.getString("originalName", null);
+        final boolean hideTime = Boolean.TRUE.equals(call.getBoolean("hideTime", false));
         compositeIo.execute(() -> {
             try {
                 File still = new File(path);
@@ -1835,7 +1859,7 @@ public class NativeCameraPlugin extends Plugin {
                 StillCompositor.Result r = StillCompositor.run(getContext(), still, bands, mirror,
                     StillCompositor.b64(exif), quality, 480,
                     galleryName != null && !galleryName.isEmpty() ? galleryName : null, takenAt,
-                    originalName != null && !originalName.isEmpty() ? originalName : null);
+                    originalName != null && !originalName.isEmpty() ? originalName : null, hideTime);
                 JSObject out = new JSObject();
                 out.put("path", r.finalFile.getAbsolutePath());
                 out.put("thumb", r.thumbFile.getAbsolutePath());

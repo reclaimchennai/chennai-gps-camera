@@ -175,6 +175,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   autoSaveToDevice: !isInstalledApp() || isNativeApp(),
   appTheme: "system",
   dateFormat: "DD/MM/YYYY",
+  hideTime: false,
   liveFaceBlur: false,
   dbCalibration: 0,
   googleApiKey: "",

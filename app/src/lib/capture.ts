@@ -895,18 +895,20 @@ async function finishNatively(job: CaptureJob): Promise<CaptureResult> {
   // Into the gallery now, unless the card is still waiting for its
   // address: device files always carry the whole card (downloadQueue).
   const toGallery = job.wantsDeviceCopy && !needsBackfill;
+  // one name for both copies: with the time hidden it ends in random letters
+  const name = suggestedName("photo", data.timestamp, "image/jpeg");
   const done = await plugin.composite({
     path: still.path,
     bands,
     mirror: job.mirror,
     exif: exifApp1(data) ?? "",
     quality: 92,
-    galleryName: toGallery ? suggestedName("photo", data.timestamp, "image/jpeg") : undefined,
+    galleryName: toGallery ? name : undefined,
     takenAt: data.timestamp,
     // the plain photo too, if asked for: copied natively, off the shutter
-    originalName: settings.saveOriginals
-      ? suggestedName("photo", data.timestamp, "image/jpeg").replace("_gpscam.", "_original.")
-      : undefined,
+    originalName: settings.saveOriginals ? name.replace("_gpscam.", "_original.") : undefined,
+    // and with the time hidden, the camera's own time tags out of that copy
+    hideTime: settings.hideTime === true,
   });
   const t3 = performance.now();
 

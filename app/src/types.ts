@@ -312,6 +312,10 @@ export interface AppSettings {
   /** UI theme; "system" follows prefers-color-scheme. */
   appTheme: AppTheme;
   dateFormat: DateFormat;
+  /** The date without the time, on the card and in everything the file
+   *  carries (its name, its EXIF, a video's MP4 header) — for photos
+   *  where the time of a visit could identify a petitioner. */
+  hideTime?: boolean;
   /** EXPERIMENTAL: on-device face blur in the live viewfinder; burns into
    *  photos at capture, pre-arms auto-blur for video exports. */
   liveFaceBlur: boolean;

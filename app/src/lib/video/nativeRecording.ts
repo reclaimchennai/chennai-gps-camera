@@ -87,7 +87,11 @@ export async function startNativeRecording(rotation: number): Promise<NativeSess
   const { watermark: config } = useSettingsStore.getState();
   const stopFeed = await startCardFeed(uprightVideoSize(rotation));
   try {
-    const r = await camera.native.startRecording(rotation, data.fix);
+    const r = await camera.native.startRecording(
+      rotation,
+      data.fix,
+      useSettingsStore.getState().settings.hideTime === true
+    );
     return { startedAt: r.startedAt || Date.now(), data, config, audio: r.audio, stopFeed };
   } catch (e) {
     stopFeed();

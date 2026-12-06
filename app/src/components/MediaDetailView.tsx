@@ -1071,7 +1071,9 @@ export default function MediaDetailView({ id }: { id: string }) {
                 ? fmtCoordsLine(rec.data.fix.lat, rec.data.fix.lng)
                 : "No GPS fix at capture"}
               <br />
-              {fmtDateLine(rec.data.timestamp, rec.data.tzOffsetMinutes)}
+              {/* the time stays on this phone's own screen; what is copied
+                  out (copyDetails) and the card follow "Show the time" */}
+              {fmtDateLine(rec.data.timestamp, rec.data.tzOffsetMinutes, undefined, true)}
               {rec.data.address && (
                 <>
                   <br />
