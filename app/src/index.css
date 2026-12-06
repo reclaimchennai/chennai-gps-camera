@@ -3354,7 +3354,20 @@ a {
 }
 .addr-save {
   width: calc(100% - 24px);
-  margin: 4px 12px 0;
+  margin: 0 12px;
+}
+/* the save button stays at the bottom of the sheet while the list scrolls
+   under it; the sheet's own bottom padding moves into this bar */
+.addr-sheet {
+  padding-bottom: 0;
+}
+.addr-foot {
+  position: sticky;
+  bottom: 0;
+  margin: 4px -8px 0;
+  padding: 10px 8px calc(14px + var(--safe-bottom));
+  background: var(--surface);
+  box-shadow: 0 -10px 14px -10px rgba(0, 0, 0, 0.35);
 }
 
 .addr-sources {

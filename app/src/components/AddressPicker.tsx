@@ -329,13 +329,18 @@ export default function AddressPicker({
           <MapPin size={13} /> Used for every photo within {PIN_RADIUS_M} m of this spot. The card
           says the address was chosen by you; coordinates, ward and police station stay as measured.
         </p>
-        <button className="primary-btn addr-save" disabled={!canSave} onClick={() => void save()}>
-          {choice.kind === "auto"
-            ? existing
-              ? "Use the automatic address here"
-              : "Automatic is already in use"
-            : "Use for this spot"}
-        </button>
+        {/* Kept in view at the foot of the sheet: in a dense block the
+            places within 50 m run to twenty rows, and the button was
+            buried below all of them and the form. */}
+        <div className="addr-foot">
+          <button className="primary-btn addr-save" disabled={!canSave} onClick={() => void save()}>
+            {choice.kind === "auto"
+              ? existing
+                ? "Use the automatic address here"
+                : "Automatic is already in use"
+              : "Use for this spot"}
+          </button>
+        </div>
       </div>
     </div>
   );

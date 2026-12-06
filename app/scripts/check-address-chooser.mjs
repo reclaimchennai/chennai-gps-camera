@@ -179,6 +179,28 @@ try {
   );
   await dialog().locator(".addr-edit textarea").fill(`2nd floor, ${addr}`);
   await shot("2-edit");
+  // In a dense block the places within 50 m run to twenty rows, and the
+  // button used to sit below all of them and the form. It stays at the
+  // foot of the sheet, in view and on top, wherever the list is scrolled.
+  const inView = await page.evaluate(async () => {
+    const sheet = document.querySelector(".addr-sheet");
+    const btn = document.querySelector(".addr-save");
+    const seen = [];
+    for (const top of [0, sheet.scrollHeight / 2, sheet.scrollHeight]) {
+      sheet.scrollTop = top;
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const b = btn.getBoundingClientRect();
+      const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+      seen.push(b.top >= 0 && b.bottom <= innerHeight && (hit === btn || btn.contains(hit)));
+    }
+    sheet.scrollTop = 0;
+    return { seen, overflows: sheet.scrollHeight > sheet.clientHeight };
+  });
+  check(
+    "the save button stays in view while the sheet scrolls",
+    inView.overflows && inView.seen.every(Boolean),
+    `${inView.overflows ? "sheet scrolls" : "sheet does not scroll"}; top/middle/bottom ${inView.seen.join("/")}`
+  );
   await dialog().locator(".addr-save").click();
   await page.waitForSelector('[role="dialog"][aria-label="Address here"]', { state: "detached" });
   let d = await cardData();
