@@ -903,6 +903,10 @@ async function finishNatively(job: CaptureJob): Promise<CaptureResult> {
     quality: 92,
     galleryName: toGallery ? suggestedName("photo", data.timestamp, "image/jpeg") : undefined,
     takenAt: data.timestamp,
+    // the plain photo too, if asked for: copied natively, off the shutter
+    originalName: settings.saveOriginals
+      ? suggestedName("photo", data.timestamp, "image/jpeg").replace("_gpscam.", "_original.")
+      : undefined,
   });
   const t3 = performance.now();
 

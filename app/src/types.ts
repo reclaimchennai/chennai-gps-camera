@@ -303,6 +303,9 @@ export interface AppSettings {
    */
   cameraEngine: "phone" | "browser";
   mirrorFrontPhoto: boolean;
+  /** Android app: also save the camera's own photo, without the card, in
+   *  DCIM/GPS Camera/Originals. Off by default (extra storage). */
+  saveOriginals?: boolean;
   /** Auto-download each captured photo to the device (Downloads folder
    *  on the web build; gallery apps index it). */
   autoSaveToDevice: boolean;

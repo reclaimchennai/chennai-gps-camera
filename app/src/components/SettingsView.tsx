@@ -278,6 +278,17 @@ export default function SettingsView() {
             onChange={(v) => setSettings({ mirrorFrontPhoto: v })}
           />
         </Row>
+        {isNativeApp() && (
+          <Row
+            label="Also save the original photo"
+            hint="A second copy of each photo without the card, in DCIM/GPS Camera/Originals, to share the plain picture. Uses more storage. Videos are saved with the card only."
+          >
+            <Toggle
+              on={settings.saveOriginals === true}
+              onChange={(v) => setSettings({ saveOriginals: v })}
+            />
+          </Row>
+        )}
       </div>
 
       <div className="card">

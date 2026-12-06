@@ -170,6 +170,8 @@ interface NativeCameraPlugin {
     quality?: number;
     galleryName?: string;
     takenAt?: number;
+    /** also save the camera's own file, without the card (v1.57+) */
+    originalName?: string;
   }): Promise<NativeComposite>;
   /** rear cameras and their lens factors, read without opening any */
   lensTable(): Promise<{ cameras: NativeCameraEntry[] }>;
