@@ -1,0 +1,10 @@
+# GPS Cam
+
+> A camera app for civic reporting. Every photo is stamped with its location, ward, zone, police
+> jurisdiction and DIGIPIN, worked out on the device and offline, for all of Tamil Nadu and several
+> other Indian cities. Photos never leave the phone. Free and open source (MIT), from the Reclaim City Foundation.
+
+## Pages
+- [GPS Cam web app](https://cam.reclaim.city/)
+- [Privacy policy](https://cam.reclaim.city/privacy.html)
+- [Source code](https://github.com/reclaimchennai/chennai-gps-camera)
