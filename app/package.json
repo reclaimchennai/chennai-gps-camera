@@ -29,7 +29,8 @@
     "check:address-chooser": "node scripts/check-address-chooser.mjs",
     "check:map": "node scripts/check-map.mjs",
     "check:fresh-place": "node scripts/check-fresh-place.mjs",
-    "check:date-only": "node scripts/check-date-only.mjs"
+    "check:date-only": "node scripts/check-date-only.mjs",
+    "check:delhi-police": "node scripts/check-delhi-police.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.4.2",
