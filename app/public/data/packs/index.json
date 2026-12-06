@@ -1,5 +1,5 @@
 {
- "version": "4bff5cdf9152",
+ "version": "4bf195444690",
  "packs": [
   {
    "id": "chennai",
@@ -63,14 +63,14 @@
    "name": "Delhi (MCD · NDMC · Cantonment)",
    "file": "delhi.json",
    "bbox": [
-    76.83877,
+    76.83878,
     28.40425,
     77.34755,
-    28.8835
+    28.88355
    ],
-   "version": "55597bd3b480",
-   "bytes": 1043795,
-   "attribution": "Ward boundaries from DataMeet Municipal_Spatial_Data (open government data); police boundaries: Geospatial Delhi Limited (GSDL), Govt of NCT of Delhi; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); street names © OpenStreetMap contributors (ODbL)",
+   "version": "16dce6449032",
+   "bytes": 1131754,
+   "attribution": "NDMC and Cantonment charges from DataMeet Municipal_Spatial_Data (open government data); MCD wards (2022) and zones: Geospatial Delhi Limited (GSDL), Govt of NCT of Delhi; police boundaries: Geospatial Delhi Limited (GSDL), Govt of NCT of Delhi; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); street names © OpenStreetMap contributors (ODbL)",
    "roads": {
     "file": "delhi-roads.json",
     "version": "99440f128a9d",
