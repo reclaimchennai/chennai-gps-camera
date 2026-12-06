@@ -617,29 +617,26 @@ public class NativeCameraPlugin extends Plugin {
         afterBind();
     }
 
-    /** Photo mode: preview and stills. */
+    /**
+     * Photo mode: preview and stills.
+     *
+     * Every photo is exposed by the sensor when the shutter is pressed
+     * (MINIMIZE_LATENCY), never taken from a zero-shutter-lag ring
+     * buffer. CameraX only keeps a frame in that buffer while focus and
+     * exposure are settled, so while the phone moves, or after a zoom or a
+     * tap to focus, the buffer stopped filling and a press reprocessed a
+     * frame from long before. On a Galaxy S24 Ultra (Dec 2026) the frame
+     * was 52 s old and its reprocessing hung the camera: later presses
+     * were taken only once it cleared, after the phone had moved, and the
+     * viewfinder froze while zooming. Video mode never used the buffer,
+     * which is why it never froze.
+     */
     private void bindStills(CameraSelector selector, ResolutionSelector stillRes) {
         videoCapture = null;
-        boolean zsl = false;
-        try {
-            zsl = provider.getCameraInfo(selector).isZslSupported();
-        } catch (Exception ignored) {
-            // no info for this selector — minimise latency instead
-        }
-        imageCapture = stillUseCase(zsl, stillRes);
-        zslActive = zsl;
-        try {
-            camera = provider.bindToLifecycle(
-                (LifecycleOwner) getActivity(), selector, preview, imageCapture);
-        } catch (RuntimeException e) {
-            if (!zsl) throw e;
-            // ZSL is not always accepted alongside the preview's
-            // configuration; one retry without it before giving up
-            imageCapture = stillUseCase(false, stillRes);
-            zslActive = false;
-            camera = provider.bindToLifecycle(
-                (LifecycleOwner) getActivity(), selector, preview, imageCapture);
-        }
+        imageCapture = stillUseCase(stillRes);
+        zslActive = false;
+        camera = provider.bindToLifecycle(
+            (LifecycleOwner) getActivity(), selector, preview, imageCapture);
     }
 
     /**
@@ -691,11 +688,9 @@ public class NativeCameraPlugin extends Plugin {
         }
     }
 
-    private ImageCapture stillUseCase(boolean zsl, ResolutionSelector res) {
+    private ImageCapture stillUseCase(ResolutionSelector res) {
         return new ImageCapture.Builder()
-            .setCaptureMode(zsl
-                ? ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG
-                : ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+            .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
             .setResolutionSelector(res)
             .setJpegQuality(92)
             .build();
@@ -1822,6 +1817,7 @@ public class NativeCameraPlugin extends Plugin {
         final int quality = Math.max(50, Math.min(100, call.getInt("quality", 92)));
         final String galleryName = call.getString("galleryName", null);
         final long takenAt = call.getLong("takenAt", System.currentTimeMillis());
+        final String originalName = call.getString("originalName", null);
         compositeIo.execute(() -> {
             try {
                 File still = new File(path);
@@ -1838,7 +1834,8 @@ public class NativeCameraPlugin extends Plugin {
                 }
                 StillCompositor.Result r = StillCompositor.run(getContext(), still, bands, mirror,
                     StillCompositor.b64(exif), quality, 480,
-                    galleryName != null && !galleryName.isEmpty() ? galleryName : null, takenAt);
+                    galleryName != null && !galleryName.isEmpty() ? galleryName : null, takenAt,
+                    originalName != null && !originalName.isEmpty() ? originalName : null);
                 JSObject out = new JSObject();
                 out.put("path", r.finalFile.getAbsolutePath());
                 out.put("thumb", r.thumbFile.getAbsolutePath());
