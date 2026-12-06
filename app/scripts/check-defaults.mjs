@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 /**
- * The simple card is the default, and stays the default.
+ * A fresh install starts on the compact bar with its location QR (owner
+ * decision, Dec 2026); nothing moves an existing install onto it.
+ *
+ * Earlier: the simple card was the default.
  *
  * It took two mechanisms to put everyone on the street sign: the default
  * preset, and a one-time migration that moved existing installs onto it
@@ -70,13 +73,13 @@ async function scenario({ storedPreset, chosen, oldMigrationRan }) {
 try {
   const fresh = await scenario({});
   check(
-    "a fresh install starts on the simple card",
-    fresh.afterHydrate === "detailed",
+    "a fresh install starts on the compact bar",
+    fresh.afterHydrate === "compact",
     `preset: ${fresh.afterHydrate}`
   );
   check(
     "a location arriving does not move it onto the street sign",
-    fresh.afterLookup === "detailed",
+    fresh.afterLookup === "compact",
     `after first lookup: ${fresh.afterLookup}`
   );
 
@@ -100,6 +103,13 @@ try {
     compact.afterLookup === "compact",
     `stays ${compact.afterLookup}`
   );
+
+  const detailed = await scenario({ storedPreset: "detailed" });
+  check(
+    "an install on the detailed card is not moved onto the new default",
+    detailed.afterLookup === "detailed",
+    `stays ${detailed.afterLookup}`
+  );
 } finally {
   await browser.close();
   await server.close();
@@ -109,4 +119,4 @@ if (failures) {
   console.log(`\n${failures} failure(s)`);
   process.exit(1);
 }
-console.log("\nthe simple card is the default");
+console.log("\nthe compact bar is the default for new installs");

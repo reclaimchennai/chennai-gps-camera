@@ -18,7 +18,9 @@ export const ALL_FIELDS: WatermarkFields = {
   loStation: true,
   trafficStation: true,
   miniMap: true,
-    qrCode: false,
+  // on by default with the compact bar (owner decision, Dec 2026): the
+  // QR opens the spot in a maps app, where the bar has no room for a map
+  qrCode: true,
   compass: false,
   soundLevel: true,
   profilePhoto: false,
@@ -27,9 +29,11 @@ export const ALL_FIELDS: WatermarkFields = {
 };
 
 export const DEFAULT_WATERMARK_CONFIG: WatermarkConfig = {
-  // The simple card. The street sign was the default for a while and users
-  // said they preferred this one; it stays available as a choice.
-  preset: "detailed",
+  // The compact bar with its location QR, for new installs (owner
+  // decision, Dec 2026). The detailed card was the default before; it and
+  // the street sign stay a choice, and existing installs keep the layout
+  // they have — nobody is moved onto this one.
+  preset: "compact",
   fields: { ...ALL_FIELDS },
   fontScale: 0.8, // smallest by default — users can size it up in the editor
   opacity: 0.55,
@@ -70,8 +74,8 @@ export const FIELD_META: FieldMeta[] = [
 ];
 
 export const PRESET_META: { key: WatermarkConfig["preset"]; label: string; hint: string }[] = [
-  { key: "detailed", label: "Detailed card", hint: "The simple card — every field on a clean panel. The default" },
-  { key: "compact", label: "Compact bar", hint: "Single slim bar, essentials only" },
+  { key: "detailed", label: "Detailed card", hint: "The simple card — every field on a clean panel" },
+  { key: "compact", label: "Compact bar", hint: "Single slim bar with the location QR. The default" },
   { key: "minimal", label: "Corner badge", hint: "Coordinates + time badge" },
   {
     key: "chennai",
