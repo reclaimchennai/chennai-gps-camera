@@ -26,6 +26,7 @@ import { signStyle } from "../lib/watermark/chennaiSign";
 import { latLngToDigipin } from "../lib/geo/digipin";
 import { useLiveStore, useSettingsStore } from "../store";
 import { physicalRotation } from "../lib/orientation";
+import { attachHidden, canvasRecordMode, probeCanvasRecording } from "../lib/video/canvasRecordProbe";
 import { addressPinsVersion } from "../lib/geo/addressPins";
 import AddressPicker from "./AddressPicker";
 import {
@@ -37,7 +38,7 @@ import {
 } from "../lib/native";
 import { navigate } from "../nav";
 import { hapticTap, hapticDouble } from "../lib/haptics";
-import { listMedia, getBlob, newId } from "../lib/db";
+import { listMedia, getBlob, newId, SavedAsDownload, storageWorks } from "../lib/db";
 import { detectFaces, type DetectedBox } from "../lib/detect/faces";
 import { BoxTracker } from "../lib/detect/tracker";
 import { pickRecordingMime } from "../lib/video/postprocess";
@@ -102,8 +103,27 @@ export default function CameraView({ active }: { active: boolean }) {
     livePollRef.current = requestAnimationFrame(poll);
   }, []);
   const [ready, setReady] = useState(false);
+  // false once the browser is known to keep nothing (a private tab):
+  // said on screen, before anything is taken, not after it is lost
+  const rawToldRef = useRef(false);
+  const [storageOk, setStorageOk] = useState(true);
+  const [storageNoted, setStorageNoted] = useState(false);
+  useEffect(() => {
+    void storageWorks().then(setStorageOk);
+  }, []);
   /** which camera is running — the native one draws behind the page */
   const [engine, setEngine] = useState<CameraEngine>("web");
+  // Video mode in the browser: find out, once per browser, whether it can
+  // record the composited canvas at all (iOS has recorded it black). Not
+  // during a recording, and not before the camera shows frames.
+  useEffect(() => {
+    if (mode !== "video" || engine !== "web" || !ready || canvasRecordMode()) return;
+    const t = window.setTimeout(() => {
+      const v = videoRef.current;
+      if (v?.videoWidth && !recorderRef.current) void probeCanvasRecording(v);
+    }, 1500);
+    return () => window.clearTimeout(t);
+  }, [mode, engine, ready]);
 
   /**
    * The viewfinder's size. It never exceeds the zone, whatever the screen
@@ -125,9 +145,14 @@ export default function CameraView({ active }: { active: boolean }) {
       if (!vp.clientHeight || !vp.clientWidth) return;
       let w = vp.clientWidth;
       let h = vp.clientHeight;
-      const aspect = mode === "photo" ? frameAspect() : 0;
+      let aspect = mode === "photo" ? frameAspect() : 0;
+      // short over long: the viewfinder is upright with the screen. A
+      // browser that has turned the page to landscape turns the camera's
+      // frames with it, so there the frame is long over short; kept
+      // portrait, it was a small upright box in the middle of a wide
+      // screen (reported on an iPhone with rotation unlocked).
+      if (aspect && vp.clientWidth > vp.clientHeight) aspect = 1 / aspect;
       if (aspect) {
-        // short over long: the viewfinder is always upright
         w = Math.min(w, h * aspect);
         h = w / aspect;
       }
@@ -1103,7 +1128,12 @@ export default function CameraView({ active }: { active: boolean }) {
       enqueueCapture(
         job,
         ({ record, thumb }) => updateThumb(record.id, thumb),
-        () => showToast("Couldn't save that photo. Try again"),
+        (err) =>
+          showToast(
+            err instanceof SavedAsDownload
+              ? "Saved as a download — this browser isn't letting the app keep photos"
+              : "Couldn't save that photo. Try again"
+          ),
         preview || previewLater
       );
       // Saved without a place: it takes the first good fix after it
@@ -1222,7 +1252,15 @@ export default function CameraView({ active }: { active: boolean }) {
     let watermarked = false;
     let burnW = 0;
     let burnH = 0;
-    if (liveVideo && liveVideo.videoWidth) {
+    // what this browser's own test said about recording a canvas
+    // (lib/video/canvasRecordProbe.ts): "raw" — it records black — means
+    // the plain camera stream, without the card burned in
+    const canvasMode = canvasRecordMode();
+    if (canvasMode === "raw" && !rawToldRef.current) {
+      rawToldRef.current = true;
+      showToast("This browser records blank video with the card drawn in, so this records the plain camera — the card's details stay with it in the app");
+    }
+    if (liveVideo && liveVideo.videoWidth && canvasMode !== "raw") {
       try {
         // physical rotation at record START decides the file's orientation
         // for the whole clip (standard camera-app behaviour): held
@@ -1244,7 +1282,11 @@ export default function CameraView({ active }: { active: boolean }) {
         const cc = document.createElement("canvas");
         cc.width = burnW;
         cc.height = burnH;
-        const cctx = cc.getContext("2d")!;
+        // Opaque: every frame covers it, and WebKit records a canvas's
+        // transparent pixels as black (bug 229611). Kept in the page
+        // where this browser only records a canvas that is in it.
+        const cctx = cc.getContext("2d", { alpha: false })!;
+        const detachCanvas = canvasMode === "dom" ? attachHidden(cc) : null;
         const tiny = document.createElement("canvas");
         const tctx = tiny.getContext("2d")!;
 
@@ -1410,6 +1452,7 @@ export default function CameraView({ active }: { active: boolean }) {
         stopComposite = () => {
           compositeDone = true;
           cancelAnimationFrame(rafId);
+          detachCanvas?.();
         };
         burned = liveBlurOn;
         watermarked = true;
@@ -1520,11 +1563,17 @@ export default function CameraView({ active }: { active: boolean }) {
           }
           // only now is the video safe elsewhere; the chunks can go
           await session?.discard();
-        } catch {
+        } catch (err) {
           // Saving failed. The chunks are still stored, so the next launch
           // rebuilds this recording instead of it being lost.
           session?.release();
-          showToast("Couldn't finish saving — the video will be recovered next time the app opens");
+          showToast(
+            err instanceof SavedAsDownload
+              ? "Saved as a download — this browser isn't letting the app keep videos"
+              : session
+                ? "Couldn't finish saving — the video will be recovered next time the app opens"
+                : "Couldn't save this video — this browser isn't letting the app keep anything"
+          );
         }
       })();
     };
@@ -2306,7 +2355,22 @@ export default function CameraView({ active }: { active: boolean }) {
             </span>
           </div>
         )}
-        <UpdateBanner hidden={gpsStatus === "approximate" || recording} />
+        {!storageOk && !storageNoted ? (
+          <div className="update-banner storage-banner" role="alert">
+            <span>
+              This browser won't let the app keep photos or videos
+              <small>
+                Private tabs do this. Each one will download as a file instead, and
+                won't be in the app's gallery. Open the app in a normal tab to keep them here.
+              </small>
+            </span>
+            <button type="button" className="update-later" onClick={() => setStorageNoted(true)}>
+              OK
+            </button>
+          </div>
+        ) : (
+          <UpdateBanner hidden={gpsStatus === "approximate" || recording} />
+        )}
         <div className="cam-top">
           <span />
           <div className="cluster">

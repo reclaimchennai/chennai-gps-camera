@@ -13,7 +13,7 @@ import { processCapture, type CaptureJob, type CaptureResult } from "./capture";
 interface Item {
   job: CaptureJob;
   onDone?: (result: CaptureResult) => void;
-  onError?: () => void;
+  onError?: (err: unknown) => void;
   shot: PendingShot;
 }
 
@@ -77,7 +77,7 @@ function setPending(n: number): void {
 export function enqueueCapture(
   job: CaptureJob,
   onDone?: (result: CaptureResult) => void,
-  onError?: () => void,
+  onError?: (err: unknown) => void,
   preview?: string | Promise<string | null | undefined> | null
 ): void {
   const shot: PendingShot = { key: nextKey++, at: Date.now(), preview: null };
@@ -110,8 +110,8 @@ async function drain(): Promise<void> {
         window.dispatchEvent(
           new CustomEvent("gpscam:media-added", { detail: { id: result.record.id } })
         );
-      } catch {
-        item.onError?.();
+      } catch (err) {
+        item.onError?.(err);
       } finally {
         const i = shots.indexOf(item.shot);
         if (i >= 0) shots.splice(i, 1);

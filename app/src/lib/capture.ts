@@ -52,9 +52,9 @@ export async function chennaiSignAssets(
   return { gccEmblem, singaraLogo, corpLogo };
 }
 import { writeExif, exifApp1 } from "./exif";
-import { suggestedName } from "./share";
+import { saveBlobToDevice, suggestedName } from "./share";
 import { canvasToBlob, makeThumbnail, loadImage } from "./img";
-import { newId, putBlob, putMedia, getBlob } from "./db";
+import { newId, putBlob, putMedia, getBlob, SavedAsDownload } from "./db";
 import { useLiveStore, useSettingsStore } from "../store";
 import { physicalRotation } from "./orientation";
 import { loadedPackFor } from "./geo/geodata";
@@ -668,10 +668,21 @@ export async function processCapture(job: CaptureJob): Promise<CaptureResult> {
     download: wantsDeviceCopy ? "queued" : undefined,
   };
 
-  await putBlob(record.id, "final", withExif);
-  await putBlob(record.id, "thumb", thumb);
-  if (rawBlob) await putBlob(record.id, "raw", rawBlob);
-  await putMedia(record);
+  try {
+    await putBlob(record.id, "final", withExif);
+    await putBlob(record.id, "thumb", thumb);
+    if (rawBlob) await putBlob(record.id, "raw", rawBlob);
+    await putMedia(record);
+  } catch (e) {
+    // The browser keeps nothing (a private tab): the photo is still here,
+    // in memory, so it goes to the phone as a file rather than nowhere.
+    try {
+      await saveBlobToDevice(withExif, suggestedName("photo", record.createdAt, "image/jpeg"));
+    } catch {
+      throw e;
+    }
+    throw new SavedAsDownload("photo");
+  }
 
   if (awaiting) scheduleLateFix();
   else if (needsBackfill) scheduleBackfill();

@@ -35,7 +35,7 @@ import { navigate, appBack } from "../nav";
 import { shareBlob, downloadBlob, suggestedName } from "../lib/share";
 import { captionFor } from "../lib/shareText";
 import { isNativeApp } from "../lib/native";
-import { fmtCoordsLine, fmtDateLine, fmtWard, fmtZone } from "../lib/geo/format";
+import { fmtCoordsLine, fmtDateLine, fmtWard, fmtZone, fmtZoneValue } from "../lib/geo/format";
 import { canvasToBlob, makeThumbnail } from "../lib/img";
 import { writeExif } from "../lib/exif";
 import { scheduleDownloads } from "../lib/downloadQueue";
@@ -610,7 +610,8 @@ export default function MediaDetailView({ id }: { id: string }) {
       if (jd.wardPending || jd.scope === "avadi") add("Ward", "Not yet available");
       else if (jd.ward)
         add("Ward", `${fmtWard(jd.ward)}${jd.wardName ? ` (${jd.wardName})` : ""}`);
-      if (jd.zone) add("Zone", fmtZone(jd.zone));
+      // the label already says Zone: "Zone: Central", not "Zone: Zone Central"
+      if (jd.zone) add("Zone", fmtZoneValue(jd.zone));
       add("Block", jd.block);
       add("District", jd.district);
       add("Police (L&O)", jd.loStation ? `${jd.loStation}${jd.loMeta ? ` (${jd.loMeta})` : ""}` : undefined);

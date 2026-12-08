@@ -38,6 +38,58 @@ export function db(): Promise<IDBPDatabase<CamDB>> {
   return dbPromise;
 }
 
+/**
+ * Whether this browser lets the app keep anything at all.
+ *
+ * Everything the app saves lives in IndexedDB, and some browsers give a
+ * page none, or one that refuses files: Firefox's private tabs, and
+ * Firefox on iOS (reported: a recording outside the airport that never
+ * saved). Nothing said so — the shutter worked and the capture was gone.
+ * This writes and reads back a small FILE, not a plain value, since
+ * that is what some private modes refuse while accepting the rest.
+ *
+ * Only a refusal counts as broken. A store that is merely slow to open
+ * on a busy phone is not reported, so nobody is told a working browser
+ * is broken.
+ */
+let storageProbe: Promise<boolean> | null = null;
+export function storageWorks(): Promise<boolean> {
+  storageProbe ??= (async () => {
+    if (typeof indexedDB === "undefined" || !indexedDB) return false;
+    const probe = (async () => {
+      const d = await db();
+      const key = "__storage-probe";
+      await d.put("blobs", new Blob([new Uint8Array([7, 7, 7])]), key);
+      const back = await d.get("blobs", key);
+      await d.delete("blobs", key);
+      return back instanceof Blob && (await back.arrayBuffer()).byteLength === 3;
+    })();
+    try {
+      return await Promise.race([
+        probe,
+        new Promise<boolean>((r) => setTimeout(() => r(true), 10_000)),
+      ]);
+    } catch {
+      return false;
+    }
+  })();
+  return storageProbe;
+}
+
+/**
+ * The app could not keep a capture, so it went to the phone as a
+ * download instead. Thrown so the caller says where it went, rather than
+ * "couldn't save".
+ */
+export class SavedAsDownload extends Error {
+  readonly kind: "photo" | "video";
+  constructor(kind: "photo" | "video") {
+    super(`${kind} saved as a download; the app's storage refused it`);
+    this.name = "SavedAsDownload";
+    this.kind = kind;
+  }
+}
+
 // ---- media ---------------------------------------------------------
 
 export async function putMedia(rec: MediaRecord): Promise<void> {

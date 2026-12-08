@@ -9,6 +9,7 @@
  * realtime export is a possible upgrade; this path works everywhere
  * MediaRecorder does.
  */
+import { attachHidden, canvasRecordMode } from "./canvasRecordProbe";
 import type { VideoRecord, WatermarkData } from "../../types";
 import { renderWatermark, type WatermarkAssets } from "../watermark/render";
 import { renderMiniMap } from "../watermark/minimap";
@@ -79,10 +80,20 @@ export async function exportVideo(opts: VideoExportOptions): Promise<{
   const outW = Math.max(2, Math.floor(out.width / 2) * 2);
   const outH = Math.max(2, Math.floor(out.height / 2) * 2);
 
+  // what this browser's own test said about recording a canvas
+  // (canvasRecordProbe.ts): where it records canvases black, an export
+  // would be a black video — say so rather than make one
+  const canvasMode = canvasRecordMode();
+  if (canvasMode === "raw") {
+    URL.revokeObjectURL(srcUrl);
+    throw new Error("This browser saves edited videos blank — share the original instead");
+  }
   const canvas = document.createElement("canvas");
   canvas.width = outW;
   canvas.height = outH;
-  const ctx = canvas.getContext("2d")!;
+  // opaque, and in the page where this browser only records it there
+  const ctx = canvas.getContext("2d", { alpha: false })!;
+  const detachCanvas = canvasMode === "dom" ? attachHidden(canvas) : null;
 
   // ---- watermark overlay, re-rendered as the clock ticks -------------
   // Recordings made by the live camera already have the card burned into
@@ -345,6 +356,7 @@ export async function exportVideo(opts: VideoExportOptions): Promise<{
   video.pause();
   recorder.stop();
   const rawOut = await done;
+  detachCanvas?.();
 
   URL.revokeObjectURL(srcUrl);
   if (audioCtx) void audioCtx.close();

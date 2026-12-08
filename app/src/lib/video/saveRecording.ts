@@ -3,7 +3,7 @@
  * on the device. One path for both, so a recording rebuilt after a crash
  * is saved exactly like one that ended normally.
  */
-import { newId, putBlob, putMedia } from "../db";
+import { newId, putBlob, putMedia, SavedAsDownload } from "../db";
 import { makeThumbnail } from "../img";
 import { scheduleBackfill } from "../backfill";
 import { saveBlobToDevice, suggestedName } from "../share";
@@ -86,7 +86,18 @@ export async function saveRecording(
     recovered: input.recovered || undefined,
   };
 
-  await putBlob(record.id, "source", blob);
+  try {
+    await putBlob(record.id, "source", blob);
+  } catch (e) {
+    // The browser keeps nothing (a private tab): the finished video is
+    // here in memory, so it goes to the phone as a file, not nowhere.
+    try {
+      await saveBlobToDevice(blob, suggestedName("video", record.createdAt, blob.type));
+    } catch {
+      throw e;
+    }
+    throw new SavedAsDownload("video");
+  }
   let thumb: Blob | null = null;
   try {
     const v = input.thumbFrom;

@@ -183,6 +183,72 @@ const GCC_ZONE_NUMBERS: Record<string, number> = {
   shozhanganallur: 15,
 };
 
+/**
+ * A zone's number and name, from however its pack spells it.
+ *
+ * The packs carry zones every which way, and two of them repeated the
+ * word: the statewide Tamil Nadu data writes "2 Zone 02" (Erode) and
+ * "3 Central Zone-Iii" (Madurai), which came out "Zone 2 (Zone 02)" and
+ * "Zone 3 (Central Zone-Iii)". There the leading number is another
+ * scheme — wards in blocks of fifteen (Thoothukudi's wards 1-15 are "1",
+ * 16-30 "2"), while the name is the zone: "1 West Zone", "2 West Zone"
+ * and "3 West Zone" are all West. So a name that says "zone" itself is
+ * believed over the leading number, and only a number in the name
+ * ("Zone 02", "-Iii") is the zone's.
+ */
+const ROMAN: Record<string, number> = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 };
+function zoneParts(zone: string): { num?: number; name?: string } {
+  let raw = zone.replace(/\s+/g, " ").trim();
+  // "3 East Zone", "4 Zone 03", "3 Central Zone-Iii": the name carries
+  // the zone; the leading number is the other scheme
+  const named = raw.match(/^\d+\s+(.*\bzone\b.*)$/i);
+  if (named) {
+    const rest = named[1];
+    const only = rest.match(/^zone\s*0*(\d+)$/i);
+    if (only) return { num: Number(only[1]) };
+    const m = rest.match(/^(.+?)\s+zone(?:\s*-?\s*([ivx]+|\d+))?$/i);
+    if (m) {
+      const n = m[2] ? (ROMAN[m[2].toLowerCase()] ?? Number(m[2])) : undefined;
+      return { num: n && Number.isFinite(n) ? n : undefined, name: m[1].trim() };
+    }
+  }
+  // "North Zone" → "North" (the prefix we add would double the word)
+  raw = raw.replace(/\s+zone$/i, "").trim();
+  // "Zone 5 Royapuram" / "Zone 2" → strip the leading word, keep the rest
+  raw = raw.replace(/^zone\s*/i, "").trim();
+
+  // "5 Royapuram" or bare "2" (no name to bracket)
+  const leading = raw.match(/^(\d+)(?:\s+(.+))?$/);
+  if (leading) {
+    const rest = leading[2]?.trim();
+    if (!rest) return { num: Number(leading[1]) };
+    const n = Number(leading[1]);
+    // "0 Nagercoil": zero numbers nothing
+    return n ? { num: n, name: rest } : { name: rest };
+  }
+
+  // "Gandhinagar (2)" — name with the number already parenthesised
+  const trailing = raw.match(/^(.+?)\s*\((\d+)\)$/);
+  if (trailing) return { num: Number(trailing[2]), name: trailing[1].trim() };
+
+  // bare name — only Chennai's zones are numbered without embedding the
+  // number in the data itself
+  return { num: GCC_ZONE_NUMBERS[raw.toLowerCase()], name: raw || undefined };
+}
+
+/** The zone without the word "Zone": "9 (Teynampet)", "Central", "2".
+ *  For a line that already prints its own "Zone" label. */
+export function fmtZoneValue(zone?: string, langIn?: unknown): string {
+  if (!zone) return "";
+  const lang = cardLang(langIn);
+  if (/^borough/i.test(zone)) return zone;
+  const nm = (v: string): string => (lang === "ta" ? tamilPlace(v) : null) ?? v;
+  const { num, name } = zoneParts(zone);
+  if (num && name) return `${num} (${nm(name)})`;
+  if (num) return String(num);
+  return name ? nm(name) : "";
+}
+
 /** Number-first, name in brackets — same convention as fmtWard, so the
  *  zone and ward read consistently everywhere, regardless of how each
  *  city pack happens to encode the raw value:
@@ -192,35 +258,11 @@ const GCC_ZONE_NUMBERS: Record<string, number> = {
  *  "Zone 2" → "Zone 2"; boroughs pass through unchanged. */
 export function fmtZone(zone?: string, langIn?: unknown): string {
   if (!zone) return "";
-  const lang = cardLang(langIn);
+  // Kolkata-style boroughs are their own term — no "Zone" prefix
+  if (/^borough/i.test(zone)) return zone;
   // the word itself, and the place inside the brackets, both follow the
   // card's language — a Tamil footer reading "மண்டலம் : Zone 5 (Royapuram)"
   // was the last Latin island on an otherwise Tamil card
-  const ZONE_W = LANGS[lang].zoneWord;
-  const nm = (v: string): string =>
-    (lang === "ta" ? tamilPlace(v) : null) ?? v;
-  // Kolkata-style boroughs are their own term — no "Zone" prefix
-  if (/^borough/i.test(zone)) return zone;
-  // "North Zone" → "North" (the prefix we add would double the word)
-  let raw = zone.replace(/\s+zone$/i, "").trim();
-  // "Zone 5 Royapuram" / "Zone 2" → strip the leading word, keep the rest
-  raw = raw.replace(/^zone\s*/i, "").trim();
-
-  // "5 Royapuram" or bare "2" (no name to bracket)
-  const leading = raw.match(/^(\d+)(?:\s+(.+))?$/);
-  if (leading) {
-    const name = leading[2]?.trim();
-    return name
-      ? `${ZONE_W} ${Number(leading[1])} (${nm(name)})`
-      : `${ZONE_W} ${Number(leading[1])}`;
-  }
-
-  // "Gandhinagar (2)" — name with the number already parenthesised
-  const trailing = raw.match(/^(.+?)\s*\((\d+)\)$/);
-  if (trailing) return `${ZONE_W} ${Number(trailing[2])} (${nm(trailing[1].trim())})`;
-
-  // bare name — only Chennai's zones are numbered without embedding the
-  // number in the data itself
-  const num = GCC_ZONE_NUMBERS[raw.toLowerCase()];
-  return num ? `${ZONE_W} ${num} (${nm(raw)})` : `${ZONE_W} ${nm(raw)}`;
+  const value = fmtZoneValue(zone, langIn);
+  return value ? `${LANGS[cardLang(langIn)].zoneWord} ${value}` : "";
 }

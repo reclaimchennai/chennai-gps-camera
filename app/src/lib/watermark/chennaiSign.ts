@@ -24,7 +24,7 @@ import {
   fmtCoordsLine,
   fmtDateLine,
   fmtWard,
-  fmtZone,
+  fmtZoneValue,
 } from "../geo/format";
 import { latLngToDigipin } from "../geo/digipin";
 import { localStation, localPlace } from "../geo/local-names";
@@ -586,11 +586,12 @@ export function renderChennaiSign(
     // the real boards print "\u0bae\u0ba3\u0bcd\u0b9f\u0bb2\u0bae\u0bcd : 12" — label then number. fmtZone()
     // returns "Zone 5 (Royapuram)", which behind a "Zone :" label read
     // "Zone : Zone 5 (Royapuram)"; that duplication was on the English
-    // card too. Take the number, and only fall back to the full string
-    // when a pack has no zone number to take.
-    const z = fmtZone(j.zone, lang);
-    const num = /(\d+)/.exec(z);
-    footBits.push(`${t.zone} : ${num ? num[1] : z}`);
+    // card too. Take the number; a pack whose zones have no number gives
+    // the name alone — the fallback used to be the full string, and a
+    // Delhi board read "Zone : Zone Central".
+    const z = fmtZoneValue(j.zone, lang);
+    const num = /^(\d+)/.exec(z);
+    if (z) footBits.push(`${t.zone} : ${num ? num[1] : z}`);
   }
   const pin = pincodeOf(data);
   if (pin) footBits.push(`${t.pincode} : ${pin}`);

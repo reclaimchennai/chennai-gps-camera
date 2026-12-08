@@ -617,6 +617,50 @@ html.native-cam .cam-screen {
   padding: 10px 0 calc(14px + var(--safe-bottom));
 }
 
+/* A browser with rotation unlocked turns the page itself to landscape.
+   The portrait column then left the viewfinder a strip above a stack of
+   controls taller than the screen (reported on an iPhone). On a phone
+   held that way the controls become a column at the right edge, the way
+   the phone's own camera lays them out. The app itself stays portrait
+   with rotation locked; this is only the browser's turned page. */
+@media (orientation: landscape) and (max-height: 560px) and (pointer: coarse) {
+  .cam-screen {
+    flex-direction: row;
+  }
+  .cam-viewport {
+    place-items: center;
+  }
+  .cam-controls {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: center;
+    justify-items: center;
+    column-gap: 14px;
+    row-gap: 12px;
+    padding: 8px calc(12px + env(safe-area-inset-right, 0px)) 8px 10px;
+  }
+  .cam-controls .cam-zoomrow {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+  }
+  .cam-controls .cam-mode {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: column;
+  }
+  .cam-controls .cam-actions {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    width: auto;
+    padding: 0;
+    gap: 16px;
+  }
+}
+
 .cam-mode {
   display: flex;
   gap: 6px;

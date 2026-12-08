@@ -780,8 +780,12 @@ export default function VideoEditorView({ id }: { id: string }) {
         }
       }
       navigate(`/media/${copy.id}`);
-    } catch {
-      showNote("Export failed — try a shorter clip");
+    } catch (e) {
+      showNote(
+        e instanceof Error && /blank/.test(e.message)
+          ? e.message
+          : "Export failed — try a shorter clip"
+      );
     } finally {
       setExporting(null);
     }

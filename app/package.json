@@ -30,7 +30,8 @@
     "check:map": "node scripts/check-map.mjs",
     "check:fresh-place": "node scripts/check-fresh-place.mjs",
     "check:date-only": "node scripts/check-date-only.mjs",
-    "check:delhi": "node scripts/check-delhi.mjs"
+    "check:delhi": "node scripts/check-delhi.mjs",
+    "check:ios": "node scripts/check-ios.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.4.2",
