@@ -223,6 +223,7 @@ const PACK_LANGS: Record<string, CardLang[]> = {
   delhi: ["hi"],
   chandigarh: ["hi"],
   gurugram: ["hi"],
+  uttarpradesh: ["hi"],
 };
 
 /**

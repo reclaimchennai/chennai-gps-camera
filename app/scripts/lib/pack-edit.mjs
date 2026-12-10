@@ -98,10 +98,20 @@ export function setCredit(attribution, mine, text) {
   return parts.join("; ");
 }
 
-/** Write the pack with a fresh version, and its index entry to match. */
+/**
+ * Write the pack with a fresh version, and its index entry to match.
+ *
+ * The pack's bbox is what the app picks a pack by (the smallest one
+ * containing the fix), so it is taken from the pack's own features only.
+ * Features lent by a neighbouring pack (`properties.borrowed`, e.g. the
+ * Ghaziabad and Noida wards inside Delhi's box) are left out of it: they
+ * are there for points already inside the box, and must not stretch it
+ * over more of the neighbour.
+ */
 export function writePack(pack) {
   const all = Object.values(pack.layers)
     .flatMap((l) => l?.features ?? [])
+    .filter((f) => !f.properties?.borrowed)
     .map((f) => f.bbox)
     .filter(Boolean);
   pack.bbox = [
@@ -129,4 +139,28 @@ export function writePack(pack) {
     .slice(0, 12);
   writeFileSync(join(PACKS, "index.json"), JSON.stringify(index, null, 1));
   return out.length;
+}
+
+/**
+ * Fixed-cell grid index (about 5.5 km cells) mapping each cell to the
+ * features whose bbox touches it, so a statewide lookup tests a handful
+ * of polygons. The same shape build-tn-statewide.mjs writes; the app
+ * reads it as pack.grids.<layer> (src/lib/geo/lookup.ts).
+ */
+export function gridIndex(features, packBbox, cellDeg = 0.05) {
+  const [minX, minY, maxX, maxY] = packBbox;
+  const cols = Math.max(1, Math.ceil((maxX - minX) / cellDeg));
+  const rows = Math.max(1, Math.ceil((maxY - minY) / cellDeg));
+  const cells = {};
+  features.forEach((f, i) => {
+    const [bx0, by0, bx1, by1] = f.bbox;
+    const c0 = Math.max(0, Math.floor((bx0 - minX) / cellDeg));
+    const c1 = Math.min(cols - 1, Math.floor((bx1 - minX) / cellDeg));
+    const r0 = Math.max(0, Math.floor((by0 - minY) / cellDeg));
+    const r1 = Math.min(rows - 1, Math.floor((by1 - minY) / cellDeg));
+    for (let c = c0; c <= c1; c++) {
+      for (let r = r0; r <= r1; r++) (cells[`${c}_${r}`] ??= []).push(i);
+    }
+  });
+  return { cell: cellDeg, minX, minY, cols, rows, cells };
 }

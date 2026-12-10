@@ -31,6 +31,7 @@
     "check:fresh-place": "node scripts/check-fresh-place.mjs",
     "check:date-only": "node scripts/check-date-only.mjs",
     "check:delhi": "node scripts/check-delhi.mjs",
+    "check:up": "node scripts/check-up.mjs",
     "check:ios": "node scripts/check-ios.mjs"
   },
   "dependencies": {

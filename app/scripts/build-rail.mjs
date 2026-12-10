@@ -157,7 +157,7 @@ out geom;`;
     if (far > 0) measured[kind].push(far);
     list.push({
       env,
-      name: t.name.trim(),
+      name: t.name.replace(/\s+/g, " ").trim(),
       names,
       code: t.ref?.trim() || undefined,
       operator: t.operator?.trim() || undefined,

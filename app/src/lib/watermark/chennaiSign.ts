@@ -30,6 +30,7 @@ import { latLngToDigipin } from "../geo/digipin";
 import { localStation, localPlace } from "../geo/local-names";
 import { sameStation, preferredStationName } from "../geo/station-id";
 import { tamilBodyName } from "../geo/tn-body-names";
+import { hindiBodyName, isUpBody } from "../geo/up-body-names";
 import {
   isChennaiJurisdiction,
   langOf,
@@ -276,6 +277,27 @@ export function signStyle(data: WatermarkData): SignStyle | null {
       centreLogo: tn.slot,
       logoOnBlue: false,
       plate: BLUE,
+    };
+  }
+
+  // Uttar Pradesh: Delhi's board, as asked for — the green plate, the
+  // body's Hindi name on the left and its English name on the right. No
+  // crest: none of these bodies' arms are held, and nothing borrows a
+  // neighbour's. A body whose Hindi name we cannot vouch for (see
+  // up-body-names.ts) carries the English name alone.
+  if (isUpBody(name)) {
+    const hi = hindiBodyName(name);
+    return {
+      tamil: null,
+      english: name,
+      topStrip: true,
+      bottomStrip: true,
+      leftLogo: null,
+      centreLogo: null,
+      logoOnBlue: false,
+      plate: DELHI_GREEN,
+      left: hi ? splitTwo(hi).map((text) => ({ text, font: DEVA })) : undefined,
+      right: hi ? splitTwo(name).map((text) => ({ text, font: LATIN })) : undefined,
     };
   }
 

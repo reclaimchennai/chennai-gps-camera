@@ -250,9 +250,15 @@ for (const entry of index.packs) {
       continue;
     }
   } else {
+    // unchanged: leave the pack and its version alone, so no phone
+    // downloads it again for nothing (Tamil Nadu's is 20 MB)
+    if (JSON.stringify(pack.layers.places) === JSON.stringify(table) && /place names/.test(pack.attribution)) {
+      console.log(`pack ${entry.id}: places unchanged`);
+      continue;
+    }
     pack.layers.places = table;
   }
-  if (!/places/.test(pack.attribution)) {
+  if (!/place names/.test(pack.attribution)) {
     pack.attribution += "; place names © OpenStreetMap contributors (ODbL)";
   }
 

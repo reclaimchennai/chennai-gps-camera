@@ -1,0 +1,639 @@
+sbm_code,lgd_code,name,type,from,sbm_name
+800629,248870,Behat,nagar-panchayat,lgd,Behat
+800630,248873,Saharanpur,corporation,lgd,Canacona
+800631,248874,Sultanpur Chilkana,nagar-panchayat,lgd,Chilkana Sultanpur
+800632,248875,Sarsawan,municipality,lgd,Sarsawa
+800633,248876,Nakur,municipality,lgd,Nakur
+800634,248877,Ambehta,nagar-panchayat,lgd,Ambehta (Np)
+800635,248878,Gangoh,municipality,lgd,Gangoh
+800636,248879,Titron,nagar-panchayat,lgd,Titron (Np)
+800637,248882,Deoband,municipality,lgd,Deoband
+800638,248880,Nanauta,nagar-panchayat,lgd,Nanauta (Np)
+800639,248881,Rampur Maniharan,nagar-panchayat,lgd,Rampur Maniharan (Np)
+800640,248883,Unn,nagar-panchayat,lgd,Un
+800641,248884,Jhinjhana,nagar-panchayat,lgd,Jhinjhana
+800642,248885,Kairana,municipality,lgd,Kairana
+800643,248886,Kandhla,municipality,lgd,Kandhla
+800644,248887,Ailum,nagar-panchayat,lgd,Ailum
+800645,248888,Shamli,municipality,lgd,Nagar Palika Parishad Shamli
+800646,248889,Banat,nagar-panchayat,lgd,Banat
+800647,248890,Garhi Pukhta,nagar-panchayat,lgd,Garhi Pukhta
+800648,248891,Thana Bhawan,nagar-panchayat,lgd,Thana Bhawan
+800649,248892,Jalalabad(Bijnor),nagar-panchayat,lgd,Jalalabad
+800650,248893,Purquazi,nagar-panchayat,lgd,Purquazi (Np)
+800651,248894,Charthaval,nagar-panchayat,lgd,Charthawal
+800652,248895,Muzaffarnagar,municipality,lgd,Muzaffarnagar
+800653,248896,Sisauli,nagar-panchayat,lgd,Sisauli
+800654,248897,Budhana,nagar-panchayat,lgd,Budhana
+800655,248898,Shahpur,nagar-panchayat,lgd,Shahpur
+800656,248899,Khatauli,municipality,lgd,Khatauli
+800657,248901,Jansath,nagar-panchayat,lgd,Jansath
+800658,248902,Bhokarhedi,nagar-panchayat,lgd,Bhokarheri
+800659,248903,Meerapur,nagar-panchayat,lgd,Nagar Panchayat Meerapur
+800660,248904,Sahanpur,nagar-panchayat,lgd,Sahanpur
+800661,248905,Najibabad,municipality,lgd,Najibabad (Npp)
+800662,248907,Jalalabad(Shamli),nagar-panchayat,lgd,Jalalabad
+800663,248908,Kiratpur,municipality,lgd,Kiratpur
+800664,248909,Mandawar,nagar-panchayat,lgd,Mandawar (Np)
+800665,248910,Bijnor,municipality,lgd,Bijnor
+800666,248913,Jhalu,nagar-panchayat,lgd,Jhalu
+800667,248914,Haldaur,municipality,lgd,Haldaur
+800668,248915,Nagina,municipality,lgd,Nagina
+800669,248916,Warhapur,nagar-panchayat,lgd,Warhapur (Np)
+800670,248917,Afzalgarh,municipality,lgd,Afzalgarh (Npp)
+800671,248918,Sherkot,municipality,lgd,Sherkot
+800672,248919,Dhampur,municipality,lgd,Dhampur
+800673,248920,Nehtaur,municipality,lgd,Nehtaur
+800674,248921,Seohara,municipality,lgd,Seohara
+800676,248923,Noorpur,municipality,lgd,Noorpur
+800677,248924,Chandpur,municipality,lgd,Chandpur
+800679,248926,Kanth(Moradabad),nagar-panchayat,lgd,kanth
+800680,248927,Umri Kalan,nagar-panchayat,lgd,UMRI KALAN
+800681,248928,Bhojpur Dharampur,nagar-panchayat,lgd,BHOJPUR DHARAMPUR
+800682,248929,Moradabad,corporation,lgd,Moradabad Municipal Corporation
+800683,248930,Kundarki,nagar-panchayat,lgd,KUNDARKI
+800684,248931,Bilari,municipality,lgd,bilari
+800685,248933,Sirsi,nagar-panchayat,lgd,Sirsi
+800686,248934,Sambhal,municipality,lgd,Sambhal Npp
+800687,248935,Bahjoi,municipality,lgd,Bahjoi
+800688,248936,Narauli,nagar-panchayat,lgd,Narauli
+800689,248937,Chandausi,municipality,lgd,Chandausi Npp
+800690,248938,Maswasi,nagar-panchayat,lgd,Maswasi Np
+800691,248939,Suar,municipality,lgd,Suar
+800692,248940,Tanda,municipality,lgd,Npp Tanda
+800695,248943,Rampur,municipality,lgd,Rampur Npp
+800698,248946,Dhanaura,municipality,lgd,Dhanaura
+800699,248947,Bachhraon,municipality,lgd,Bachraoun
+800700,297027,Gajraula,municipality,cityfinance,Gajraula
+800701,248949,Naugawan Sadat,nagar-panchayat,lgd,Np Naugawan Sadat
+800702,248950,Amroha,municipality,lgd,Npp Amroha
+800703,248951,Joya,nagar-panchayat,lgd,Joya Npp
+800705,248953,Ujhari,nagar-panchayat,lgd,Ujhari Npp
+800706,248954,Karnawal,nagar-panchayat,lgd,Np Karnawal
+800707,248955,Sardhana,municipality,lgd,Nagar Palika Parishad Sardhana
+800708,248956,Daurala,nagar-panchayat,lgd,Nagar Panchayat Daurala
+800709,248957,Lawar,nagar-panchayat,lgd,Np Lawar
+800710,248958,Phalauda,nagar-panchayat,lgd,Phalawda
+800711,248959,Bahsuma,nagar-panchayat,lgd,Behsuma
+800712,248960,Hastinapur,nagar-panchayat,lgd,Nagar Panchayat Hastinapur
+800713,248961,Mawana,municipality,lgd,Mawana
+800714,248962,Parikshitgarh,nagar-panchayat,lgd,Nagar Panchayat Parikshitgarh
+800715,248963,Kithaur,nagar-panchayat,lgd,Nagar Panchayat Kithore
+800716,248964,Meerut,corporation,lgd,Meerut City
+800717,277271,Meerut,cantonment,cityfinance,Meerut Cantt.
+800718,248967,Sewalkhas,nagar-panchayat,lgd,Nagar Panchayat Siwalkhas
+800719,248968,Kharkhoda,nagar-panchayat,lgd,Nagar Panchayat Kharkhauda
+800720,248969,Chhaprauli,nagar-panchayat,lgd,Chhaprauli (Np)
+800721,248970,Tikri,nagar-panchayat,lgd,Tikri (Np)
+800722,248971,Doghat,nagar-panchayat,lgd,Doghat (Np)
+800723,248972,Baraut,municipality,lgd,Baraut (Npp)
+800724,248973,Baghpat,municipality,lgd,Baghpat (Npp)
+800725,248974,Agarwal Mandi,nagar-panchayat,lgd,Agarwal Mandi (Tatiri) (Np)
+800727,,Khekada,nagar-panchayat,sbm,Khekada (Np)
+800729,248978,Niwari,nagar-panchayat,lgd,Nagar Panchayat Niwari
+800730,248981,Modinagar,municipality,lgd,MODINAGAR (NPP)
+800731,248982,Faridnagar,nagar-panchayat,lgd,Faridnagar (NP)
+800733,248985,Loni,municipality,lgd,Loni
+800734,248988,Ghaziabad,corporation,lgd,Ghaziabad
+800735,248989,Dasna,nagar-panchayat,lgd,Dasna
+800736,248990,Pilkhuwa,municipality,lgd,Pilakhuwa(Npp)
+800737,248991,Hapur,municipality,lgd,Npp Hapur
+800738,248992,Babugarh,nagar-panchayat,lgd,Babugarh
+800739,248993,Garhmukteshwar,municipality,lgd,Nagar Palika Parishad Garhmukteshwar
+800740,248996,Dadri,municipality,lgd,Npp Dadri
+800741,248997,Bilaspur,nagar-panchayat,lgd,Bilaspur
+800742,248998,Dankaur,nagar-panchayat,lgd,Dankaur
+800743,249000,Rabupura,nagar-panchayat,lgd,Rabupura
+800744,249002,Jewar,nagar-panchayat,lgd,Jewar
+800745,249002,Jewar,nagar-panchayat,lgd,Jewar
+800746,249003,Sikandrabad,municipality,lgd,Sikandrabad (Npp)
+800747,248999,Kakod,nagar-panchayat,lgd,Kakod
+800748,249004,Aurangabad,nagar-panchayat,lgd,Aurangabad Np
+800750,249006,Gulaothi,municipality,lgd,Gulaothi
+800751,249007,Bhawan Bahadur Nagar,nagar-panchayat,lgd,BHAWAN BAHADUR NAGAR (NP)
+800752,249008,Siana,municipality,lgd,Siana
+800753,249009,Bugrasi,nagar-panchayat,lgd,BUGRASI (NP)
+800754,249010,Khanpur,nagar-panchayat,lgd,Khanpur
+800755,249011,Anupshahr,municipality,lgd,Anupshahr
+800756,249012,Jahangirabad,municipality,lgd,Jahangirabad (Npp)
+800757,249013,Debai,municipality,lgd,Dibai
+800758,249014,Naraura,nagar-panchayat,lgd,Naraura
+800759,249015,Shikarpur,municipality,lgd,Npp Shikarpur
+800760,249016,Pahasu,nagar-panchayat,lgd,Pahasu (Np)
+800761,249017,Chhatari,nagar-panchayat,lgd,Chhatari
+800763,249019,Jatari,nagar-panchayat,lgd,Jatari
+800764,249020,Khair,municipality,lgd,Khair Npp
+800765,249022,Atrauli,municipality,lgd,Atrauli (Npp)
+800766,249023,Chharra Rafatpur,nagar-panchayat,lgd,Np Chharra Rafatpur
+800767,249024,Harduaganj,nagar-panchayat,lgd,Harduaganj
+800768,249025,Aligarh,corporation,lgd,Aligarh (M.Corp)
+800769,249026,Jalali,nagar-panchayat,lgd,Jalali
+800770,249027,Kauriaganj,nagar-panchayat,lgd,Kauriaganj (Np)
+800771,249028,Pilkhana,nagar-panchayat,lgd,Pilkhana (Np)
+800772,249029,Vijaigarh,nagar-panchayat,lgd,Vijaigarh (Np)
+800773,249030,Iglas,nagar-panchayat,lgd,Iglas Np
+800774,249031,Beswan,nagar-panchayat,lgd,Beswan (Np)
+800775,249032,Sasni,nagar-panchayat,lgd,Sasni (Np)
+800776,249033,Sikandra Rao,municipality,lgd,Sikandrarao (Npp)
+800777,249034,Purdilnagar,nagar-panchayat,lgd,Purdil Nagar (Np)
+800778,249035,Hasayan,nagar-panchayat,lgd,Hasayan (Np)
+800779,249036,Mendu,nagar-panchayat,lgd,Mendu (Np)
+800780,249037,Hathras,municipality,lgd,Hathras (Npp)
+800781,249038,Mursan,nagar-panchayat,lgd,Mursan (Np)
+800782,249039,Sadabad,nagar-panchayat,lgd,Sadabad (Np)
+800783,249040,Sahpau,nagar-panchayat,lgd,Sahpau (Np)
+800784,249041,Kosi Kalan,municipality,lgd,KOSI KALAN (NPP)
+800785,249042,Nandgaon,nagar-panchayat,lgd,Nandgaon
+800786,249043,Barsana,nagar-panchayat,lgd,Barsana
+800787,249044,Chhata,nagar-panchayat,lgd,Chhata (Np)
+800788,249045,Chaumuha,nagar-panchayat,lgd,CHAUMUHAN (NP)
+800789,249046,Bajna,nagar-panchayat,lgd,Bajna Np
+800790,249047,Raya,nagar-panchayat,lgd,Raya
+800791,249055,Gokul,nagar-panchayat,lgd,Gokul (Np)
+800792,249056,Mahaban,nagar-panchayat,lgd,Mahaban (Np)
+800793,249057,Baldeo,nagar-panchayat,lgd,Baldeo (Np)
+800794,249058,Farah,nagar-panchayat,lgd,FARAH (NP)
+800796,249049,Radhakund,nagar-panchayat,lgd,Radhakund
+800797,249050,Govardhan,nagar-panchayat,lgd,Govardhan (Np)
+800798,249051,Saunkh,nagar-panchayat,lgd,SAUNKH (NP)
+800799,249052,Mathura-Vrindavan,corporation,lgd,Mathura Vrindavan (M.corp)
+800801,249059,Etmadpur,municipality,lgd,ETMADPUR (NPP)
+800802,249060,Dayalbagh,nagar-panchayat,lgd,DAYALBAGH (NP)
+800803,249061,Swamibagh,nagar-panchayat,lgd,SWAMIBAGH (NP)
+800804,249062,Agra,corporation,lgd,AGRA NAGAR NIGAM
+800805,277255,Agra,cantonment,cityfinance,Sultanpura
+800806,249066,Achhnera,municipality,lgd,ACHHNERA (NPP)
+800808,249068,Fatehpur Sikri,municipality,lgd,FATEHPUR SIKRI (NPP)
+800809,249069,Jagner,nagar-panchayat,lgd,JAGNER (NP)
+800810,249070,Khairragarh,nagar-panchayat,lgd,Kheragarh
+800811,249071,Shamsabad,municipality,lgd,SHAMSABAD (NPP)
+800812,249072,Fatehabad,nagar-panchayat,lgd,FATEHABAD (NP)
+800813,249073,Pinahat,nagar-panchayat,lgd,PINAHAT (NP)
+800814,249074,Bah,municipality,lgd,Bah Npp
+800816,249079,Firozabad,corporation,lgd,Firozabad Municipal Corporation
+800817,249080,Fariha,nagar-panchayat,lgd,Fariha (Np)
+800818,249081,Jasrana,nagar-panchayat,lgd,Jasrana (Np)
+800819,249082,Shikohabad,municipality,lgd,SHIKOHABAD (NPP)
+800821,249103,Kuraoli,nagar-panchayat,lgd,Np Kuraoali
+800822,249104,Jyoti Khuria,nagar-panchayat,lgd,Jyotikhuriya
+800823,249105,Ghiraur,nagar-panchayat,lgd,Ghiraur (Np)
+800824,249106,Mainpuri,municipality,lgd,MAINPURI (NPP)
+800825,249107,Karhal,nagar-panchayat,lgd,Karhal (Np)
+800826,249108,Bhogaon,nagar-panchayat,lgd,Bhogaon (Np)
+800827,249109,Bewar,nagar-panchayat,lgd,Bewar (Np)
+800828,249110,Kusmara,nagar-panchayat,lgd,Kusmara (Np)
+800829,249111,Kishni,nagar-panchayat,lgd,Kishni (Np)
+800832,249114,Gunnaur,nagar-panchayat,lgd,Nagar Panchayat Gunnaur
+800834,249116,Faizganj,nagar-panchayat,lgd,Faizganj
+800838,249120,Wazirganj,nagar-panchayat,lgd,Wazirganj
+800840,249122,Bilsi,municipality,lgd,Bilsi
+800841,249123,Sahaswan,municipality,lgd,Sahaswan
+800842,249124,Kachhla,nagar-panchayat,lgd,Kachhla
+800843,249125,Ujhani,municipality,lgd,Ujhani
+800844,249126,Budaun,municipality,lgd,Budaun
+800846,249128,Gulariya,nagar-panchayat,lgd,Gulariya
+800847,249129,Sakhanu,nagar-panchayat,lgd,Sakhanu
+800848,249130,Kakrala,municipality,lgd,Kakarala
+800853,249135,Bahedi,municipality,lgd,Baheri
+800854,249136,Faridpur(Bareilly),nagar-panchayat,lgd,FARIDPUR (NP)
+800855,249137,Richha,nagar-panchayat,lgd,Riccha
+800856,249138,Deoranian,nagar-panchayat,lgd,Deoranian
+800857,249139,Shergarh,nagar-panchayat,lgd,Shergarh
+800858,249140,Shishgarh,nagar-panchayat,lgd,Shishgarh
+800859,249141,Mirganj,nagar-panchayat,lgd,Mirganj
+800860,249142,Fatehganj Pashchimi,nagar-panchayat,lgd,Fatehganj Paschimi
+800861,249143,Shahi,nagar-panchayat,lgd,Shahi
+800862,249144,Bisharatganj,nagar-panchayat,lgd,Bisharatganj (Np)
+800863,249145,Aonla,municipality,lgd,Aonla (Npp)
+800864,249146,Sirauli,nagar-panchayat,lgd,Sirauli
+800865,249147,Dhaura Tanda,nagar-panchayat,lgd,Dhaura Tanda
+800866,249149,Bareilly,corporation,lgd,Bareilly (M.Crop)
+800867,,Bareilly,cantonment,sbm,Cantonment Board Bareilly
+800868,249151,Thiriya Nizamat Khan,nagar-panchayat,lgd,Thiriya Nizawat Khan
+800869,249152,Rithora,nagar-panchayat,lgd,Rithora
+800870,249153,Sainthal,nagar-panchayat,lgd,Sainthal
+800871,249154,Nawabganj(Bareilly),municipality,lgd,NAWABGANJ_B (NPP)
+800872,249155,Fatehganj Purvi,nagar-panchayat,lgd,Fatehganj Purvi
+800873,249156,Faridpur,municipality,lgd,Faridpur
+800874,249157,Gularia Bhindara,nagar-panchayat,lgd,Np Gulariya Bhindara
+800875,249158,Nyoria Husainpur,nagar-panchayat,lgd,Nyoria Husainpur (Np)
+800876,249159,Jahanabad,nagar-panchayat,lgd,Jahanabad
+800877,249160,Pilibhit,municipality,lgd,Pilibhit Npp
+800878,249161,Barkhera,nagar-panchayat,lgd,Barkhera (Np)
+800880,249163,Bilsanda,nagar-panchayat,lgd,Bilsanda (Np)
+800881,249164,Kalinagar,nagar-panchayat,lgd,Kalinagar (Np)
+800882,249165,Puranpur,municipality,lgd,Puranpur (Npp)
+800883,249166,Khutar,nagar-panchayat,lgd,Nagar Panchayat Khutar
+800884,249167,Powayan,municipality,lgd,Nagar Palika Parishad Powayan
+800887,249170,Tilhar,municipality,lgd,Tilhar
+800889,297802,Shahjahanpur,corporation,cityfinance,NAgar Nigam Shahjahanpur
+800894,249177,Singahi Bhiraura,nagar-panchayat,lgd,Singahi Bhadaura Npp
+800895,249176,Palia Kalan,municipality,lgd,Palia Kalan (Npp)
+800896,249178,Mailani,nagar-panchayat,lgd,Mailani Npp
+800897,249179,Gola Gokarannath,municipality,lgd,Gola Gokarn Nath NPP
+800898,249180,Mohammadi,municipality,lgd,MOHAMMADI NPP
+800899,249181,Barbar,nagar-panchayat,lgd,Np Barwar
+800900,249182,Lakhimpur,municipality,lgd,Lakhimpur (Npp)
+800901,249183,Kheri,nagar-panchayat,lgd,Kheri Npp
+800902,249184,Oel Dhakwa,nagar-panchayat,lgd,Oel Dhakwa Npp
+800903,249185,Dhaurahara,nagar-panchayat,lgd,Dhaurehra (Np)
+800904,249186,Maholi,nagar-panchayat,lgd,Nagar Panchayat Maholi
+800906,249188,Khairabad,municipality,lgd,Nagar Palika Parishad Khairabad
+800907,249189,Sitapur,municipality,lgd,Sitapur
+800908,249190,Hargaon,nagar-panchayat,lgd,Hargaon
+800909,249191,Laharpur,municipality,lgd,LAHARPUR (NPP)
+800910,249192,Tambaur Cum Ahmadabad,nagar-panchayat,lgd,Tambaur Ahmdabad
+800911,249193,Biswan,municipality,lgd,Nagar Palika Parishad Biswan
+800912,249194,Mahmudabad,municipality,lgd,Mahmudabad
+800913,249195,Paintepur,nagar-panchayat,lgd,
+800914,249196,Sidhauli,nagar-panchayat,lgd,Nagar Panchayat Sidhauli
+800915,249197,Shahabad,municipality,lgd,Shahabad (Npp)
+800916,249198,Pihani,municipality,lgd,Pihani
+800917,249199,Pali (Hardoi),nagar-panchayat,lgd,Pali
+800918,249200,Gopamau,nagar-panchayat,lgd,Gopamau
+800919,249201,Hardoi,municipality,lgd,Hardoi Naugawa
+800920,249202,Sandi,municipality,lgd,Sandi
+800921,249203,Bilgram,municipality,lgd,Bilgram
+800922,249204,Madhoganj,nagar-panchayat,lgd,Madhoganj
+800923,249205,Mallawan,municipality,lgd,Mallawan
+800924,249206,Kursath (Unnao),nagar-panchayat,lgd,Kursath
+800925,249207,Kachhauna Patseni,nagar-panchayat,lgd,Kachauna Patseni
+800926,249208,Beniganj,nagar-panchayat,lgd,Beniganj
+800927,249209,Sandila,municipality,lgd,Sandila
+800928,249211,Ganj Muradabad,nagar-panchayat,lgd,Np Ganjmuradabad
+800929,249212,Bangarmau,municipality,lgd,Bangarmau
+800930,249213,Fatehpur Chaurasi,nagar-panchayat,lgd,Np Fatehpur Chaurasi
+800931,249214,Ugu,nagar-panchayat,lgd,Np Ugu
+800932,249215,Safipur,nagar-panchayat,lgd,Safipur (Np)
+800933,249216,Kursath (Hardoi),nagar-panchayat,lgd,Np Kursath
+800934,249217,Auras,nagar-panchayat,lgd,Auras
+800935,249218,Hyderabad,nagar-panchayat,lgd,Np Haidrabad
+800936,249219,Rasulabaad(Unnao),nagar-panchayat,lgd,Rasulabad
+800937,249220,Mohan,nagar-panchayat,lgd,Mohan
+800938,249221,Nyotini,nagar-panchayat,lgd,Nyotini
+800939,249222,Nawabganj (Unnao),nagar-panchayat,lgd,Nawabganj (Np)
+800940,249223,Unnao,municipality,lgd,Npp Unnao
+800941,297022,Gangaghat,municipality,cityfinance,Npp Gangaghat
+800942,249226,Purwa,nagar-panchayat,lgd,Np Purwa
+800943,249227,Maurawan,nagar-panchayat,lgd,Np Maurawan
+800944,249228,Bighapur,nagar-panchayat,lgd,Bighapur
+800945,249229,Bhagwant Nagar,nagar-panchayat,lgd,Np Bhagwant Nagar
+800946,249230,Malihabad,nagar-panchayat,lgd,Malihabad
+800947,249231,Mahona,nagar-panchayat,lgd,Mahona Np
+800948,249232,Itaunja,nagar-panchayat,lgd,NP ITAUNJA
+800950,249233,Kakori,nagar-panchayat,lgd,KAKORI (NP)
+800951,249234,Lucknow,corporation,lgd,Lucknow M.Corp
+800952,,Lucknow,cantonment,sbm,Lucknow Cantt
+800953,249235,Gosainganj (Ayodhya),nagar-panchayat,lgd,Gosaiganj
+800954,,Gosaiganj,nagar-panchayat,sbm,Gosaiganj
+800956,249238,Bachhrawan,nagar-panchayat,lgd,Bachhrawan (Np)
+800957,249239,Maharajganj(Azamgarh),nagar-panchayat,lgd,Maharajganj (Np)
+800958,249240,Jais,municipality,lgd,Jais NPP
+800959,249241,Rae Bareli,municipality,lgd,Npp Raebareli
+800960,249242,Lalganj,nagar-panchayat,lgd,Lalganj (Np)
+800961,249241,Rae Bareli,municipality,lgd,Npp Raebareli
+800962,249244,Unchahar,nagar-panchayat,lgd,Unchahar (Np)
+800963,249245,Parsadepur,nagar-panchayat,lgd,Parshadepur (Np)
+800964,249246,Salon,nagar-panchayat,lgd,Salon (Np)
+800965,249247,Kampil,nagar-panchayat,lgd,kampil
+800966,249248,Kaimganj,municipality,lgd,Kaimganj (Npp)
+800967,297032,Shamsabad,nagar-panchayat,cityfinance,SHAMSABAD (NP)
+800968,249250,Farrukhabad,municipality,lgd,Farrukhabad-Cum-Fatehgarh (Npp)
+800969,277266,Fatehgarh,cantonment,cityfinance,Fatehgarh Cantt
+800970,249251,Mohammadabad Gohna,nagar-panchayat,lgd,Mohammadabad (Np)
+800971,249252,Kamalganj,nagar-panchayat,lgd,KAMALGANJ (NP)
+800973,249254,Gursahaiganj,municipality,lgd,Gursahaiganj Npp
+800974,249255,Sikanderpur (Kannauj),nagar-panchayat,lgd,Sikanderpur_K (Np)
+800975,249256,Chhibramau,municipality,lgd,Chhibramau Npp
+800977,249258,Talgram,nagar-panchayat,lgd,Talgram Np
+800978,249259,Kannauj,municipality,lgd,Npp Kannauj
+800979,249260,Tirwaganj,nagar-panchayat,lgd,Tirwaganj (Np)
+800980,249261,Jaswantnagar,municipality,lgd,Jaswantnagar (Npp)
+800981,249262,Etawah,municipality,lgd,Npp Etawah
+800982,249263,Ekdil,nagar-panchayat,lgd,Ekdil (Np)
+800983,249264,Bharthana,municipality,lgd,Bharthana (Npp)
+800984,249265,Bakewar,nagar-panchayat,lgd,Bakewar (Np)
+800985,249266,Lakhna,nagar-panchayat,lgd,Lakhna (Np)
+800986,249267,Bidhuna,nagar-panchayat,lgd,Bidhuna (Np)
+800988,249269,Babarpur Ajitmal,nagar-panchayat,lgd,Babarpur Ajitmal (Np)
+800992,249273,Auraiya,municipality,lgd,Npp Auraiya
+800994,263354,Jhinjhak,municipality,lgd,Jhinjhak (Np)
+800995,263348,Derapur,nagar-panchayat,lgd,Np Derapur
+800997,249276,Rura,nagar-panchayat,lgd,Np Rura
+800998,249277,Akbarpur,nagar-panchayat,lgd,Akbarpur (NP)
+800999,263353,Amraudhaa,nagar-panchayat,cityfinance,Np Amraudha
+801000,249279,Pukhrayan,municipality,lgd,Npp Pukhrayan
+801001,263355,Sikandra,municipality,cityfinance,Np Sikandra
+801002,249282,Bilhaur,municipality,lgd,BILHAUR (NPP)
+801003,249283,Shivrajpur,nagar-panchayat,lgd,Shivrajpur
+801004,249285,Bithoor,nagar-panchayat,lgd,BITHOOR (NP)
+801005,249286,Kanpur,corporation,lgd,Kanpur (M. Corp)
+801007,249290,Ghatampur,municipality,lgd,Ghatampur (Npp)
+801008,249291,Rampura,nagar-panchayat,lgd,Np Rampura
+801009,249292,Umri,nagar-panchayat,lgd,Umari Np
+801010,249293,Madhogarh,nagar-panchayat,lgd,Np Madhogarh
+801011,249294,Jalaun,municipality,lgd,Npp Jalaun
+801012,249295,Kalpi,municipality,lgd,Npp Kalpi
+801013,249296,Kadaura,nagar-panchayat,lgd,Np Kadaura
+801014,249297,Orai,municipality,lgd,Orai (Npp)
+801015,249298,Kotra,nagar-panchayat,lgd,Np Kotra
+801016,249299,Konch,municipality,lgd,Npp Konch
+801017,249300,Nadigaon,nagar-panchayat,lgd,Np Nadigaon
+801018,249301,Samthar,municipality,lgd,Samthar
+801019,249302,Moth,nagar-panchayat,lgd,Np Moth
+801020,249303,Chirgaon,municipality,lgd,Npp Chirgaon
+801021,249304,Erich,nagar-panchayat,lgd,Np Erich
+801022,249305,Gursarai,municipality,lgd,Gursarai
+801023,249306,Garautha,nagar-panchayat,lgd,Np Garautha
+801024,249307,Tondi Fatehpur,nagar-panchayat,lgd,Np Tondi Fatehpur
+801025,249308,Mauranipur,municipality,lgd,Mauranipur
+801026,249309,Ranipur,nagar-panchayat,lgd,Np Ranipur
+801027,249310,Kathera,nagar-panchayat,lgd,Np Katera
+801028,249311,Barua Sagar,municipality,lgd,Barua Sagar
+801029,249313,Bada Gaon,nagar-panchayat,lgd,Baragaon Np
+801030,249314,Jhansi,corporation,lgd,Jhansi
+801031,,Jhansi,cantonment,sbm,JHANSI CANTT.
+801034,249317,Talbehat,nagar-panchayat,lgd,Np Talbehat
+801035,249318,Lalitpur,municipality,lgd,Lalitpur
+801036,249319,Pali (Lalitpur),nagar-panchayat,lgd,Pali
+801037,249320,Mahroni,nagar-panchayat,lgd,Nagar Panchayat Mehrauni
+801038,249321,Kurara,nagar-panchayat,lgd,Np Kurara
+801039,249322,Hamirpur,municipality,lgd,Hamirpur (Npp)
+801040,249323,Sumerpur,nagar-panchayat,lgd,NP Sumerpur
+801041,249325,Gohand,nagar-panchayat,lgd,Nagar Panchayat Gohand
+801042,249326,Rath,municipality,lgd,NAGAR PALIKA PARISHAD RATH
+801044,249327,Maudaha,municipality,lgd,MAUDAHA (NPP)
+801045,249328,Kulpahar,nagar-panchayat,lgd,Kul Pahar (Np)
+801046,249329,Kharela,nagar-panchayat,lgd,Kahrela (Np)
+801047,249330,Charkhari,municipality,lgd,Charkhari (Npp)
+801048,249331,Mahoba,municipality,lgd,Mahoba(Npp)
+801049,249332,Kabrai,nagar-panchayat,lgd,Kabrai (Np)
+801050,249333,Mataundh,nagar-panchayat,lgd,Np Mataundh
+801051,249334,Banda,municipality,lgd,Npp Banda
+801052,249335,Tindwari,nagar-panchayat,lgd,Np Tindwari
+801053,249336,Baberu,nagar-panchayat,lgd,Np Baberu
+801054,249337,Oran,nagar-panchayat,lgd,Np Oran
+801055,249338,Bisanda Buzurg,nagar-panchayat,lgd,Np Bisanda Buzurg
+801056,249339,Atarra,municipality,lgd,Npp Atarra
+801057,249340,Naraini,nagar-panchayat,lgd,Np Naraini
+801058,249341,Manikpur Sarhat (Chitrakoot),nagar-panchayat,lgd,Np Manikpur Sarhat
+801059,249342,Chitrakoot Dham - Karwi,municipality,lgd,Chitrakoot_Dham
+801060,,Mau,nagar-panchayat,sbm,MAU (NP)
+801061,249344,Kora Jahanabad,nagar-panchayat,lgd,Kora Jahanabad (Np)
+801062,249345,Bindki,municipality,lgd,Bindki
+801063,249346,Bahuwa,nagar-panchayat,lgd,Bahuwa (Np)
+801064,249347,Fatehpur(Fatehpur),municipality,lgd,Fatehpur (Npp)
+801065,249348,Khaga,nagar-panchayat,lgd,Khaga (NP)
+801066,249349,Kishunpur,nagar-panchayat,lgd,Kishunpur (Np)
+801067,253113,Hathgam,nagar-panchayat,lgd,Hathgram (Np)
+801068,249350,Manikpur(Pratapgarh),nagar-panchayat,lgd,Manikpur
+801069,249351,Kunda,nagar-panchayat,lgd,Kunda
+801070,249352,Antu,nagar-panchayat,lgd,ANTU
+801071,249353,Bela Pratapgarh,municipality,cityfinance,Bela Pratapgarh
+801072,249354,Pratapgarh City,nagar-panchayat,lgd,Tpratapgarh City (Np)
+801073,249355,Katra Medniganj,nagar-panchayat,lgd,KATRA MEDNIGANJ
+801074,249356,Patti,nagar-panchayat,lgd,Np Patti
+801075,249357,Ajhuwa,nagar-panchayat,lgd,Ajhuwa
+801076,249358,Sirathu,nagar-panchayat,lgd,Sirathu
+801077,249359,Manjhanpur,municipality,lgd,MANJHANPUR
+801078,249360,Karari,nagar-panchayat,lgd,Karari
+801079,249361,Bharwari(Kaushambi),municipality,lgd,Bharwari
+801080,249362,Chail,nagar-panchayat,lgd,Chail
+801081,249363,Sarai Aquil,nagar-panchayat,lgd,Sarai Aquil
+801082,249364,Mau Aima,nagar-panchayat,lgd,Mau Aima (Np)
+801083,249365,Lal Gopal Ganj,nagar-panchayat,lgd,Lal Gopalganj Nindaura (Np)
+801085,249368,Phulpur,nagar-panchayat,lgd,Phulpur_Al (Np)
+801086,249369,Prayagraj,corporation,lgd,Prayagraj (M.Corp)
+801087,277256,Allahabad,cantonment,cityfinance,Allahabad Cantonment
+801088,249370,Shankargarh,nagar-panchayat,lgd,Shankargarh (Np)
+801089,249372,Handia,nagar-panchayat,lgd,Handia (Np)
+801090,249373,Sirsa,nagar-panchayat,lgd,Sirsa (Np)
+801091,249374,Bharatganj,nagar-panchayat,lgd,Bharatganj (Np)
+801092,249375,Koraon,nagar-panchayat,lgd,Koraon (Np)
+801096,301389,Nawabganj Cum Barabanki,municipality,cityfinance,Nawabganj
+801097,249380,Banki,nagar-panchayat,lgd,Banki (Np)
+801098,249381,Satrikh,nagar-panchayat,lgd,Satrikh (Np)
+801101,249385,Dariyabad,nagar-panchayat,lgd,Dariyabad (Np)
+801105,249388,Rudauli,municipality,lgd,Rudauli (Npp)
+801106,249389,Bhadarsa,nagar-panchayat,lgd,BHADARSA (NP)
+801109,249391,Ayodhya,corporation,lgd,Ayodhya (M.Corp)
+801110,249392,Gosainganj (Lucknow),nagar-panchayat,lgd,Gosainganj (Np)
+801111,249393,Bikapur,nagar-panchayat,lgd,Bikapur (Np)
+801113,249396,Tanda (Ambedkar Nagar),municipality,lgd,Tanda Npp
+801114,249023,Chharra Rafatpur,nagar-panchayat,lgd,Np Chharra Rafatpur
+801115,249399,Jalalpur,municipality,lgd,Jalalpur
+801116,249400,Akbarpur,municipality,lgd,Akbarpur (Npp)
+801117,249401,Musafirkhana,nagar-panchayat,lgd,Musafirkhana NP
+801119,249404,Sultanpur,municipality,lgd,Sultanpur Npp
+801120,249405,Koeripur,nagar-panchayat,lgd,Koeripur (Np)
+801121,249406,Dostpur,nagar-panchayat,lgd,Dostpur (Np)
+801122,249407,Kadipur,nagar-panchayat,lgd,Kadipur Nagar Panchayat
+801123,249408,Nanpara,municipality,lgd,Nanpara (Npp)
+801124,249409,Risia Bazar,nagar-panchayat,lgd,Risia Jamal
+801125,249410,Bahraich,municipality,lgd,Bahraich Npp
+801126,249411,Jarwal,nagar-panchayat,lgd,Jarwal (Np)
+801127,297025,Bhinga,municipality,lgd,BHINGA (NPP)
+801128,249413,Ikauna,nagar-panchayat,lgd,Ikauna (Np)
+801129,249414,Balrampur,municipality,lgd,Npp Balrampur
+801130,249415,Tulsipur,nagar-panchayat,lgd,Tulsipur (Np)
+801131,249416,Pachperwa,nagar-panchayat,lgd,Pachperwa (Np)
+801132,249417,Utraula,municipality,lgd,Utraula (Npp)
+801133,249418,Khargupur,nagar-panchayat,lgd,Khargupur (Np)
+801134,249419,Gonda,municipality,lgd,GONDA (NPP)
+801135,249420,Katra Bazar,nagar-panchayat,lgd,KATRA_G (NP)
+801136,249421,Colonelganj,municipality,lgd,Npp Colonelganj
+801138,249423,Mankapur,nagar-panchayat,lgd,Np Mankapur
+801149,249433,Khalilabad,municipality,lgd,Khalilabad
+801150,249434,Maghar,nagar-panchayat,lgd,Np Maghar
+801152,249436,Nautanwa,municipality,lgd,Nautanwa (Npp)
+801153,249437,Nichlaul,nagar-panchayat,lgd,Nichlaul (Np)
+801154,249438,Siswa Bazar,municipality,lgd,Npp Siswa Bazar
+801155,249439,Anandnagar,nagar-panchayat,lgd,Np Anand Nagar
+801157,249441,Maharajganj,municipality,lgd,NAGAR PALIKA PARISHAD MAHRAJGANJ
+801158,249442,Pipiganj,nagar-panchayat,lgd,NP PIPIGANJ
+801159,249443,Sahjanwa,nagar-panchayat,lgd,Np Sahjanwan
+801160,249444,Gorakhpur,corporation,lgd,Gorakhpur (M.Corp)
+801161,249446,Pipraich,nagar-panchayat,lgd,NP PIPRAICH
+801162,249447,Mundera Bazar,nagar-panchayat,lgd,NP MUNDERA BAZAR
+801163,249448,Bansgaon,nagar-panchayat,lgd,Np Bansgaon
+801164,249449,Gola Bazar,nagar-panchayat,lgd,GOLA BAZAR (NP)
+801165,249450,Barhalganj,nagar-panchayat,lgd,Np Barhalganj
+801166,249451,Khadda,nagar-panchayat,lgd,KHADDA (NP)
+801167,249452,Padrauna,municipality,lgd,Padrauna Npp
+801168,249453,Ramkola,nagar-panchayat,lgd,Ramkola (Np)
+801169,249454,Kaptanganj,nagar-panchayat,lgd,Kaptanganj
+801170,297020,Hata,municipality,cityfinance,Hata Npp
+801171,297024,Kushinagar,municipality,cityfinance,Nagar Palika Parishad Kushinagar
+801172,249457,Sewarhi,nagar-panchayat,lgd,Sewarhi (Np)
+801173,249458,Gauri Bazar,nagar-panchayat,lgd,Np Gauri Bazar
+801174,249459,Rampur Karkhana,nagar-panchayat,lgd,Np Rampur Karkhana
+801175,249460,Deoria,municipality,lgd,Npp Deoria
+801176,249461,Rudrapur,nagar-panchayat,lgd,Nprudrapur
+801177,249462,Gaura Barhaj,municipality,lgd,Npp Gaura Barhaj
+801178,249463,Badhani Bazar,nagar-panchayat,lgd,Nagar Panchayat Bhatni Bazar
+801179,249464,Majhauliraj,nagar-panchayat,lgd,Majhauliraj
+801180,249465,Salempur,nagar-panchayat,lgd,Np Salempur
+801181,249466,Lar,nagar-panchayat,lgd,Lar (Np)
+801182,249467,Bhatpar Rani,nagar-panchayat,lgd,Np Bhatpar Rani
+801183,249468,Atraulia,nagar-panchayat,lgd,Atrauliya Np
+801184,249469,Maharajganj(Raibareilly),nagar-panchayat,lgd,Mahrajganj (Np)
+801186,249471,Jiyanpur,nagar-panchayat,lgd,JIYANPUR (NP)
+801188,249474,Mubarakpur,municipality,lgd,Mubarakpur Npp
+801191,249479,Sarai Mir,nagar-panchayat,lgd,Sarai Mir (Np)
+801193,249481,Katghar Lalganj,nagar-panchayat,lgd,Katghar Lalganj (Np)
+801194,249482,Mehnagar,nagar-panchayat,lgd,Mehnagar (Np)
+801195,249483,Dohrighat,nagar-panchayat,lgd,Dohrighat
+801196,249484,Amila,nagar-panchayat,lgd,Amila
+801197,249485,Ghosi,nagar-panchayat,lgd,Ghosi
+801198,249486,Kopaganj,nagar-panchayat,lgd,Kopaganj (Np)
+801200,249488,Maunath Bhanjan,municipality,lgd,Maunath Bhanjan (Npp)
+801201,249490,Mohammadabad (Farrukhabad),nagar-panchayat,lgd,Muhammadabad Gohna
+801202,249492,Belthara Road,nagar-panchayat,lgd,Belthara Road
+801203,249493,Sikanderpur (Ballia),nagar-panchayat,lgd,Sikanderpur_B (Np)
+801205,249496,Chitbara Gaon,nagar-panchayat,lgd,Chitbara Gaon (Np)
+801207,249494,Maniyar,nagar-panchayat,lgd,MANIYAR (NP)
+801208,249498,Bansdih,nagar-panchayat,lgd,Bansdih
+801209,249499,Sahatwar,nagar-panchayat,lgd,Sahatwar (Np)
+801210,249500,Reoti,nagar-panchayat,lgd,Reoti
+801211,249501,Shahganj,municipality,lgd,Shahganj (Npp)
+801212,249502,Kheta Sarai,nagar-panchayat,lgd,Khetasarai (Np)
+801213,249503,Mungra Badshahpur,municipality,lgd,Mogra Badshahpur (Npp)
+801214,249504,Machhlishahr,nagar-panchayat,lgd,Machhlishahr (Np)
+801215,249505,Jaunpur,municipality,lgd,Jaunpur (Npp)
+801216,297091,Jafarabad,nagar-panchayat,cityfinance,Jafarabad (Np)
+801217,249507,Mariahu,nagar-panchayat,lgd,Mariahu (Np)
+801218,249508,Kerakat,nagar-panchayat,lgd,Kerakat (Np)
+801219,249509,Sadat,nagar-panchayat,lgd,Sadat
+801220,249510,Saidpur(Gazipur),nagar-panchayat,lgd,Saidpur
+801221,249511,Jangipur,nagar-panchayat,lgd,Jangipur
+801222,249512,Ghazipur,municipality,lgd,Ghazipur
+801223,249513,Bahadurganj,nagar-panchayat,lgd,Bahadurganj
+801224,249514,Mohammadabad(Gazipur),municipality,lgd,Mohammadabad
+801225,249515,Dildarnagar Fatehpur Bazar,nagar-panchayat,lgd,Dildarnagar
+801226,249516,Zamania,municipality,lgd,Zamania
+801227,249518,Pt Deen Dayal Nagar(Mughalsarai),municipality,lgd,PT. DEEN DAYAL UPADHYAY NAGAR(NPP)
+801229,249520,Chandauli,nagar-panchayat,lgd,CHANDAULI (NP)
+801230,249521,Saiyad Raja,nagar-panchayat,lgd,SAIYAD RAZA (NP)
+801231,249522,Chakia,nagar-panchayat,lgd,CHAKIA (NP)
+801232,249524,Gangapur,nagar-panchayat,lgd,GANGAPUR (NP)
+801233,,Varanasi,cantonment,sbm,CB Varanasi
+801235,249531,Varanasi,corporation,lgd,Varanasinagarnigam
+801237,249533,Suriyawan,nagar-panchayat,lgd,Suriyawan
+801238,249534,Nai Bazar,nagar-panchayat,lgd,Nai Bazar
+801239,249535,Bhadohi,municipality,lgd,Bhadohi
+801240,249536,Gyanpur,nagar-panchayat,lgd,Gyanpur
+801241,249535,Bhadohi,municipality,lgd,Bhadohi
+801242,249538,Khamaria,nagar-panchayat,lgd,Khamaria
+801243,249539,Ghosia Bazar,nagar-panchayat,lgd,Ghosia Bazar
+801244,249540,Mirzapur-Cum-Vindhyachal,municipality,lgd,Mirzapur-Cum-Vindhyachal (Npp)
+801245,249542,Kachhwa,nagar-panchayat,lgd,Nagar Panchayat Kachhawa
+801246,249543,Chunar,municipality,lgd,Chunar (Npp)
+801247,249545,Ahraura,municipality,lgd,Ahraura(Npp)
+801248,249546,Ghorawal,nagar-panchayat,lgd,Ghorawal (Np)
+801249,249547,Robertsganj,municipality,cityfinance,Sonbhadra(Npp)
+801250,249548,Chukradhumra,nagar-panchayat,lgd,Churk Ghurma (Np)
+801251,249549,Chopan,nagar-panchayat,lgd,Np Chopan
+801252,249550,Obra,nagar-panchayat,lgd,Obra (Np)
+801253,249551,Dudhi,nagar-panchayat,lgd,Np Dudhi
+801254,249552,Renukoot,nagar-panchayat,lgd,Renukoot(Np)
+801257,249553,Pipri,nagar-panchayat,lgd,Pipri (Np)
+801258,249094,Raja Ka Rampur,nagar-panchayat,lgd,Raja Ka Rampur (Np)
+801259,249095,Aliganj,municipality,lgd,Aliganj (Npp)
+801260,249096,Jaithara,nagar-panchayat,lgd,Jaithara (Np)
+801261,249097,Sakit,nagar-panchayat,lgd,Sakit (Np)
+801262,249098,Etah,municipality,lgd,Etah (Npp)
+801263,249099,Marehra,municipality,lgd,Marehra (Npp)
+801265,249101,Jalesar,municipality,lgd,Jalesar (Npp)
+801266,249102,Awagarh,nagar-panchayat,lgd,Awagarh (Np)
+801268,249085,Bilram,nagar-panchayat,lgd,BILRAM (NP)
+801269,249086,Kaasganj,municipality,lgd,KASGANJ (NPP)
+801270,249087,Sahawar,nagar-panchayat,lgd,SAHAWAR (NP)
+801271,249088,Amanpur,nagar-panchayat,lgd,AMANPUR (NP)
+801272,249089,Mohanpur,nagar-panchayat,lgd,MOHANPUR (NP)
+801273,249090,Ganj Dundwara,municipality,lgd,GANJ DUNDAWARA (NPP)
+801274,249091,Patiyali,nagar-panchayat,lgd,PATIYALI (NP)
+801275,249092,Sidhpura,nagar-panchayat,lgd,SIDHPURA (NP)
+801276,249093,Bhargain,nagar-panchayat,lgd,BHARGAIN (NP)
+900145,276425,Gauriganj,municipality,cityfinance,Gauriganj Npp
+900193,263356,Mahul,nagar-panchayat,cityfinance,Mahul (Np)
+900195,,Walidpur,nagar-panchayat,sbm,Walidpur
+900196,263358,Badlapur,nagar-panchayat,cityfinance,Badlapur(Np)
+900364,301210,Noida,authority,lgd,Noida
+900441,274820,Khoda Makanpur,municipality,cityfinance,Npp Khoda Makanpur
+900442,,Dhakia,nagar-panchayat,sbm,DHAKIA (NP)
+900443,,Agwanpur,nagar-panchayat,sbm,AGWANPUR
+900445,301364,Harra,nagar-panchayat,cityfinance,Np Harra
+900446,301349,Shahjahanpur_m,nagar-panchayat,cityfinance,Nagar Panchayat Shahjahanpur
+900447,297079,Khiwai (np),nagar-panchayat,cityfinance,Np Khiwai
+900448,277531,Lalganj,nagar-panchayat,cityfinance,Lalganj
+900449,277192,Raniganj,nagar-panchayat,cityfinance,Raniganj
+900450,277188,Eka,nagar-panchayat,cityfinance,Eka (Np)
+900451,297084,Nasirabad (np) (new),nagar-panchayat,cityfinance,Np Nasirabad
+900452,277186,Belhara,nagar-panchayat,cityfinance,BELHARA (NP)
+900453,301245,Paraspur,nagar-panchayat,cityfinance,Paraspur (Np)
+900455,277139,Sonauli,nagar-panchayat,cityfinance,Sonauli
+900456,277185,Bariya (np) (new),nagar-panchayat,cityfinance,Bariya (Np)
+900457,277189,Chirayakot,nagar-panchayat,cityfinance,Chiraiyakot (Np)
+900458,301254,Madhuban (np) (new),nagar-panchayat,cityfinance,Madhuban (Np)
+900459,281989,Bariarpur,nagar-panchayat,cityfinance,Np Bariyarpur
+900491,,Unwal,nagar-panchayat,sbm,Np Unwal
+900617,,Jahanaganj,nagar-panchayat,sbm,JAHANAGANJ (NP)
+900623,,Nawabganj,nagar-panchayat,sbm,NAWABGANJ (NP)
+900624,,Makkhanpur,nagar-panchayat,sbm,MAKKHANPUR
+900626,,Rampur (Jaunpur),nagar-panchayat,sbm,RAMPUR (JAUNPUR)
+900627,,Gaurabadshahpur,nagar-panchayat,sbm,GAURABADSHAHPUR (NP)
+900628,,Kajgaon,nagar-panchayat,sbm,KAJGAON
+900633,,Daranagar,nagar-panchayat,sbm,Daranagar
+900634,,Nighasan,nagar-panchayat,sbm,Nighasan
+900637,,Fazilnagar,nagar-panchayat,sbm,FAZILNAGAR
+900638,,Banthara,nagar-panchayat,sbm,Banthara
+900640,,Partawal,nagar-panchayat,sbm,NAGAR PANCHAYAT PARTAWAL
+900641,,Paniyara,nagar-panchayat,sbm,Paniyara
+900642,,Brijmanganj,nagar-panchayat,sbm,Brijmanganj
+900644,,Kurthi Jafarpur,nagar-panchayat,sbm,KURTHI JAFARPUR
+900645,,Pakadia Naugawa,nagar-panchayat,sbm,Pakadia Naugawa
+900646,,Prithviganj,nagar-panchayat,sbm,Prithviganj
+900647,,Kohdaur,nagar-panchayat,sbm,KOHDAUR (NP)
+900648,,Suwansa Bazar,nagar-panchayat,sbm,SUWANSA BAZAR
+900652,,Chhutmalpura,nagar-panchayat,sbm,Chhutmalpura
+900654,,Belhar Kala,nagar-panchayat,sbm,BELHAR KALA (NP)
+900662,,Anapara,nagar-panchayat,sbm,ANAPARA
+900663,,Dala Bazar,nagar-panchayat,sbm,DALA BAZAR (NP)
+900670,,Chaumukha(Campierganj),nagar-panchayat,sbm,Np Chaumukha(Campierganj)
+900739,,Said Nagli,nagar-panchayat,sbm,SAID NAGLI
+900740,,Kumarganj,nagar-panchayat,sbm,KUMARGANJ (NP)
+900741,,Khirauni,nagar-panchayat,sbm,Khirauni NP
+900742,,Rataul,nagar-panchayat,sbm,Rataul (Np)
+900743,,Kaisarganj,nagar-panchayat,sbm,KaisarGanj (NP)
+900747,,Mundervan,nagar-panchayat,sbm,Mundervan NP
+900755,,Kanchausi,nagar-panchayat,sbm,KANCHAUSI (NP)
+900756,,Charwa,nagar-panchayat,sbm,Charwa
+900757,,Chowk,nagar-panchayat,sbm,CHOWK (NP)
+900758,,Mehmoodpur Mafi,nagar-panchayat,sbm,Mehmoodpur Mafi
+900759,,Ramganj,nagar-panchayat,sbm,Ramganj (NP)
+900763,,Kaptanganj,nagar-panchayat,sbm,Kaptanganj NP
+900764,,Mau,nagar-panchayat,sbm,MAU (NP)
+901017,,Ma Kamakhya,nagar-panchayat,sbm,MA KAMAKHYA (NP)
+901019,,Rupaediha,nagar-panchayat,sbm,RUPAEDIHA (NP)
+901020,,Miheepurva,nagar-panchayat,sbm,MIHEEPURVA (NP)
+901021,,Gainsadi,nagar-panchayat,sbm,GAINSADI (NP)
+901022,,Tarkulwa,nagar-panchayat,sbm,Tarkulwa
+901023,,Pathardewa,nagar-panchayat,sbm,PATHARDEWA (NP)
+901024,,Baitalpur,nagar-panchayat,sbm,Baitalpur NP
+901025,,Bhaluani Bazar,nagar-panchayat,sbm,BHALUANI BAZAR (NP)
+901026,,Hetimpur,nagar-panchayat,sbm,HETIMPUR (NP)
+901027,,Madanpur,nagar-panchayat,sbm,MADANPUR (NP)
+901028,,Mirehchi,nagar-panchayat,sbm,Mirehchi NP
+901029,,Khimsepur,nagar-panchayat,sbm,NP KHIMSEPUR
+901032,,Karikan Dhata,nagar-panchayat,sbm,KARIKAN DHATA
+901033,,Belsar,nagar-panchayat,sbm,BELSAR (NP)
+901034,,Tarabganj,nagar-panchayat,sbm,TARABGANJ (NP)
+901035,,Dhanepur,nagar-panchayat,sbm,DHANEPUR (NP)
+901036,,Uruva Bazar,nagar-panchayat,sbm,URUVA BAZAR (NP)
+901037,,Ghaghasara Bazar,nagar-panchayat,sbm,Ghaghasara Bazar (NP)
+901040,,Katra Gulab Singh Bazar,nagar-panchayat,sbm,KATRA GULAB SINGH BAZAR (NP)
+901041,,Heeraganj Bazar,nagar-panchayat,sbm,HEERAGANJ BAZAR (NP)
+901042,,Gadvara Bazar,nagar-panchayat,sbm,Gadvara Bazar
+901043,,Derwa Bazar,nagar-panchayat,sbm,DERWA BAZAR
+901044,,Mandhata,nagar-panchayat,sbm,Mandhata
+901047,,Dharamsinghwa,nagar-panchayat,sbm,DHARAMSINGHWA (NP)

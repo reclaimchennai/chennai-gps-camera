@@ -3495,3 +3495,21 @@ a {
   background: #22c55e;
   transition: width 0.4s ease;
 }
+
+/* About → Credits: one group per region, its sources under it */
+.credits {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.credits > div + div {
+  margin-top: 10px;
+}
+.credits dt {
+  font-weight: 600;
+}
+.credits dd {
+  margin: 2px 0 0;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}

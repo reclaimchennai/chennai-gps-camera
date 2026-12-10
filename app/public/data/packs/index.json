@@ -1,5 +1,5 @@
 {
- "version": "4bf195444690",
+ "version": "41c4f03a2278",
  "packs": [
   {
    "id": "chennai",
@@ -68,9 +68,9 @@
     77.34755,
     28.88355
    ],
-   "version": "16dce6449032",
-   "bytes": 1131754,
-   "attribution": "NDMC and Cantonment charges from DataMeet Municipal_Spatial_Data (open government data); MCD wards (2022) and zones: Geospatial Delhi Limited (GSDL), Govt of NCT of Delhi; police boundaries: Geospatial Delhi Limited (GSDL), Govt of NCT of Delhi; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL); street names © OpenStreetMap contributors (ODbL)",
+   "version": "625448b1a4f4",
+   "bytes": 1246626,
+   "attribution": "NDMC and Cantonment charges from DataMeet Municipal_Spatial_Data (open government data); UP ward boundaries: Swachh Bharat Mission (Urban), MoHUA, compiled by DataMeet / ramSeraph indianopenmaps (CC0 1.0) via bharatlas; body names: Local Government Directory (LGD) and CityFinance (GODL-India); zones: the Nagar Nigams' own ward lists (see scripts/sources/up-zones.json); MCD wards (2022) and zones: Geospatial Delhi Limited (GSDL), Govt of NCT of Delhi; police boundaries: Geospatial Delhi Limited (GSDL), Govt of NCT of Delhi; railway stations © OpenStreetMap contributors (ODbL); place names © OpenStreetMap contributors (ODbL)",
    "roads": {
     "file": "delhi-roads.json",
     "version": "99440f128a9d",
@@ -1209,6 +1209,1598 @@
     "file": "gurugram-roads.json",
     "version": "4837463e0dbb",
     "bytes": 156647
+   }
+  },
+  {
+   "id": "uttarpradesh",
+   "name": "Uttar Pradesh (all towns and cities)",
+   "file": "uttarpradesh.json",
+   "bbox": [
+    77.1628,
+    24.16536,
+    84.49111,
+    30.1766
+   ],
+   "version": "009d7c978e43",
+   "attribution": "UP ward boundaries: Swachh Bharat Mission (Urban), MoHUA, compiled by DataMeet / ramSeraph indianopenmaps (CC0 1.0) via bharatlas; body names: Local Government Directory (LGD) and CityFinance (GODL-India); zones: the Nagar Nigams' own ward lists (see scripts/sources/up-zones.json); Kanpur zones: Kanpur Nagar Nigam; place names © OpenStreetMap contributors (ODbL)",
+   "bytes": 10579231,
+   "roads": {
+    "version": "908b1b6467ad",
+    "tiles": [
+     {
+      "file": "uttarpradesh-roads-154_49.json",
+      "version": "219734eb4d0c",
+      "bytes": 2333,
+      "bbox": [
+       77,
+       24.5,
+       77.5,
+       25
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-154_54.json",
+      "version": "9fce2cd56f6f",
+      "bytes": 2312,
+      "bbox": [
+       77,
+       27,
+       77.5,
+       27.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-154_55.json",
+      "version": "31f18060368d",
+      "bytes": 5020,
+      "bbox": [
+       77,
+       27.5,
+       77.5,
+       28
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-154_56.json",
+      "version": "0ebd190f8c63",
+      "bytes": 35159,
+      "bbox": [
+       77,
+       28,
+       77.5,
+       28.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-154_57.json",
+      "version": "3ee519525926",
+      "bytes": 250474,
+      "bbox": [
+       77,
+       28.5,
+       77.5,
+       29
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-154_58.json",
+      "version": "2b3822dba232",
+      "bytes": 29411,
+      "bbox": [
+       77,
+       29,
+       77.5,
+       29.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-154_59.json",
+      "version": "09b1ec8c93c8",
+      "bytes": 46685,
+      "bbox": [
+       77,
+       29.5,
+       77.5,
+       30
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-154_60.json",
+      "version": "a13e20e14849",
+      "bytes": 10304,
+      "bbox": [
+       77,
+       30,
+       77.5,
+       30.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-155_49.json",
+      "version": "7992b72c4614",
+      "bytes": 245,
+      "bbox": [
+       77.5,
+       24.5,
+       78,
+       25
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-155_50.json",
+      "version": "10f57d3ee9b1",
+      "bytes": 2095,
+      "bbox": [
+       77.5,
+       25,
+       78,
+       25.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-155_51.json",
+      "version": "fca49274eab5",
+      "bytes": 1578,
+      "bbox": [
+       77.5,
+       25.5,
+       78,
+       26
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-155_52.json",
+      "version": "fe7b8bb978bb",
+      "bytes": 1306,
+      "bbox": [
+       77.5,
+       26,
+       78,
+       26.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-155_53.json",
+      "version": "c58d6dee32e1",
+      "bytes": 1996,
+      "bbox": [
+       77.5,
+       26.5,
+       78,
+       27
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-155_54.json",
+      "version": "dc993a4dc0fc",
+      "bytes": 75507,
+      "bbox": [
+       77.5,
+       27,
+       78,
+       27.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-155_55.json",
+      "version": "a8b51b80e8b2",
+      "bytes": 38954,
+      "bbox": [
+       77.5,
+       27.5,
+       78,
+       28
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-155_56.json",
+      "version": "279be43d19a5",
+      "bytes": 46466,
+      "bbox": [
+       77.5,
+       28,
+       78,
+       28.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-155_57.json",
+      "version": "a387c3eb049d",
+      "bytes": 124061,
+      "bbox": [
+       77.5,
+       28.5,
+       78,
+       29
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-155_58.json",
+      "version": "1b274f1456b7",
+      "bytes": 59127,
+      "bbox": [
+       77.5,
+       29,
+       78,
+       29.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-155_59.json",
+      "version": "4d979932c2eb",
+      "bytes": 34405,
+      "bbox": [
+       77.5,
+       29.5,
+       78,
+       30
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-155_60.json",
+      "version": "df43eb1814c5",
+      "bytes": 9632,
+      "bbox": [
+       77.5,
+       30,
+       78,
+       30.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-156_49.json",
+      "version": "982a5bb4d337",
+      "bytes": 5847,
+      "bbox": [
+       78,
+       24.5,
+       78.5,
+       25
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-156_50.json",
+      "version": "c2041d0ae6f0",
+      "bytes": 698,
+      "bbox": [
+       78,
+       25,
+       78.5,
+       25.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-156_51.json",
+      "version": "69383a877b32",
+      "bytes": 4031,
+      "bbox": [
+       78,
+       25.5,
+       78.5,
+       26
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-156_52.json",
+      "version": "ee18b4c1a698",
+      "bytes": 23072,
+      "bbox": [
+       78,
+       26,
+       78.5,
+       26.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-156_53.json",
+      "version": "5b68c9398a36",
+      "bytes": 4828,
+      "bbox": [
+       78,
+       26.5,
+       78.5,
+       27
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-156_54.json",
+      "version": "ecf6c86c1ac1",
+      "bytes": 74978,
+      "bbox": [
+       78,
+       27,
+       78.5,
+       27.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-156_55.json",
+      "version": "ae1336515579",
+      "bytes": 17008,
+      "bbox": [
+       78,
+       27.5,
+       78.5,
+       28
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-156_56.json",
+      "version": "c9cbade1983a",
+      "bytes": 3533,
+      "bbox": [
+       78,
+       28,
+       78.5,
+       28.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-156_57.json",
+      "version": "d23b3dc509ba",
+      "bytes": 13046,
+      "bbox": [
+       78,
+       28.5,
+       78.5,
+       29
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-156_58.json",
+      "version": "c62e49057a15",
+      "bytes": 12950,
+      "bbox": [
+       78,
+       29,
+       78.5,
+       29.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-156_59.json",
+      "version": "1f10f6e97213",
+      "bytes": 14888,
+      "bbox": [
+       78,
+       29.5,
+       78.5,
+       30
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-156_60.json",
+      "version": "9943fa8f8d27",
+      "bytes": 18511,
+      "bbox": [
+       78,
+       30,
+       78.5,
+       30.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-157_49.json",
+      "version": "15be7124389f",
+      "bytes": 5321,
+      "bbox": [
+       78.5,
+       24.5,
+       79,
+       25
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-157_50.json",
+      "version": "88396e73c30f",
+      "bytes": 17614,
+      "bbox": [
+       78.5,
+       25,
+       79,
+       25.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-157_51.json",
+      "version": "0c15a9b723ae",
+      "bytes": 4482,
+      "bbox": [
+       78.5,
+       25.5,
+       79,
+       26
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-157_52.json",
+      "version": "7b313f070305",
+      "bytes": 6004,
+      "bbox": [
+       78.5,
+       26,
+       79,
+       26.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-157_53.json",
+      "version": "85f1643aef22",
+      "bytes": 14479,
+      "bbox": [
+       78.5,
+       26.5,
+       79,
+       27
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-157_54.json",
+      "version": "87c8fff45775",
+      "bytes": 15873,
+      "bbox": [
+       78.5,
+       27,
+       79,
+       27.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-157_55.json",
+      "version": "0a983535b047",
+      "bytes": 9852,
+      "bbox": [
+       78.5,
+       27.5,
+       79,
+       28
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-157_56.json",
+      "version": "f89e6b73cdb6",
+      "bytes": 14672,
+      "bbox": [
+       78.5,
+       28,
+       79,
+       28.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-157_57.json",
+      "version": "d44d971d72db",
+      "bytes": 12608,
+      "bbox": [
+       78.5,
+       28.5,
+       79,
+       29
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-157_58.json",
+      "version": "6146fccfaa55",
+      "bytes": 3995,
+      "bbox": [
+       78.5,
+       29,
+       79,
+       29.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-157_59.json",
+      "version": "86a149ad52a6",
+      "bytes": 134846,
+      "bbox": [
+       78.5,
+       29.5,
+       79,
+       30
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-157_60.json",
+      "version": "c49c50e14523",
+      "bytes": 43238,
+      "bbox": [
+       78.5,
+       30,
+       79,
+       30.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-158_49.json",
+      "version": "d1441f59f12b",
+      "bytes": 1102,
+      "bbox": [
+       79,
+       24.5,
+       79.5,
+       25
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-158_50.json",
+      "version": "bbafad92b5f9",
+      "bytes": 6690,
+      "bbox": [
+       79,
+       25,
+       79.5,
+       25.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-158_51.json",
+      "version": "01a0ebeccf96",
+      "bytes": 12647,
+      "bbox": [
+       79,
+       25.5,
+       79.5,
+       26
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-158_52.json",
+      "version": "3a82c1b39656",
+      "bytes": 23565,
+      "bbox": [
+       79,
+       26,
+       79.5,
+       26.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-158_53.json",
+      "version": "8262201078ab",
+      "bytes": 17532,
+      "bbox": [
+       79,
+       26.5,
+       79.5,
+       27
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-158_54.json",
+      "version": "570f0a9c3211",
+      "bytes": 7276,
+      "bbox": [
+       79,
+       27,
+       79.5,
+       27.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-158_55.json",
+      "version": "7466c2626535",
+      "bytes": 4168,
+      "bbox": [
+       79,
+       27.5,
+       79.5,
+       28
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-158_56.json",
+      "version": "b1e047522029",
+      "bytes": 44632,
+      "bbox": [
+       79,
+       28,
+       79.5,
+       28.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-158_57.json",
+      "version": "4fd823cb7bf7",
+      "bytes": 13886,
+      "bbox": [
+       79,
+       28.5,
+       79.5,
+       29
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-158_58.json",
+      "version": "a6a820015190",
+      "bytes": 182247,
+      "bbox": [
+       79,
+       29,
+       79.5,
+       29.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-158_59.json",
+      "version": "226e1da3aacf",
+      "bytes": 144664,
+      "bbox": [
+       79,
+       29.5,
+       79.5,
+       30
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-158_60.json",
+      "version": "24c748bfef54",
+      "bytes": 18939,
+      "bbox": [
+       79,
+       30,
+       79.5,
+       30.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-159_48.json",
+      "version": "132a023486e2",
+      "bytes": 2153,
+      "bbox": [
+       79.5,
+       24,
+       80,
+       24.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-159_49.json",
+      "version": "f859ab33ec14",
+      "bytes": 13339,
+      "bbox": [
+       79.5,
+       24.5,
+       80,
+       25
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-159_50.json",
+      "version": "b49c3729426c",
+      "bytes": 6583,
+      "bbox": [
+       79.5,
+       25,
+       80,
+       25.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-159_51.json",
+      "version": "eb3403e007ac",
+      "bytes": 6888,
+      "bbox": [
+       79.5,
+       25.5,
+       80,
+       26
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-159_52.json",
+      "version": "12342aa49f43",
+      "bytes": 2047,
+      "bbox": [
+       79.5,
+       26,
+       80,
+       26.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-159_53.json",
+      "version": "748f2c5dc767",
+      "bytes": 8699,
+      "bbox": [
+       79.5,
+       26.5,
+       80,
+       27
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-159_54.json",
+      "version": "1567b8097a68",
+      "bytes": 18988,
+      "bbox": [
+       79.5,
+       27,
+       80,
+       27.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-159_55.json",
+      "version": "cb00f426afe3",
+      "bytes": 8938,
+      "bbox": [
+       79.5,
+       27.5,
+       80,
+       28
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-159_56.json",
+      "version": "899e8c329457",
+      "bytes": 1132,
+      "bbox": [
+       79.5,
+       28,
+       80,
+       28.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-159_57.json",
+      "version": "15c574dfb37f",
+      "bytes": 4866,
+      "bbox": [
+       79.5,
+       28.5,
+       80,
+       29
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-159_58.json",
+      "version": "5df9870de82f",
+      "bytes": 188842,
+      "bbox": [
+       79.5,
+       29,
+       80,
+       29.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-159_59.json",
+      "version": "a338d60bd2d9",
+      "bytes": 74210,
+      "bbox": [
+       79.5,
+       29.5,
+       80,
+       30
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-159_60.json",
+      "version": "9f60c3da413e",
+      "bytes": 5560,
+      "bbox": [
+       79.5,
+       30,
+       80,
+       30.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-160_48.json",
+      "version": "b9f1dfa997aa",
+      "bytes": 745,
+      "bbox": [
+       80,
+       24,
+       80.5,
+       24.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-160_49.json",
+      "version": "0b51ada9326f",
+      "bytes": 3165,
+      "bbox": [
+       80,
+       24.5,
+       80.5,
+       25
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-160_50.json",
+      "version": "ae2a06d990d2",
+      "bytes": 10993,
+      "bbox": [
+       80,
+       25,
+       80.5,
+       25.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-160_51.json",
+      "version": "34304e02fd5d",
+      "bytes": 13449,
+      "bbox": [
+       80,
+       25.5,
+       80.5,
+       26
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-160_52.json",
+      "version": "5add53b2c018",
+      "bytes": 42163,
+      "bbox": [
+       80,
+       26,
+       80.5,
+       26.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-160_53.json",
+      "version": "bed2b1af0e00",
+      "bytes": 41645,
+      "bbox": [
+       80,
+       26.5,
+       80.5,
+       27
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-160_54.json",
+      "version": "f6a3090c0471",
+      "bytes": 9732,
+      "bbox": [
+       80,
+       27,
+       80.5,
+       27.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-160_56.json",
+      "version": "4c573cab7b57",
+      "bytes": 399,
+      "bbox": [
+       80,
+       28,
+       80.5,
+       28.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-160_57.json",
+      "version": "7712e73a56f8",
+      "bytes": 1811,
+      "bbox": [
+       80,
+       28.5,
+       80.5,
+       29
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-160_58.json",
+      "version": "67c6dc9d64bf",
+      "bytes": 8350,
+      "bbox": [
+       80,
+       29,
+       80.5,
+       29.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-160_59.json",
+      "version": "703b65026518",
+      "bytes": 41517,
+      "bbox": [
+       80,
+       29.5,
+       80.5,
+       30
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-160_60.json",
+      "version": "285b2c118a5e",
+      "bytes": 1922,
+      "bbox": [
+       80,
+       30,
+       80.5,
+       30.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-161_48.json",
+      "version": "87734f2bac4f",
+      "bytes": 287,
+      "bbox": [
+       80.5,
+       24,
+       81,
+       24.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-161_49.json",
+      "version": "1ca7d277a641",
+      "bytes": 9158,
+      "bbox": [
+       80.5,
+       24.5,
+       81,
+       25
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-161_50.json",
+      "version": "6d3d0aee8976",
+      "bytes": 8711,
+      "bbox": [
+       80.5,
+       25,
+       81,
+       25.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-161_51.json",
+      "version": "94e22e0b8103",
+      "bytes": 13541,
+      "bbox": [
+       80.5,
+       25.5,
+       81,
+       26
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-161_52.json",
+      "version": "062e35e15e7b",
+      "bytes": 28965,
+      "bbox": [
+       80.5,
+       26,
+       81,
+       26.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-161_53.json",
+      "version": "8204e11a58d7",
+      "bytes": 145595,
+      "bbox": [
+       80.5,
+       26.5,
+       81,
+       27
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-161_54.json",
+      "version": "314055eda146",
+      "bytes": 11342,
+      "bbox": [
+       80.5,
+       27,
+       81,
+       27.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-161_55.json",
+      "version": "13b1061b0135",
+      "bytes": 971,
+      "bbox": [
+       80.5,
+       27.5,
+       81,
+       28
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-161_56.json",
+      "version": "1d27219daacc",
+      "bytes": 309,
+      "bbox": [
+       80.5,
+       28,
+       81,
+       28.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-161_57.json",
+      "version": "50068f19b4f2",
+      "bytes": 905,
+      "bbox": [
+       80.5,
+       28.5,
+       81,
+       29
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-161_59.json",
+      "version": "f6c3fce596fb",
+      "bytes": 10411,
+      "bbox": [
+       80.5,
+       29.5,
+       81,
+       30
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-161_60.json",
+      "version": "d8ca037343ef",
+      "bytes": 16403,
+      "bbox": [
+       80.5,
+       30,
+       81,
+       30.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-162_48.json",
+      "version": "aed878cd1d51",
+      "bytes": 2279,
+      "bbox": [
+       81,
+       24,
+       81.5,
+       24.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-162_49.json",
+      "version": "ff0b026f2ba4",
+      "bytes": 13609,
+      "bbox": [
+       81,
+       24.5,
+       81.5,
+       25
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-162_50.json",
+      "version": "9622cdab9aaf",
+      "bytes": 5957,
+      "bbox": [
+       81,
+       25,
+       81.5,
+       25.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-162_51.json",
+      "version": "45c8f694f3da",
+      "bytes": 15622,
+      "bbox": [
+       81,
+       25.5,
+       81.5,
+       26
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-162_52.json",
+      "version": "c4271d28ca26",
+      "bytes": 14626,
+      "bbox": [
+       81,
+       26,
+       81.5,
+       26.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-162_53.json",
+      "version": "09da10530423",
+      "bytes": 60609,
+      "bbox": [
+       81,
+       26.5,
+       81.5,
+       27
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-162_54.json",
+      "version": "5b7ed7cdca0a",
+      "bytes": 8824,
+      "bbox": [
+       81,
+       27,
+       81.5,
+       27.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-162_55.json",
+      "version": "e2fa7b7e6a78",
+      "bytes": 457,
+      "bbox": [
+       81,
+       27.5,
+       81.5,
+       28
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-162_56.json",
+      "version": "f265cf23e357",
+      "bytes": 1534,
+      "bbox": [
+       81,
+       28,
+       81.5,
+       28.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-163_48.json",
+      "version": "29a1406d478e",
+      "bytes": 3370,
+      "bbox": [
+       81.5,
+       24,
+       82,
+       24.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-163_49.json",
+      "version": "73bdac78aac7",
+      "bytes": 387,
+      "bbox": [
+       81.5,
+       24.5,
+       82,
+       25
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-163_50.json",
+      "version": "be9d6d8c2caa",
+      "bytes": 62175,
+      "bbox": [
+       81.5,
+       25,
+       82,
+       25.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-163_51.json",
+      "version": "9feb0e5d40a9",
+      "bytes": 33039,
+      "bbox": [
+       81.5,
+       25.5,
+       82,
+       26
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-163_52.json",
+      "version": "c128a94b836a",
+      "bytes": 6068,
+      "bbox": [
+       81.5,
+       26,
+       82,
+       26.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-163_53.json",
+      "version": "dffa5f5fac61",
+      "bytes": 8972,
+      "bbox": [
+       81.5,
+       26.5,
+       82,
+       27
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-163_54.json",
+      "version": "c7e835f72ca4",
+      "bytes": 2727,
+      "bbox": [
+       81.5,
+       27,
+       82,
+       27.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-163_55.json",
+      "version": "ca0b49a27617",
+      "bytes": 5161,
+      "bbox": [
+       81.5,
+       27.5,
+       82,
+       28
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-163_56.json",
+      "version": "2fe659af725e",
+      "bytes": 4213,
+      "bbox": [
+       81.5,
+       28,
+       82,
+       28.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-164_48.json",
+      "version": "f9842ba4b69a",
+      "bytes": 4624,
+      "bbox": [
+       82,
+       24,
+       82.5,
+       24.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-164_49.json",
+      "version": "1adcd5ce24a7",
+      "bytes": 1094,
+      "bbox": [
+       82,
+       24.5,
+       82.5,
+       25
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-164_50.json",
+      "version": "b2d428461255",
+      "bytes": 18663,
+      "bbox": [
+       82,
+       25,
+       82.5,
+       25.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-164_51.json",
+      "version": "0675a2f8f5bb",
+      "bytes": 15258,
+      "bbox": [
+       82,
+       25.5,
+       82.5,
+       26
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-164_52.json",
+      "version": "898e8adc3614",
+      "bytes": 22691,
+      "bbox": [
+       82,
+       26,
+       82.5,
+       26.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-164_53.json",
+      "version": "9c31677c4d6e",
+      "bytes": 28233,
+      "bbox": [
+       82,
+       26.5,
+       82.5,
+       27
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-164_54.json",
+      "version": "9891618a8895",
+      "bytes": 1992,
+      "bbox": [
+       82,
+       27,
+       82.5,
+       27.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-165_48.json",
+      "version": "c69887c9460b",
+      "bytes": 5646,
+      "bbox": [
+       82.5,
+       24,
+       83,
+       24.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-165_49.json",
+      "version": "a986b42d9a0e",
+      "bytes": 4744,
+      "bbox": [
+       82.5,
+       24.5,
+       83,
+       25
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-165_50.json",
+      "version": "16444fcfd719",
+      "bytes": 103726,
+      "bbox": [
+       82.5,
+       25,
+       83,
+       25.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-165_51.json",
+      "version": "889c03697ce4",
+      "bytes": 10811,
+      "bbox": [
+       82.5,
+       25.5,
+       83,
+       26
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-165_52.json",
+      "version": "0c9b36413652",
+      "bytes": 34094,
+      "bbox": [
+       82.5,
+       26,
+       83,
+       26.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-165_53.json",
+      "version": "a89862c47ca4",
+      "bytes": 18562,
+      "bbox": [
+       82.5,
+       26.5,
+       83,
+       27
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-165_54.json",
+      "version": "f619db5e6c02",
+      "bytes": 2139,
+      "bbox": [
+       82.5,
+       27,
+       83,
+       27.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-165_55.json",
+      "version": "e14ee848d89c",
+      "bytes": 2281,
+      "bbox": [
+       82.5,
+       27.5,
+       83,
+       28
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-166_48.json",
+      "version": "159d6b008184",
+      "bytes": 2857,
+      "bbox": [
+       83,
+       24,
+       83.5,
+       24.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-166_49.json",
+      "version": "75edb44f3873",
+      "bytes": 5732,
+      "bbox": [
+       83,
+       24.5,
+       83.5,
+       25
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-166_50.json",
+      "version": "2864a490decc",
+      "bytes": 60561,
+      "bbox": [
+       83,
+       25,
+       83.5,
+       25.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-166_51.json",
+      "version": "f4821ce4f6d0",
+      "bytes": 6566,
+      "bbox": [
+       83,
+       25.5,
+       83.5,
+       26
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-166_52.json",
+      "version": "056fff61b086",
+      "bytes": 29083,
+      "bbox": [
+       83,
+       26,
+       83.5,
+       26.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-166_53.json",
+      "version": "31b0417ad4a1",
+      "bytes": 37956,
+      "bbox": [
+       83,
+       26.5,
+       83.5,
+       27
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-166_54.json",
+      "version": "7c5a234649fa",
+      "bytes": 2128,
+      "bbox": [
+       83,
+       27,
+       83.5,
+       27.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-166_55.json",
+      "version": "01dceb18fdcb",
+      "bytes": 361,
+      "bbox": [
+       83,
+       27.5,
+       83.5,
+       28
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-167_49.json",
+      "version": "285e0a4a64c3",
+      "bytes": 3695,
+      "bbox": [
+       83.5,
+       24.5,
+       84,
+       25
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-167_50.json",
+      "version": "885672105cf2",
+      "bytes": 2620,
+      "bbox": [
+       83.5,
+       25,
+       84,
+       25.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-167_51.json",
+      "version": "284603700dab",
+      "bytes": 20045,
+      "bbox": [
+       83.5,
+       25.5,
+       84,
+       26
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-167_52.json",
+      "version": "aa422f0d12d0",
+      "bytes": 24222,
+      "bbox": [
+       83.5,
+       26,
+       84,
+       26.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-167_53.json",
+      "version": "b3b5254506f7",
+      "bytes": 25099,
+      "bbox": [
+       83.5,
+       26.5,
+       84,
+       27
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-167_54.json",
+      "version": "1d011cd3b1e7",
+      "bytes": 8042,
+      "bbox": [
+       83.5,
+       27,
+       84,
+       27.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-168_51.json",
+      "version": "842ebef673ac",
+      "bytes": 3688,
+      "bbox": [
+       84,
+       25.5,
+       84.5,
+       26
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-168_52.json",
+      "version": "c734c4f3537d",
+      "bytes": 3500,
+      "bbox": [
+       84,
+       26,
+       84.5,
+       26.5
+      ]
+     },
+     {
+      "file": "uttarpradesh-roads-168_53.json",
+      "version": "4bdcb81b2675",
+      "bytes": 14747,
+      "bbox": [
+       84,
+       26.5,
+       84.5,
+       27
+      ]
+     }
+    ]
    }
   }
  ]

@@ -152,7 +152,14 @@ const outlines = [
   feature(canttOutline.geometry, { corp: CANTT, city: "Delhi", outline: true }),
 ];
 
-pack.layers.ulb = { type: "FeatureCollection", features: [...mcd, ...charges, ...outlines] };
+// Uttar Pradesh wards inside Delhi's box (Ghaziabad, Noida, Loni), lent
+// by scripts/add-up-pack.mjs: kept, last, so Delhi's own polygons answer
+// first along the border
+const borrowed = pack.layers.ulb.features.filter((f) => f.properties.borrowed);
+pack.layers.ulb = {
+  type: "FeatureCollection",
+  features: [...mcd, ...charges, ...outlines, ...borrowed],
+};
 pack.attribution = setCredit(
   pack.attribution.replace(
     /^Ward boundaries from DataMeet Municipal_Spatial_Data/,

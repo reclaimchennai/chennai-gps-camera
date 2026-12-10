@@ -3,6 +3,76 @@ import { Screen } from "./ui";
 import { APP_NAME } from "../lib/watermark/presets";
 import { nativeAppVersion } from "../lib/native";
 
+/** The Nagar Nigams whose zones are on the card, and whose lists they are. */
+const UP_ZONE_CREDITS: Credit[] = [
+  { what: "Kanpur zones", who: "Kanpur Nagar Nigam, Delimitation of Zones 2017" },
+  { what: "Prayagraj zones", who: "Prayagraj Nagar Nigam, Know Your Zone Ward", href: "https://prayagrajmc.up.gov.in" },
+  { what: "Ghaziabad zones", who: "Ghaziabad Nagar Nigam, zone-wise councillor list (2023)", href: "https://ghaziabadnagarnigam.in" },
+  { what: "Bareilly zones", who: "Bareilly Nagar Nigam, tax department zone lists", href: "https://nagarnigambareilly.com" },
+  { what: "Jhansi zones", who: "Jhansi Nagar Nigam's zone lists and the Census 2027 charge lists", href: "https://jhansi.nic.in" },
+];
+
+interface Credit {
+  what: string;
+  who: string;
+  href?: string;
+  licence?: string;
+}
+
+const OSM = "https://www.openstreetmap.org/copyright";
+const CITY_OFFICIALS: Credit = {
+  what: "Ward, zone and police boundaries, and local-language names",
+  who: "Vonter/city-officials, built on OpenCity (data.opencity.in) and government sources",
+  href: "https://github.com/Vonter/city-officials",
+  licence: "CC BY 4.0",
+};
+
+/** Who each region's data comes from. The full provenance of every
+ *  layer is in the repository (app/scripts/*.mjs and scripts/sources/). */
+const CREDITS: { region: string; lines: Credit[] }[] = [
+  {
+    region: "Tamil Nadu",
+    lines: [
+      { what: "Local bodies, wards and village panchayats", who: "TNGIS, Government of Tamil Nadu", href: "https://tngis.tn.gov.in" },
+      { what: "Tamil names of local bodies", who: "Local Government Directory (LGD)", href: "https://lgdirectory.gov.in", licence: "GODL-India" },
+      { what: "Police boundaries", who: "Reclaim Chennai", href: "https://reclaimchennai.city" },
+    ],
+  },
+  { region: "Bengaluru, Hyderabad, Kolkata, Mumbai, Pune, Visakhapatnam", lines: [CITY_OFFICIALS] },
+  {
+    region: "Delhi",
+    lines: [
+      { what: "MCD wards (2022), zones and police boundaries", who: "Geospatial Delhi Limited (GSDL), Govt of NCT of Delhi", href: "https://gsdl.org.in" },
+      { what: "NDMC and Cantonment charges", who: "DataMeet Municipal_Spatial_Data", href: "https://github.com/datameet/Municipal_Spatial_Data" },
+    ],
+  },
+  {
+    region: "Chandigarh",
+    lines: [{ what: "Wards", who: "DataMeet Municipal_Spatial_Data", href: "https://github.com/datameet/Municipal_Spatial_Data" }],
+  },
+  {
+    region: "Gurugram",
+    lines: [{ what: "Wards", who: "OpenCity (Municipal Corporation of Gurugram)", href: "https://data.opencity.in" }],
+  },
+  {
+    region: "Uttar Pradesh",
+    lines: [
+      {
+        what: "Wards of every town and city",
+        who: "Swachh Bharat Mission (Urban), MoHUA, compiled by DataMeet / ramSeraph's indianopenmaps, via bharatlas",
+        href: "https://bharatlas.com/view/sbm_wards",
+        licence: "CC0 1.0",
+      },
+      { what: "Names and types of local bodies", who: "Local Government Directory (LGD) and CityFinance", href: "https://lgdirectory.gov.in", licence: "GODL-India" },
+      ...UP_ZONE_CREDITS,
+    ],
+  },
+  {
+    region: "Everywhere",
+    lines: [{ what: "Neighbourhood names, streets, railway and metro stations", who: "© OpenStreetMap contributors", href: OSM, licence: "ODbL" }],
+  },
+];
+
 export default function AboutView() {
   const [apkVersion, setApkVersion] = useState<string | null>(null);
   useEffect(() => {
@@ -36,17 +106,22 @@ export default function AboutView() {
           areas, plus statewide L&amp;O and Traffic police boundaries. Also
           covered: <strong>Bengaluru</strong> (GBA wards plus city and traffic
           police), <strong>Hyderabad</strong> (GHMC plus police),{" "}
-          <strong>Delhi</strong> (MCD wards), <strong>Kolkata</strong> (KMC
-          wards plus police stations), <strong>Mumbai</strong> (BMC wards plus
-          police), <strong>Pune</strong> (PMC wards) and{" "}
-          <strong>Visakhapatnam</strong> (GVMC wards). Region data downloads
-          automatically for wherever you are and updates over the air.
+          <strong>Delhi</strong> (MCD wards and zones plus police),{" "}
+          <strong>Kolkata</strong> (KMC wards plus police stations),{" "}
+          <strong>Mumbai</strong> (BMC wards plus police),{" "}
+          <strong>Pune</strong> (PMC wards), <strong>Visakhapatnam</strong>{" "}
+          (GVMC wards), <strong>Chandigarh</strong>, <strong>Gurugram</strong>{" "}
+          and <strong>all of Uttar Pradesh</strong>: the wards of over 600
+          towns and cities, with zones for Kanpur, Prayagraj, Ghaziabad,
+          Bareilly and Jhansi. Where a city's published ward map predates its
+          2023 re-delimitation (Lucknow, Varanasi, Aligarh, Ayodhya), the card
+          names the corporation without a ward number rather than print one
+          that is out of date. Region data downloads automatically for
+          wherever you are and updates over the air.
           <br />
           <br />
-          <strong>Avadi Corporation</strong> ward boundaries are not yet
-          published, so photos there show the corporation with ward marked
-          "not yet available". Chennai-area coverage is the validated pilot;
-          other regions carry the same "indicative" caveat.
+          Chennai-area coverage is the validated pilot; other regions carry
+          the same "indicative" caveat.
           <br />
           <br />
           Outside covered regions the app shows only what is always accurate:
@@ -72,40 +147,35 @@ export default function AboutView() {
       </div>
 
       <div className="card" style={{ padding: 16 }}>
-        <h2 style={{ margin: "0 0 8px", fontSize: 15 }}>Data sources</h2>
-        <p className="hint" style={{ fontSize: 13, lineHeight: 1.7 }}>
-          Tamil Nadu local-body and village-panchayat boundaries from the
-          Tamil Nadu Government's GIS portal (TNGIS), with Cantonment Board
-          areas derived from{" "}
-          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
-            OpenStreetMap
-          </a>{" "}
-          (ODbL); police boundaries processed by the Reclaim Chennai project. Bengaluru, Delhi,
-          Hyderabad, Kolkata, Mumbai, Pune and Visakhapatnam boundaries — and
-          Bengaluru's Kannada ward, zone and police-station names — from{" "}
-          <a
-            href="https://github.com/Vonter/city-officials"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Vonter/city-officials
-          </a>{" "}
-          (data CC BY 4.0, visualised at cityofficials.bengawalk.com), built on
-          datasets published at{" "}
-          <a
-            href="https://data.opencity.in"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            OpenCity
-          </a>{" "}
-          and the respective government sources. Optional street addresses
-          courtesy of{" "}
-          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
-            © OpenStreetMap contributors
-          </a>{" "}
-          (or Google, if configured). Map thumbnails on photos are the app's
-          own rendering of boundary data unless labelled "Google".
+        <h2 style={{ margin: "0 0 8px", fontSize: 15 }}>Credits</h2>
+        <p className="hint" style={{ fontSize: 13, lineHeight: 1.6, margin: "0 0 10px" }}>
+          The ward, zone and police details on every photo come from these
+          sources. Thank you to everyone who publishes them.
+        </p>
+        <dl className="credits">
+          {CREDITS.map((c) => (
+            <div key={c.region}>
+              <dt>{c.region}</dt>
+              {c.lines.map((l, i) => (
+                <dd key={i}>
+                  {l.what}:{" "}
+                  {l.href ? (
+                    <a href={l.href} target="_blank" rel="noopener noreferrer">
+                      {l.who}
+                    </a>
+                  ) : (
+                    l.who
+                  )}
+                  {l.licence ? ` (${l.licence})` : ""}
+                </dd>
+              ))}
+            </div>
+          ))}
+        </dl>
+        <p className="hint" style={{ fontSize: 12, lineHeight: 1.6, margin: "10px 0 0" }}>
+          Optional street addresses come from OpenStreetMap's Nominatim, or
+          Google if configured. Map thumbnails on photos are the app's own
+          rendering of boundary data unless labelled "Google".
         </p>
       </div>
 

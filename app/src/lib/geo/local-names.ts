@@ -13,6 +13,7 @@
  */
 import { tamilStation, tamilPlace } from "./tamil-places";
 import { tamilBodyName } from "./tn-body-names";
+import { hindiBodyName } from "./up-body-names";
 import { kannadaStation, kannadaPlace, kannadaBody } from "./kannada-places";
 
 /**
@@ -78,5 +79,6 @@ export function localBodyName(lang: string, english: string | undefined): string
   if (!english) return null;
   if (lang === "ta") return tamilBodyName(english);
   if (lang === "kn") return kannadaBody(english);
+  if (lang === "hi") return hindiBodyName(english);
   return null;
 }
