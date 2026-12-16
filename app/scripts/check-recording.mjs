@@ -333,12 +333,48 @@ try {
     );
   }
 
-  // and a normal stop still works, and leaves nothing behind
+  // and a normal stop still works, and leaves nothing behind — and the
+  // screen is held on for the whole recording. Users saw recordings "stop
+  // at 15 seconds": the phone's screen timeout switched the screen off,
+  // the page went hidden, and a hidden camera screen files its recording.
+  // A stand-in wake lock records what the app asks for (headless Chromium
+  // refuses the real one).
+  await app.evaluate(() => {
+    const log = (window.__wakeLog = []);
+    Object.defineProperty(navigator, "wakeLock", {
+      configurable: true,
+      value: {
+        request: async (type) => {
+          const s = {
+            released: false,
+            release: async () => {
+              s.released = true;
+              log.push("release");
+            },
+          };
+          log.push(`request:${type}`);
+          window.__wakeHeld = s;
+          return s;
+        },
+      },
+    });
+  });
+  const held = () => app.evaluate(() => Boolean(window.__wakeHeld && !window.__wakeHeld.released));
   await app.getByText("VIDEO", { exact: true }).click().catch(() => {});
   await app.waitForTimeout(1500);
+  const heldBefore = await held();
   await app.locator(".shutter").click();
   await app.waitForTimeout(3000);
+  const heldDuring = await held();
   await app.locator(".shutter").click();
+  await app.waitForTimeout(500);
+  const heldAfter = await held();
+  const wakeLog = await app.evaluate(() => window.__wakeLog);
+  check(
+    "the screen is kept on while recording, and handed back after",
+    !heldBefore && heldDuring && !heldAfter && wakeLog[0] === "request:screen",
+    `before ${heldBefore}, during ${heldDuring}, after ${heldAfter}; ${wakeLog.join(", ")}`
+  );
   let normal = null;
   for (let i = 0; i < 40 && !normal; i++) {
     await app.waitForTimeout(500);

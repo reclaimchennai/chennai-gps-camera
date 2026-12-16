@@ -242,6 +242,37 @@ public class NativeBridgePlugin extends Plugin {
     }
 
     /**
+     * Keep the screen on while a video records (web: lib/keepAwake.ts).
+     * Without it the phone's screen timeout — 15 s on many phones — turned
+     * the screen off mid-recording, the page went hidden, and the camera
+     * screen stopped the clip. FLAG_KEEP_SCREEN_ON needs no permission and
+     * only holds while this window is showing, so it cannot leak past the
+     * app; it is still cleared the moment the recording ends.
+     */
+    @PluginMethod
+    public void keepScreenOn(PluginCall call) {
+        final boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        final android.app.Activity activity = getActivity();
+        if (activity == null) {
+            call.resolve();
+            return;
+        }
+        activity.runOnUiThread(() -> {
+            try {
+                android.view.Window w = activity.getWindow();
+                if (on) {
+                    w.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                } else {
+                    w.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                }
+            } catch (Exception ignored) {
+                // never let this break a recording
+            }
+        });
+        call.resolve();
+    }
+
+    /**
      * Mock-location disclosure (NOT a restriction — spoofing stays
      * allowed, it just gets labelled). Reads the last known fix from both
      * providers and reports Android's own isMock()/isFromMockProvider()

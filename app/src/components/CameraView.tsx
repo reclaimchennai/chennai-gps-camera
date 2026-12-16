@@ -22,6 +22,7 @@ import { renderMiniMap } from "../lib/watermark/minimap";
 import { renderLocationQr } from "../lib/watermark/qr";
 import { loadCrest } from "../lib/watermark/crests";
 import { nativeAudioFocus } from "../lib/native";
+import { keepScreenAwake } from "../lib/keepAwake";
 import { signStyle } from "../lib/watermark/chennaiSign";
 import { latLngToDigipin } from "../lib/geo/digipin";
 import { useLiveStore, useSettingsStore } from "../store";
@@ -1584,6 +1585,16 @@ export default function CameraView({ active }: { active: boolean }) {
     setRecording(true);
     setRecSeconds(0);
   }, [updateThumb, showToast]);
+
+  // The screen stays on for as long as a clip records, however long that
+  // is. The phone's own screen timeout used to switch it off (15 s on many
+  // phones), and a hidden page stops and files its recording — users read
+  // that as "video stops at 15 seconds". See lib/keepAwake.ts.
+  useEffect(() => {
+    if (!recording) return;
+    void keepScreenAwake(true);
+    return () => void keepScreenAwake(false);
+  }, [recording]);
 
   useEffect(() => {
     if (!recording) return;
